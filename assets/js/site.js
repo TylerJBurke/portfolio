@@ -1,0 +1,561 @@
+// Tyler Burke portfolio. Progressive enhancement only: every page reads fine without this file.
+// Sections: headline lines, scroll reveals, parallax, header, reading progress, platform toggle.
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Headline lines: wrap each visual line so it can rise out of a mask ---------- */
+  function splitLines(el) {
+    var text = el.textContent.replace(/\s+/g, ' ').trim();
+    el.setAttribute('aria-label', text);
+    // Collect words, remembering which sit inside <em> so emphasis survives the split.
+    var tokens = [];
+    Array.prototype.forEach.call(el.childNodes, function (node) {
+      var em = node.nodeType === 1 && node.tagName === 'EM';
+      (node.textContent || '').split(/\s+/).forEach(function (w) { if (w) tokens.push({ w: w, em: em }); });
+    });
+    el.textContent = '';
+    var spans = tokens.map(function (tk) {
+      var s = document.createElement(tk.em ? 'em' : 'span');
+      s.style.display = 'inline-block';
+      s.textContent = tk.w;
+      el.appendChild(s);
+      el.appendChild(document.createTextNode(' '));
+      return s;
+    });
+    var lines = [], top = null;
+    spans.forEach(function (s, i) {
+      var mid = s.offsetTop + s.offsetHeight / 2;
+      if (top === null || Math.abs(mid - top) > s.offsetHeight * 0.5) { lines.push([]); top = mid; }
+      lines[lines.length - 1].push(tokens[i]);
+    });
+    var original = el.innerHTML;
+    el.textContent = '';
+    lines.forEach(function (tks, i) {
+      var line = document.createElement('span');
+      line.className = 'line';
+      line.setAttribute('aria-hidden', 'true');
+      var inner = document.createElement('span');
+      inner.style.setProperty('--i', i);
+      tks.forEach(function (tk, j) {
+        if (j) inner.appendChild(document.createTextNode(' '));
+        if (tk.em) { var e = document.createElement('em'); e.textContent = tk.w; inner.appendChild(e); }
+        else inner.appendChild(document.createTextNode(tk.w));
+      });
+      line.appendChild(inner);
+      el.appendChild(line);
+    });
+    // Line breaks are only valid at this width: fall back to plain text when it changes.
+    var w = window.innerWidth;
+    window.addEventListener('resize', function once() {
+      if (window.innerWidth === w) return;
+      window.removeEventListener('resize', once);
+      el.innerHTML = original;
+      el.querySelectorAll('[style]').forEach(function (n) { n.removeAttribute('style'); });
+      el.removeAttribute('aria-label');
+    });
+  }
+
+  function intro() {
+    if (!reduced) {
+      document.querySelectorAll('[data-lines]').forEach(function (el) {
+        splitLines(el);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
+      });
+    }
+    root.classList.add('loaded');
+  }
+  if (document.fonts && document.fonts.ready) {
+    // Never let a slow font hold the page: start after 900ms regardless.
+    var started = false;
+    var go = function () { if (!started) { started = true; intro(); } };
+    document.fonts.ready.then(go);
+    setTimeout(go, 900);
+  } else {
+    intro();
+  }
+
+  /* ---------- Hero: local time in New York ---------- */
+  var nyTime = document.querySelector('[data-ny-time]');
+  if (nyTime && window.Intl) {
+    var fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+    var tick = function () { nyTime.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 15000);
+  }
+
+  /* ---------- Hero card: a gentle tilt and sheen toward the pointer ---------- */
+  var tcard = document.querySelector('[data-tilt]');
+  if (tcard && !reduced && window.matchMedia('(hover: hover)').matches) {
+    tcard.addEventListener('pointermove', function (e) {
+      var r = tcard.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      tcard.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+      tcard.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+      tcard.style.setProperty('--sx', (x * 100).toFixed(1) + '%');
+      tcard.style.setProperty('--sy', (y * 100).toFixed(1) + '%');
+    });
+    tcard.addEventListener('pointerleave', function () {
+      tcard.style.setProperty('--rx', '0deg');
+      tcard.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    // Siblings that enter together are staggered.
+    revealEls.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); });
+      var i = sibs.indexOf(el);
+      if (i > 0) el.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Parallax ---------- */
+  // Positive speed lags behind the page (reads as further away); negative runs ahead (closer).
+  var PARALLAX = [
+    ['.cs-stage .window', 0.07],
+    ['.phones .phone:nth-child(1)', 0.06],
+    ['.phones .phone:nth-child(2)', -0.05],
+    ['.phones .phone:nth-child(3)', 0.1],
+    ['figure .window', 0.04],
+    ['.project-art > img', 0.09],
+    ['.shot-card .phone', 0.05],
+    ['.shot-card .window', 0.03],
+    ['.shot-card .float', 0.04],
+    ['.about-photo img', 0.06],
+    ['.tile .phone', 0.03]
+  ];
+  var layers = [];
+  if (!reduced) {
+    PARALLAX.forEach(function (pair) {
+      document.querySelectorAll(pair[0]).forEach(function (el) {
+        if (el.hasAttribute('data-speed')) return;
+        el.setAttribute('data-speed', pair[1]);
+        layers.push({ el: el, speed: pair[1], y: 0 });
+      });
+    });
+  }
+
+  /* ---------- Header, progress and the scroll loop ---------- */
+  var header = document.querySelector('.site-header');
+  var article = document.querySelector('article');
+  var bar = null;
+  if (article) {
+    bar = document.createElement('div');
+    bar.className = 'progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+  }
+
+  var lastY = window.scrollY, ticking = false;
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, vh = window.innerHeight;
+    if (header) {
+      header.classList.toggle('is-stuck', y > 12);
+      // Hide on the way down, return on the way up.
+      if (y > 400 && y > lastY + 4) header.classList.add('is-hidden');
+      else if (y < lastY - 4 || y <= 400) header.classList.remove('is-hidden');
+    }
+    lastY = y;
+    if (bar) {
+      var max = document.documentElement.scrollHeight - vh;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    }
+    var k = window.innerWidth < 700 ? 0.5 : 1;
+    for (var i = 0; i < layers.length; i++) {
+      var l = layers[i];
+      var r = l.el.getBoundingClientRect();
+      if (r.width === 0) continue; // hidden by the platform toggle
+      var center = r.top - l.y + r.height / 2;
+      if (center < -vh || center > vh * 2) continue;
+      l.y = (vh / 2 - center) * l.speed * k;
+      l.el.style.setProperty('--py', l.y.toFixed(1) + 'px');
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  /* ---------- Showcase cards: tilt toward the pointer like a floating glass card ---------- */
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.shot-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        // Wide cards tilt less, so their edges travel about as far as a narrow card's.
+        var k = Math.min(1, 420 / r.width);
+        card.style.setProperty('--ry', ((x - 0.5) * 9 * k).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 9 * k).toFixed(2) + 'deg');
+        card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* ---------- Two-screen cards: hover (or a slow cycle on touch) shows the second screen ---------- */
+  var flipCards = document.querySelectorAll('[data-screens]');
+  if (flipCards.length && !reduced) {
+    if (window.matchMedia('(hover: hover)').matches) {
+      flipCards.forEach(function (c) {
+        c.addEventListener('pointerenter', function () { c.classList.add('flip'); });
+        c.addEventListener('pointerleave', function () { c.classList.remove('flip'); });
+      });
+    } else if ('IntersectionObserver' in window) {
+      var onScreen = new Set();
+      var fio = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+      }, { threshold: 0.6 });
+      flipCards.forEach(function (c) { fio.observe(c); });
+      setInterval(function () { onScreen.forEach(function (c) { c.classList.toggle('flip'); }); }, 3800);
+    }
+  }
+
+  /* ---------- Video cards: clips play while on screen, with a camera that follows the action ----------
+     data-cam is "time,x%,y%,scale;..." keyframes on the clip's own timeline. The camera eases
+     toward the keyframe target with a damped spring, so moves feel shot rather than scripted, and a
+     soft vignette closes in around the focus while the camera is pushed in. */
+  var videoCards = document.querySelectorAll('[data-video]');
+  if (videoCards.length && !reduced && 'IntersectionObserver' in window) {
+    var ease = function (k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+    var camAt = function (keys, t) {
+      if (t <= keys[0][0]) return keys[0].slice(1);
+      for (var i = 1; i < keys.length; i++) {
+        if (t <= keys[i][0]) {
+          var a = keys[i - 1], b = keys[i], k = ease((t - a[0]) / Math.max(0.001, b[0] - a[0]));
+          return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k];
+        }
+      }
+      return keys[keys.length - 1].slice(1);
+    };
+    var live = [];
+    videoCards.forEach(function (card) {
+      var screens = card.querySelector('.screens');
+      var v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.setAttribute('aria-hidden', 'true');
+      v.preload = 'none';
+      screens.appendChild(v);
+      // Load the clip only as its card nears the viewport, so the page itself loads first.
+      new IntersectionObserver(function (en, io) {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        v.preload = 'auto';
+        v.src = card.getAttribute('data-video');
+      }, { rootMargin: '400px 0px' }).observe(card);
+      // The idle still is the clip's own first frame, so starting to play never jumps.
+      var still = screens.querySelector('img');
+      v.addEventListener('loadeddata', function () {
+        if (!still || v.currentTime > 0.05) return;
+        try {
+          var c = document.createElement('canvas');
+          c.width = v.videoWidth; c.height = v.videoHeight;
+          c.getContext('2d').drawImage(v, 0, 0);
+          still.src = c.toDataURL('image/jpeg', 0.92);
+          still.removeAttribute('srcset');
+        } catch (e) {}
+      }, { once: true });
+      var focus = document.createElement('span');
+      focus.className = 'cam-focus';
+      focus.setAttribute('aria-hidden', 'true');
+      screens.appendChild(focus);
+      var keys = (card.getAttribute('data-cam') || '0,50,50,1').split(';').map(function (k) { return k.split(',').map(Number); });
+      var taps = (card.getAttribute('data-taps') || '').split(';').filter(Boolean).map(function (k) { return k.split(',').map(Number); });
+      var beats = (card.getAttribute('data-beats') || '').split('|').filter(Boolean).map(function (k) { var p = k.split(','); return [Number(p[0]), Number(p[1]), p.slice(2).join(',')]; });
+      var tapLayer = document.createElement('span');
+      tapLayer.className = 'cam-taps';
+      tapLayer.setAttribute('aria-hidden', 'true');
+      screens.appendChild(tapLayer);
+      var cap = null;
+      if (beats.length) {
+        cap = document.createElement('p');
+        cap.className = 'cam-cap';
+        cap.setAttribute('aria-hidden', 'true');
+        card.appendChild(cap);
+      }
+      // Focus brackets: four corners that lock onto whatever the camera pushes in on.
+      // A pointer that glides in, clicks where the clip clicks, and leaves: the camera's subject.
+      var cur = null;
+      if (taps.length && card.querySelector('.window')) {
+        cur = document.createElement('span');
+        cur.className = 'cam-cursor';
+        cur.innerHTML = '<svg viewBox="0 0 22 26" aria-hidden="true"><path d="M3 2.5v18.2l4.6-4.4 2.9 6.9 3.3-1.4-2.9-6.8h6.4z" fill="#fff" stroke="#0b0d0b" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+        tapLayer.appendChild(cur);
+      }
+      // At rest a small play mark sits in the corner; it hides while the spot plays.
+      var chip = document.createElement('span');
+      chip.className = 'play-chip';
+      chip.setAttribute('aria-hidden', 'true');
+      chip.innerHTML = '<svg viewBox="0 0 10 12"><path d="M1 1.2v9.6c0 .5.5.8.9.5l7.6-4.8c.4-.2.4-.8 0-1L1.9.7C1.5.4 1 .7 1 1.2z"/></svg>';
+      card.appendChild(chip);
+      var notes = Array.prototype.map.call(card.querySelectorAll('.cam-notes .note'), function (n) { return { el: n, t: +n.getAttribute('data-t'), d: +n.getAttribute('data-d'), rest: +(n.getAttribute('data-rest') || 0) }; });
+      var st = { notes: notes, cur: cur, headText: '', card: card, v: v, keys: keys, taps: taps, beats: beats, tapLayer: tapLayer, cap: cap, beat: -1, last: 0, x: 50, y: 50, s: 1, on: false };
+      v.addEventListener('playing', function () { card.classList.add('playing'); });
+      live.push(st);
+    });
+    // One spot plays at a time: the hovered card on a pointer device, the card most in view on touch.
+    var current = null;
+    var stop = function (st) {
+      st.on = false; st.v.pause();
+      // Crossfade back to the first frame, then rewind out of sight.
+      clearTimeout(st.rewind);
+      st.rewind = setTimeout(function () { if (!st.on) { try { st.v.currentTime = 0; } catch (e) {} } }, 700);
+      // The headline leaves with the hover; the card at rest is the product alone.
+      if (st.cap) {
+        clearTimeout(st.headTimer); st.headText = ''; st.beat = -1;
+        var old = st.cap.querySelector('span');
+        if (old) {
+          Array.prototype.forEach.call(old.querySelectorAll('i'), function (n, k) { n.style.transitionDelay = (k * 0.025) + 's'; });
+          old.classList.remove('in'); old.classList.add('leave');
+          st.headTimer = setTimeout(function () { st.cap.innerHTML = ''; }, 420);
+        }
+      }
+      st.card.classList.remove('playing', 'active');
+    };
+    var start = function (st) {
+      if (current && current !== st) stop(current);
+      current = st; st.on = true; st.card.classList.add('active');
+      clearTimeout(st.rewind); clearTimeout(st.startTimer);
+      if (st.v.currentTime > 0.05) { try { st.v.currentTime = 0; } catch (e) {} }
+      st.beat = -1; st.last = 0; st.cur && (st.cur.style.opacity = 0);
+      // Let the device settle into frame before the action starts.
+      st.startTimer = setTimeout(function () { if (st.on) { var p = st.v.play(); if (p && p.catch) p.catch(function () {}); } }, 900);
+    };
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    live.forEach(function (st) {
+      if (canHover) {
+        st.card.addEventListener('pointerenter', function () { start(st); });
+        st.card.addEventListener('pointerleave', function () { if (current === st) { stop(st); current = null; } });
+      }
+    });
+    var ratios = new Map();
+    var cio = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        var st = live.filter(function (l) { return l.card === e.target; })[0];
+        st.vis = e.isIntersecting; ratios.set(st, e.intersectionRatio);
+        if (canHover && !st.vis && current === st) { stop(st); current = null; }
+      });
+      if (canHover) return;
+      var best = null, br = 0.55;
+      ratios.forEach(function (r, st) { if (r > br) { br = r; best = st; } });
+      if (best && best !== current) start(best);
+      else if (!best && current) { stop(current); current = null; }
+    }, { threshold: [0, 0.25, 0.55, 0.75, 1] });
+    live.forEach(function (st) { cio.observe(st.card); });
+    // Headlines hand over: the old line lifts out word by word, then the new one rises in.
+    var setHead = function (st, head) {
+      if (st.headText === head) return;
+      st.headText = head;
+      clearTimeout(st.headTimer);
+      var old = st.cap.querySelector('span');
+      var build = function () {
+        st.cap.innerHTML = '';
+        var hh = document.createElement('span');
+        head.split(' ').forEach(function (w, wi) {
+          var m = document.createElement('b'), inner = document.createElement('i');
+          inner.textContent = w; inner.style.transitionDelay = (0.18 + wi * 0.06) + 's';
+          m.appendChild(inner); hh.appendChild(m); hh.appendChild(document.createTextNode(' '));
+        });
+        st.cap.appendChild(hh);
+        void hh.offsetWidth; hh.classList.add('in');
+        st.cap.classList.add('show');
+      };
+      if (old) {
+        Array.prototype.forEach.call(old.querySelectorAll('i'), function (n, k) { n.style.transitionDelay = (k * 0.03) + 's'; });
+        old.classList.remove('in'); old.classList.add('leave');
+        st.headTimer = setTimeout(build, 380);
+      } else build();
+    };
+    var easeIO = function (k) { k = Math.max(0, Math.min(1, k)); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+    // Pointer for one moment: rests off to the lower right, glides to the target, presses, lingers, fades.
+    var cursorAt = function (taps, t) {
+      for (var i = 0; i < taps.length; i++) {
+        var tp = taps[i], d = t - tp[0];
+        if (d < -1.25 || d > 1.1) continue;
+        var g = easeIO((d + 1.15) / 0.95);
+        var x = tp[1] + 16 * (1 - g), y = tp[2] + 20 * (1 - g);
+        var a = d < -1.0 ? (d + 1.25) / 0.25 : d > 0.8 ? 1 - (d - 0.8) / 0.3 : 1;
+        var press = Math.abs(d) < 0.14 ? 1 - Math.abs(d) / 0.14 : 0;
+        return [x, y, Math.max(0, Math.min(1, a)), press];
+      }
+      return null;
+    };
+    var camFrame = function () {
+      requestAnimationFrame(camFrame);
+      for (var i = 0; i < live.length; i++) {
+        var st = live[i];
+        if (!st.vis) continue;
+        var now = st.on ? (st.v.currentTime || 0) : 0;
+        // Idle cards settle back to the full frame.
+        var target = st.on ? camAt(st.keys, now) : [50, 50, 1];
+        // A slow breathing drift so the shot never sits dead still.
+        var wall = performance.now() / 1000;
+        target = [target[0] + Math.sin(wall * 0.31) * 0.8, target[1] + Math.cos(wall * 0.27) * 0.6, target[2] * (1.012 + Math.sin(wall * 0.23) * 0.006)];
+        // Taps: a ring where the pointer clicks, on the clip's own timeline.
+        for (var j = 0; st.on && j < st.taps.length; j++) {
+          var tp = st.taps[j];
+          if (st.last < tp[0] && now >= tp[0] && now - st.last < 1) {
+            var ring = document.createElement('i');
+            ring.style.left = tp[1] + '%'; ring.style.top = tp[2] + '%';
+            st.tapLayer.appendChild(ring);
+            setTimeout(function (r) { return function () { r.remove(); }; }(ring), 1200);
+          }
+        }
+        if (st.cur) {
+          var cp = st.on ? cursorAt(st.taps, now) : null;
+          if (cp) {
+            st.cur.style.left = cp[0].toFixed(2) + '%'; st.cur.style.top = cp[1].toFixed(2) + '%';
+            st.cur.style.opacity = cp[2].toFixed(3); st.cur.style.setProperty('--press', cp[3].toFixed(3));
+          } else st.cur.style.opacity = 0;
+        }
+        // Notifications: banners drop in on the clip's timeline and stack, newest on top, like iOS.
+        if (st.notes.length) {
+          var shown = st.notes.filter(function (n) { return st.on ? now >= n.t && now < n.t + n.d : n.rest > 0; });
+          shown.sort(function (a, b) { return st.on ? b.t - a.t : a.rest - b.rest; });
+          st.notes.forEach(function (n) {
+            var k = shown.indexOf(n);
+            n.el.classList.toggle('on', k > -1);
+            if (k > -1) n.el.style.setProperty('--k', Math.min(k, 2));
+            n.el.classList.toggle('back', k > 0);
+          });
+        }
+        // Captions: one short line per beat, set in and out with the clip.
+        if (st.cap && st.on) {
+          var b = -1;
+          for (var q = 0; q < st.beats.length; q++) if (now >= st.beats[q][0] - 0.2) b = q;
+          if (b < 0) b = 0;
+          if (b !== st.beat) {
+            st.beat = b;
+            if (b >= 0) {
+              // The headline, store-page style, set word by word.
+              var txt = st.beats[b][2], ci = txt.indexOf(':');
+              var head = ci > -1 ? txt.slice(ci + 1) : txt;
+              setHead(st, head);
+            }
+          }
+        }
+        st.last = now;
+        // Damped follow: smooths the seam when the clip loops and any jitter between keyframes.
+        var dx = (target[0] - st.x) * 0.07, dy = (target[1] - st.y) * 0.07, ds = (target[2] - st.s) * 0.07;
+        st.x += dx; st.y += dy; st.s += ds;
+        var cs = st.card.style;
+        // Motion blur on a fast camera move, like a whip in a cut.
+        var speed = Math.abs(dx) * 0.9 + Math.abs(dy) * 0.9 + Math.abs(ds) * 60;
+        cs.setProperty('--mblur', Math.min(0.8, Math.max(0, speed - 0.3) * 0.7).toFixed(2) + 'px');
+        cs.setProperty('--cx', st.x.toFixed(2) + '%');
+        cs.setProperty('--cy', st.y.toFixed(2) + '%');
+        cs.setProperty('--cs', st.s.toFixed(4));
+        var push = Math.min(1, Math.max(0, (st.s - 1.03) / 0.3));
+        cs.setProperty('--push', push.toFixed(3));
+        // The device turns a few degrees toward what the camera is looking at.
+        cs.setProperty('--dry', (((st.x - 50) / 50) * 5 * (0.35 + push)).toFixed(2) + 'deg');
+        cs.setProperty('--drx', (((50 - st.y) / 50) * 3.5 * (0.35 + push)).toFixed(2) + 'deg');
+      }
+    };
+    requestAnimationFrame(camFrame);
+  }
+
+  /* ---------- Demo clips: play only while on screen ---------- */
+  // Markup: <video data-clip muted loop playsinline preload="none" poster="..."> with <source>s.
+  var clips = document.querySelectorAll('video[data-clip]');
+  if (clips.length) {
+    if (reduced) {
+      // No autoplay for people who asked for less motion: the poster shows, with controls.
+      clips.forEach(function (v) { v.controls = true; });
+    } else if ('IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var v = entry.target;
+          if (entry.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.35 });
+      clips.forEach(function (v) { v.muted = true; vio.observe(v); });
+    }
+  }
+
+  /* ---------- Mobile / desktop platform toggle ---------- */
+  var toggle = document.querySelector('.platform-toggle');
+  if (!toggle) return;
+
+  var KEY = 'tb-platform';
+  var buttons = toggle.querySelectorAll('button[data-set-platform]');
+  var status = document.getElementById('platform-status');
+
+  function stored() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+
+  function apply(platform, animate) {
+    if (platform !== 'mobile' && platform !== 'desktop') platform = 'mobile';
+    root.setAttribute('data-platform', platform);
+    buttons.forEach(function (b) {
+      var on = b.getAttribute('data-set-platform') === platform;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (status) status.textContent = 'Showing ' + platform + ' work';
+    if (animate) {
+      document.querySelectorAll('.only-' + platform).forEach(function (el) {
+        el.classList.remove('swap');
+        void el.offsetWidth;
+        el.classList.add('swap');
+        // Newly shown blocks may hold reveals that never fired while hidden.
+        el.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); });
+        if (el.classList.contains('reveal')) el.classList.add('in');
+      });
+    }
+    try { localStorage.setItem(KEY, platform); } catch (e) {}
+    onScroll();
+  }
+
+  // Default follows the device the reader is on, unless they chose before.
+  apply(stored() || (window.matchMedia('(min-width: 900px)').matches ? 'desktop' : 'mobile'), false);
+  toggle.hidden = false;
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      // Keep the reader's place: the two versions of a section differ in height.
+      var anchor = null;
+      var sections = document.querySelectorAll('main section, main header');
+      for (var i = 0; i < sections.length; i++) {
+        var r = sections[i].getBoundingClientRect();
+        if (r.bottom > 80) { anchor = { el: sections[i], top: r.top }; break; }
+      }
+      apply(b.getAttribute('data-set-platform'), true);
+      if (anchor) window.scrollBy(0, anchor.el.getBoundingClientRect().top - anchor.top);
+    });
+  });
+
+  toggle.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    var next = root.getAttribute('data-platform') === 'mobile' ? 'desktop' : 'mobile';
+    apply(next, true);
+    toggle.querySelector('[data-set-platform="' + next + '"]').focus();
+  });
+
+  // Step aside while the footer is on screen so the toggle never covers its links.
+  var footer = document.querySelector('.site-footer');
+  if (footer && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      toggle.classList.toggle('is-away', entries[0].isIntersecting);
+    }).observe(footer);
+  }
+})();
