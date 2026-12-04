@@ -354,13 +354,28 @@
         st.vis = e.isIntersecting; ratios.set(st, e.intersectionRatio);
         if (canHover && !st.vis && current === st) { stop(st); current = null; }
       });
-      if (canHover) return;
-      var best = null, br = 0.55;
-      ratios.forEach(function (r, st) { if (r > br) { br = r; best = st; } });
-      if (best && best !== current) start(best);
-      else if (!best && current) { stop(current); current = null; }
-    }, { threshold: [0, 0.25, 0.55, 0.75, 1] });
+      if (!canHover) settleSoon();
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
     live.forEach(function (st) { cio.observe(st.card); });
+    // Touch: the card nearest the middle of the screen plays, decided only once scrolling rests.
+    // The playing card keeps the spot while it is still mostly on screen, so small scrolls and
+    // two half-visible cards never make playback flick back and forth.
+    var settleTimer = 0;
+    function settleSoon() { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 220); }
+    function settle() {
+      var vh = window.innerHeight, mid = vh / 2;
+      var shown = function (st) {
+        var r = st.card.getBoundingClientRect();
+        return Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh);
+      };
+      var dist = function (st) { var r = st.card.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - mid); };
+      if (current && shown(current) > 0.6) return;
+      var best = null, bd = Infinity;
+      live.forEach(function (st) { if (st.vis && shown(st) > 0.6) { var d = dist(st); if (d < bd) { bd = d; best = st; } } });
+      if (best && best !== current) start(best);
+      else if (!best && current && shown(current) < 0.3) { stop(current); current = null; }
+    }
+    if (!canHover) window.addEventListener('scroll', settleSoon, { passive: true });
     // Headlines hand over: the old line lifts out word by word, then the new one rises in.
     var setHead = function (st, head) {
       if (st.headText === head) return;
