@@ -1715,3 +1715,40 @@ body::after { opacity: 0 !important; }
 /* Portrait card: still. No pointer light, no tilt. */
 .tcard, .tcard:hover { transform: none !important; }
 .tcard-sheen { display: none; }
+
+/* ---------- Phones and tablets: keep scrolling on the compositor ----------
+   Full-page blend layers, backdrop blurs and filtered video repaint on every scrolled frame on a
+   phone GPU. Here the grain goes, glass turns into solid tints, and nothing blurs. */
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  body::after { display: none; }
+  .shot-card::after, .portrait-card.tc::after, .project-art::after, .tile-white::after,
+  .showcase.board.v5 [data-video]::after, .showcase.board.v5 .welcome::after, .filmstrip::after { display: none; }
+  .site-header.is-stuck { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8, 9, 8, 0.94); }
+  .btn.ghost { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18, 19, 18, 0.9); }
+  .cam-notes .note, .play-chip, .showcase.board.v5 .play-chip, .pop, .cam-cap, .screen-dots, .chip { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .showcase.board.v5 .play-chip { background: rgba(14, 15, 14, 0.82); }
+  .cam-notes .note { background: rgba(30, 32, 30, 0.96); }
+  .showcase.board.v5 [data-video] .screens > video { filter: none; }
+  [data-speed] { will-change: auto; }
+  .project-art > img { will-change: auto; }
+  .cam-notes .note { filter: none !important; }
+  ::view-transition-old(root) { animation: vt-fade-out 0.18s ease both; }
+  ::view-transition-new(root) { animation: vt-fade-in 0.26s ease both; }
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+
+/* The profile clip: the green phone card's layout on a pale ground, since the screen is light. */
+.showcase.board.v5 .green.pale { background: radial-gradient(120% 90% at 70% 0%, #fbfbf8 0%, #eef0ea 55%, #e2e5dd 100%); }
+
+/* Safari sizes a grid item that has an aspect-ratio to its content width instead of stretching it.
+   These cards hold only positioned layers, so in Safari they shrank to tiny tiles. Pin the width. */
+.showcase.board.v5 > .shot-card { width: 100%; min-width: 0; justify-self: stretch; }
+
+/* Phones: a desktop window shrunk to a 390px card makes its type about 4px and its motion unreadable.
+   Show it near real size instead: a taller card, the window at 175% that bleeds off the edge,
+   framed on the part of the screen each clip is about (--fx: 0 = left edge, 1 = right edge). */
+@media (max-width: 600px) {
+  .showcase.board.v5 .w8[data-video] { aspect-ratio: 4 / 4.3; --fx: 0.3; }
+  .showcase.board.v5 .w8[data-video] .window { width: 175%; left: calc(var(--inset) - var(--fx) * (75% + 2 * var(--inset))); }
+}

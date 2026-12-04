@@ -111,7 +111,9 @@
   document.body.prepend(canvas);
   resize();
 
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // On phones the field is painted once and held: a full-screen shader every frame costs scrolling.
+  var LITE = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches;
+  var still = LITE ? { matches: true } : window.matchMedia('(prefers-reduced-motion: reduce)');
   var raf = 0, last = 0;
   function loop(ms) {
     raf = requestAnimationFrame(loop);
@@ -125,14 +127,20 @@
     raf = requestAnimationFrame(loop);
   }
 
-  window.addEventListener('resize', function () { resize(); if (still.matches) draw(52000); });
+  // Mobile browsers resize the viewport as the toolbar shows and hides: only a width change repaints.
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (LITE && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    resize(); if (still.matches) draw(52000);
+  });
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
     mxTo = e.clientX / window.innerWidth - 0.5;
     myTo = e.clientY / window.innerHeight - 0.5;
   }, { passive: true });
   document.addEventListener('visibilitychange', start);
-  if (still.addEventListener) still.addEventListener('change', start);
+  if (!LITE && still.addEventListener) still.addEventListener('change', start);
   start();
   requestAnimationFrame(function () { canvas.classList.add('on'); });
 })();

@@ -4,6 +4,9 @@
   var root = document.documentElement;
   root.classList.add('js');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phones and tablets: no parallax, no idle camera drift, no motion blur. Scrolling stays on the compositor.
+  var LITE = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches;
+  if (LITE) document.documentElement.classList.add('lite');
 
   /* ---------- Headline lines: wrap each visual line so it can rise out of a mask ---------- */
   function splitLines(el) {
@@ -142,7 +145,7 @@
       document.querySelectorAll(pair[0]).forEach(function (el) {
         if (el.hasAttribute('data-speed')) return;
         el.setAttribute('data-speed', pair[1]);
-        layers.push({ el: el, speed: pair[1], y: 0 });
+        if (!LITE) layers.push({ el: el, speed: pair[1], y: 0 });
       });
     });
   }
@@ -401,12 +404,14 @@
       for (var i = 0; i < live.length; i++) {
         var st = live[i];
         if (!st.vis) continue;
+        // An idle card that has settled needs no work until it plays again.
+        if (!st.on && st.rest) continue;
         var now = st.on ? (st.v.currentTime || 0) : 0;
         // Idle cards settle back to the full frame.
         var target = st.on ? camAt(st.keys, now) : [50, 50, 1];
         // A slow breathing drift so the shot never sits dead still.
         var wall = performance.now() / 1000;
-        target = [target[0] + Math.sin(wall * 0.31) * 0.8, target[1] + Math.cos(wall * 0.27) * 0.6, target[2] * (1.012 + Math.sin(wall * 0.23) * 0.006)];
+        if (st.on && !LITE) target = [target[0] + Math.sin(wall * 0.31) * 0.8, target[1] + Math.cos(wall * 0.27) * 0.6, target[2] * (1.012 + Math.sin(wall * 0.23) * 0.006)];
         // Taps: a ring where the pointer clicks, on the clip's own timeline.
         for (var j = 0; st.on && j < st.taps.length; j++) {
           var tp = st.taps[j];
@@ -454,10 +459,11 @@
         // Damped follow: smooths the seam when the clip loops and any jitter between keyframes.
         var dx = (target[0] - st.x) * 0.07, dy = (target[1] - st.y) * 0.07, ds = (target[2] - st.s) * 0.07;
         st.x += dx; st.y += dy; st.s += ds;
+        st.rest = !st.on && Math.abs(dx) + Math.abs(dy) + Math.abs(ds) < 0.002;
         var cs = st.card.style;
         // Motion blur on a fast camera move, like a whip in a cut.
         var speed = Math.abs(dx) * 0.9 + Math.abs(dy) * 0.9 + Math.abs(ds) * 60;
-        cs.setProperty('--mblur', Math.min(0.8, Math.max(0, speed - 0.3) * 0.7).toFixed(2) + 'px');
+        cs.setProperty('--mblur', LITE ? '0px' : Math.min(0.8, Math.max(0, speed - 0.3) * 0.7).toFixed(2) + 'px');
         cs.setProperty('--cx', st.x.toFixed(2) + '%');
         cs.setProperty('--cy', st.y.toFixed(2) + '%');
         cs.setProperty('--cs', st.s.toFixed(4));
