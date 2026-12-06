@@ -1752,3 +1752,8 @@ body::after { opacity: 0 !important; }
   .showcase.board.v5 .w8[data-video] { aspect-ratio: 4 / 4.3; --fx: 0.3; }
   .showcase.board.v5 .w8[data-video] .window { width: 175%; left: calc(var(--inset) - var(--fx) * (75% + 2 * var(--inset))); }
 }
+
+/* ---------- Product film: one card beside the welcome card ---------- */
+.showcase.board.v5 .w8.ad { aspect-ratio: 16 / 10.9; padding: 0; background: #0b0d0b; }
+.showcase.board.v5 .w8.ad .ad-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 600px) { .showcase.board.v5 .w8.ad { aspect-ratio: 4 / 5; } }

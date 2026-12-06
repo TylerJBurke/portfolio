@@ -580,3 +580,20 @@
     }).observe(footer);
   }
 })();
+
+/* ---------- Product film: the landscape cut, or the portrait cut on phones; plays while on screen ---------- */
+(function () {
+  var card = document.querySelector('[data-ad]');
+  if (!card) return;
+  var v = card.querySelector('video');
+  var portrait = window.matchMedia('(max-width: 600px)').matches;
+  if (portrait) v.poster = v.getAttribute('data-poster-portrait');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var loaded = false;
+  new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) {
+      if (!loaded) { loaded = true; v.src = v.getAttribute(portrait ? 'data-src-portrait' : 'data-src'); }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    } else v.pause();
+  }, { threshold: 0.35 }).observe(card);
+})();
