@@ -592,7 +592,7 @@
   var loaded = false;
   new IntersectionObserver(function (en) {
     if (en[0].isIntersecting) {
-      // The files start on the inbox (the intro is at the end of the loop), so the poster hands over without a jump.
+      // The film starts on the inbox and its last scene glides back into it, so the poster hands over without a jump.
       if (!loaded) { loaded = true; v.src = v.getAttribute(portrait ? 'data-src-portrait' : 'data-src'); }
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     } else v.pause();
