@@ -1757,3 +1757,8 @@ body::after { opacity: 0 !important; }
 .showcase.board.v5 .w8.ad { aspect-ratio: 16 / 10.9; padding: 0; background: #0b0d0b; }
 .showcase.board.v5 .w8.ad .ad-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 600px) { .showcase.board.v5 .w8.ad { aspect-ratio: 4 / 5; } }
+/* The film covers the card's inset hairline, so draw it above the video; the site dither never shows here. */
+.showcase.board.v5 .w8.ad::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+.showcase.board.v5 .w8.ad .dither { display: none; }
+.showcase.board.v5 .w8.ad .ad-video { background: #0b0d0b; }
