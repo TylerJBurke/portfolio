@@ -1757,12 +1757,59 @@ body::after { opacity: 0 !important; }
 .showcase.board.v5 .w8.ad { aspect-ratio: 16 / 10.9; padding: 0; background: #0b0d0b; }
 .showcase.board.v5 .w8.ad .ad-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 600px) { .showcase.board.v5 .w8.ad { aspect-ratio: 4 / 5; } }
-/* The film sits in a card, like the welcome card beside it: a quiet green-lit ground, the video inset
-   as a screen with its own radius and hairline. */
-.showcase.board.v5 .w8.ad { --pad: clamp(10px, 1.1vw, 16px); padding: var(--pad);
-  background: radial-gradient(90% 70% at 100% 0%, rgba(163, 236, 134, 0.16) 0%, transparent 60%), #121413;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
-.showcase.board.v5 .w8.ad .ad-video { inset: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad));
-  border-radius: calc(clamp(16px, 1.8vw, 26px) - var(--pad) * 0.6); background: #0b0d0b;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 50px -20px rgba(0, 0, 0, 0.8); }
+/* The film is the card: it runs edge to edge with no inner frame, and a hairline keeps the edge,
+   like the welcome card beside it. */
+.showcase.board.v5 .w8.ad { padding: 0; overflow: hidden; background: #111310; }
+.showcase.board.v5 .w8.ad .ad-video { inset: 0; width: 100%; height: 100%; border-radius: inherit; background: #111310; }
+.showcase.board.v5 .w8.ad::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); z-index: 2; }
 .showcase.board.v5 .w8.ad .dither { display: none; }
+
+/* One ground across the welcome card and the film: a green glow sits on the seam between them, and
+   the film's dark ground blends away (lighten) so the glow runs straight through it. */
+.showcase.board.v5 .w4.welcome { background: radial-gradient(95% 80% at 112% 90%, rgba(150, 237, 115, 0.3) 0%, rgba(150, 237, 115, 0.1) 40%, transparent 75%), #0b0d0b; }
+.showcase.board.v5 .w8.ad { background: radial-gradient(60% 80% at -6% 90%, rgba(150, 237, 115, 0.3) 0%, rgba(150, 237, 115, 0.1) 40%, transparent 75%), #0b0d0b; }
+.showcase.board.v5 .w8.ad .ad-video { background: transparent; mix-blend-mode: lighten; }
+/* The welcome card and the film reveal as one: same delay, and the wordmark and line are static (no build). */
+.js .showcase.board.v5 > .reveal { --d: 0s !important; }
+
+/* ---------- TIM: one card. The wordmark and line on the left, the film on the right, both on one dither
+   ground drawn by the Tie Dither engine (tim-card.js). The film carries its own transparency, so the UI
+   stays solid and the dither shows everywhere else. ---------- */
+.showcase.tim-one { display: block; }
+.tim-card { --inset: clamp(22px, 2.6vw, 38px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  aspect-ratio: auto; padding: 0; color: #f2f5f1; background: #0b0c0b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.tim-card::after { display: none; }
+.tim-card::before { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.tim-card .tim-dither { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 0.9s var(--ease); }
+.tim-card .tim-dither.ready { opacity: 0.62; }
+.tim-card-copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: var(--inset); }
+.tim-card-copy .word { width: clamp(150px, 18vw, 270px); aspect-ratio: 396 / 180; fill: #96ed73; }
+.tim-card-copy p { margin: 0; max-width: 13ch; font-size: clamp(22px, 2.4vw, 38px); font-weight: 500; line-height: 1.04; letter-spacing: -0.045em; color: #f2f5f1; }
+.tim-card-film { position: relative; z-index: 1; aspect-ratio: 1920 / 1308; }
+.tim-card-film > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tim-card-film .ad-video { opacity: 0; pointer-events: none; }
+.tim-card-film .tim-film { opacity: 0; }
+.tim-card.live .tim-film { opacity: 1; }
+.tim-card.live .tim-film-poster { opacity: 0; }
+.tim-card-film .tim-film-poster { object-fit: contain; transition: opacity 0.3s; }
+/* no WebGL: show the plain film (it then carries its stacked mask, so only the top half is shown) */
+.tim-card.nogl .tim-card-film { overflow: hidden; }
+.tim-card.nogl .tim-card-film .ad-video { opacity: 1; height: 200%; object-fit: fill; }
+@media (max-width: 600px) {
+  .tim-card { grid-template-columns: 1fr; }
+  .tim-card-copy { gap: 18px; padding-bottom: 0; }
+  .tim-card-copy .word { width: 120px; }
+  .tim-card-copy p { font-size: 24px; max-width: 16ch; }
+  .tim-card-film { aspect-ratio: 1080 / 1350; }
+}
+/* scrim: mutes the dither behind the film and the copy, letting it breathe at the card edges */
+.tim-card-film::before { content: ""; position: absolute; inset: -32% -26%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(11, 12, 11, 0.98) 0%, rgba(11, 12, 11, 0.96) 58%, rgba(11, 12, 11, 0.75) 74%, rgba(11, 12, 11, 0.35) 88%, rgba(11, 12, 11, 0) 100%); }
+.tim-card-copy::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 90% 60% at 20% 88%, rgba(11, 12, 11, 0.85), rgba(11, 12, 11, 0) 75%),
+              radial-gradient(ellipse 80% 45% at 18% 14%, rgba(11, 12, 11, 0.7), rgba(11, 12, 11, 0) 75%); }
+@media (max-width: 600px) {
+  .tim-card-film::before { inset: -18% -30%; background: radial-gradient(closest-side, rgba(11, 12, 11, 0.98), rgba(11, 12, 11, 0.94) 60%, rgba(11, 12, 11, 0.45) 86%, rgba(11, 12, 11, 0) 100%); }
+  .tim-card-copy::before { background: radial-gradient(ellipse 100% 80% at 30% 50%, rgba(11, 12, 11, 0.8), rgba(11, 12, 11, 0) 80%); }
+}

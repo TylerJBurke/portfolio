@@ -116,7 +116,11 @@
     });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        if (!entry.isIntersecting) return;
+        // Cards that belong together (the TIM welcome card and its film) reveal as one.
+        var group = entry.target.closest('[data-reveal-together]');
+        var els = group ? group.querySelectorAll(':scope > .reveal') : [entry.target];
+        Array.prototype.forEach.call(els, function (el) { el.classList.add('in'); io.unobserve(el); });
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
     revealEls.forEach(function (el) { io.observe(el); });
@@ -581,20 +585,4 @@
   }
 })();
 
-/* ---------- Product film: the landscape cut, or the portrait cut on phones; plays while on screen ---------- */
-(function () {
-  var card = document.querySelector('[data-ad]');
-  if (!card) return;
-  var v = card.querySelector('video');
-  var portrait = window.matchMedia('(max-width: 600px)').matches;
-  if (portrait) v.poster = v.getAttribute('data-poster-portrait');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var loaded = false;
-  new IntersectionObserver(function (en) {
-    if (en[0].isIntersecting) {
-      // The files start on the chat shot (rotated, so no seek is needed), so the poster hands over without a jump.
-      if (!loaded) { loaded = true; v.src = v.getAttribute(portrait ? 'data-src-portrait' : 'data-src'); }
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    } else v.pause();
-  }, { threshold: 0.35 }).observe(card);
-})();
+/* ---------- Product film: drawn by tim-card.js (the film composited over the card's dither) ---------- */

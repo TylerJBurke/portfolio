@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261209">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261219">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -83,15 +83,18 @@
           <span class="btn">Read case study <span class="arrow" aria-hidden="true">↗</span></span>
           <dl class="project-facts"><div><dt>Role</dt><dd>Lead Product Designer</dd></div><div><dt>Platforms</dt><dd>iOS, Android, desktop, web</dd></div><div><dt>Years</dt><dd>2025 to present</dd></div></dl>
         </div>
-        <div class="showcase board v4 v5" data-dither="assets/img/tim/bluenoise-128.png">
-          <div class="shot-card w4 welcome reveal">
-            <svg class="word" role="img" aria-label="tim"><use href="#tim-word"/></svg><canvas class="word word-reveal" data-tim-reveal aria-hidden="true"></canvas>
-            <div class="welcome-copy">
+        <div class="showcase tim-one" data-reveal-together>
+          <div class="shot-card tim-card reveal" data-ad>
+            <canvas class="tim-dither" aria-hidden="true"></canvas>
+            <div class="tim-card-copy">
+              <svg class="word" role="img" aria-label="tim"><use href="#tim-word"/></svg>
               <p>Where institutions in crypto communicate securely.</p>
             </div>
-          </div>
-          <div class="shot-card w8 ad reveal" data-ad>
-            <video class="ad-video" muted loop playsinline preload="none" poster="assets/img/tim/tim-ad-poster.jpg?v=16" data-src="assets/video/tim/tim-ad.mp4?v=16" data-src-portrait="assets/video/tim/tim-ad-portrait.mp4?v=16" data-poster-portrait="assets/img/tim/tim-ad-portrait-poster.jpg?v=16" aria-label="TIM product film: close-ups of chat, Discover and company profiles, then the desktop and mobile apps"></video>
+            <div class="tim-card-film">
+              <img class="tim-film-poster" alt="" src="assets/img/tim/tim-ad-poster.webp?v=39" data-src-portrait="assets/img/tim/tim-ad-portrait-poster.webp?v=39">
+              <canvas class="tim-film" aria-hidden="true"></canvas>
+              <video class="ad-video" muted loop playsinline preload="none" data-src="assets/video/tim/tim-ad-alpha.mp4?v=39" data-src-portrait="assets/video/tim/tim-ad-portrait-alpha.mp4?v=39" aria-label="TIM product film: chat with read receipts, the Directory, a company profile and its funding rounds, then a member's profile on iPhone"></video>
+            </div>
           </div>
         </div>
       </a>
@@ -160,8 +163,8 @@
   </footer>
 
   <script src="assets/js/fx.js?v=20261207" defer></script>
-  <script src="assets/js/site.js?v=20261209" defer></script>
+  <script src="assets/js/site.js?v=20261215" defer></script>
   <script src="assets/js/tim-dither.js?v=20261207" defer></script>
-  <script src="assets/js/tim-reveal.js?v=20261207" defer></script>
+  <script type="module" src="assets/js/tim-card.js?v=38"></script>
 </body>
 </html>
