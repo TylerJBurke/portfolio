@@ -1928,3 +1928,172 @@ html::before { opacity: 0.25; }
 .shot-card.t4 .float.a, .shot-card.t4 .float.b { left: 9%; width: 82%; border-radius: 12px; }
 .shot-card.t4 .float.a { top: 29%; }
 .shot-card.t4 .float.b { top: 71.5%; }
+/* TIM row: four green dither cards with real screens, built like the Terminal row. */
+.shot-card.g1, .shot-card.g2, .shot-card.g3, .shot-card.g4 { color: #f2f4f3; background-color: #0b0c0b; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgba(150, 237, 115, 0.12); }
+.shot-card.g1 { background-image: url(../img/tim/home/g1.webp?v=2); }
+.shot-card.g2 { background-image: url(../img/tim/home/g2.webp); }
+.shot-card.g3 { background-image: url(../img/tim/home/g3.webp); }
+.shot-card.g4 { background-image: url(../img/tim/home/g4.webp); }
+.tim-row .shot-kicker { color: #96ed73; opacity: 0.85; font-size: 13px; font-weight: 450; letter-spacing: 0.01em; }
+.tim-row .shot-kicker::before { display: none; }
+.tim-row .shot-title { font-weight: 500; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(17px, 1.6vw, 25px); text-shadow: 0 0 18px #0b0c0b; }
+.tim-row .float { --r: 0deg; top: 29%; width: 140%; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 60px -20px rgba(0, 0, 0, 0.9); }
+.tim-row .float { left: 9%; }
+.tim-row .float.r { left: auto; right: 9%; }
+.tim-row .phone { left: 14%; width: 72%; top: 29%; border-radius: 13% / 6%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 5px #0f100f, 0 0 0 6px rgba(255, 255, 255, 0.08), 0 40px 70px -18px rgba(0, 0, 0, 0.85); }
+.tim-row .float { width: 112%; }
+.tim-row .shot-card::after { content: none; }
+/* TIM row framing: the chat pane starts on its own left edge and runs off the right;
+   the company drawer stands centred like the phone. */
+.tim-row .g1 .float { left: 9%; right: auto; width: 128%; border-radius: 12px 0 0 12px; }
+.tim-row .float.drawer { left: 14%; right: auto; width: 72%; border-radius: 14px; }
+.tim-row .g1 .float { width: 165%; }
+.tim-row .g3 .float { left: 9%; width: 135%; border-radius: 12px 0 0 12px; }
+/* TIM popouts: real UI cards that lift off each screen. */
+.tpop { position: absolute; z-index: 3; left: 7%; right: 7%; bottom: 6%; padding: 12px 13px; border-radius: 14px; color: #f2f4f3; font-size: 11.5px; line-height: 1.35;
+  background: rgba(20, 23, 21, 0.94); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -12px rgba(0, 0, 0, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.tpop b { display: block; font-weight: 600; font-size: 12.5px; letter-spacing: -0.01em; }
+.tpop small { display: block; color: rgba(242, 244, 243, 0.55); font-size: 10.5px; margin-top: 2px; }
+.tpop img { border-radius: 50%; object-fit: cover; }
+.tpop-head { display: flex; gap: 10px; align-items: flex-start; }
+.tpop-ico { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #0b0c0b; background: #96ed73; font-size: 13px; font-weight: 700; }
+.tpop-log { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.08); font-family: ui-monospace, "Geist Mono", Menlo, monospace; font-size: 10px; }
+.tpop-log li { display: flex; gap: 8px; padding: 2px 0; color: rgba(242, 244, 243, 0.7); }
+.tpop-log i { font-style: normal; color: rgba(242, 244, 243, 0.4); }
+.tpop-log span { color: #96ed73; flex: 1; }
+.tpop-log em { font-style: normal; color: rgba(150, 237, 115, 0.8); }
+.tpop.person { display: flex; align-items: center; gap: 10px; }
+.tpop.person img { width: 34px; height: 34px; flex: none; }
+.tpop.person > div { flex: 1; min-width: 0; }
+.tpop-chip { flex: none; padding: 4px 8px; border-radius: 99px; font-size: 10px; font-weight: 500; color: #96ed73; background: rgba(150, 237, 115, 0.12); }
+.tpop-row { display: flex; align-items: center; gap: 9px; }
+.tpop-row img { width: 30px; height: 30px; }
+.tpop-row b { font-size: 14px; }
+.tpop-tick { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; font-size: 9px; color: #0b0c0b; background: rgba(242, 244, 243, 0.7); }
+.tpop-tags { display: flex; gap: 5px; margin: 9px 0 8px; }
+.tpop-tags span { padding: 3px 7px; border-radius: 6px; font-size: 10px; background: rgba(255, 255, 255, 0.07); }
+.tpop-big { margin: 0; font-size: 15px; font-weight: 600; }
+.tpop.reassign { display: flex; align-items: center; gap: 10px; }
+.tpop-faces { display: flex; align-items: center; flex: none; }
+.tpop-faces img { width: 28px; height: 28px; box-shadow: 0 0 0 2px #141715; }
+.tpop-faces img + img { margin-left: -8px; }
+.tpop-faces span { display: grid; place-items: center; width: 16px; height: 16px; margin: 0 4px; border-radius: 50%; font-size: 9px; color: #0b0c0b; background: #96ed73; }
+.tpop.reassign b { font-size: 12px; }
+@media (max-width: 1100px) { .tpop { font-size: 10.5px; padding: 10px; } .tpop-log li:nth-child(3) { display: none; } }
+/* TIM popouts are real components cropped from the app at 2x. */
+.tpop-img { position: absolute; z-index: 3; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 28px 56px -12px rgba(0, 0, 0, 0.95); }
+.tpop-img.receipts { right: 6%; width: 64%; bottom: 5%; }
+.tpop-img.profile { left: 6%; width: 80%; bottom: 5%; }
+.tpop-img.raise { left: 6%; width: 88%; bottom: 6%; }
+.tpop-img.invite { left: 8%; width: 76%; bottom: 6%; border-radius: 14px; }
+/* TIM row layout system: every screen starts at the same top-left (9%, 30%); every popout sits
+   bottom-right (7%, 7%), so the four cards read as one set. */
+.tim-row .float, .tim-row .float.r, .tim-row .float.drawer, .tim-row .g1 .float, .tim-row .g3 .float { left: 9%; right: auto; top: 30%; }
+.tim-row .g1 .float { width: 165%; }
+.tim-row .float.drawer { width: 66%; }
+.tim-row .g3 .float { width: 140%; }
+.tim-row .phone { left: 9%; width: 66%; top: 30%; }
+.tim-row .tpop-img { left: auto; right: 7%; bottom: 7%; }
+.tim-row .tpop-img.receipts { width: 56%; }
+.tim-row .tpop-img.profile { width: 70%; }
+.tim-row .tpop-img.raise { width: 78%; }
+.tim-row .tpop-img.invite { width: 64%; }
+/* TIM popouts v2: one real element from each screen, shown larger than the screen around it,
+   lifted over the lower left and running toward the right edge. */
+.tim-row .tpop-img { left: 5%; right: auto; bottom: 8%; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 30px 60px -14px rgba(0, 0, 0, 0.95), 0 0 40px -10px rgba(150, 237, 115, 0.18); }
+.tim-row .tpop-img.message { width: 92%; }
+.tim-row .tpop-img.connection { width: 90%; }
+.tim-row .tpop-img.news { width: 92%; }
+.tim-row .tpop-img.file { width: 92%; border-radius: 16px; }
+/* Popouts sit right over the element they come from, magnified, and the screen behind dims
+   so the eye goes straight to the highlighted part. */
+.tim-row .g1 .tpop-img { left: 4.1%; top: 35.6%; bottom: auto; width: 94.8%; }
+.tim-row .g2 .tpop-img { left: 4.8%; top: 53.0%; bottom: auto; width: 76.6%; }
+.tim-row .g3 .tpop-img { left: 7.7%; top: 36.6%; bottom: auto; width: 87.7%; }
+.tim-row .g4 .tpop-img { left: 12.2%; top: 68.8%; bottom: auto; width: 67.5%; }
+.tim-row .float, .tim-row .phone > img { filter: brightness(0.55) saturate(0.8); }
+.tim-row .tpop-img { box-shadow: 0 0 0 1px rgba(150, 237, 115, 0.35), 0 24px 50px -12px rgba(0, 0, 0, 0.95), 0 0 36px -6px rgba(150, 237, 115, 0.28); }
+.tim-row .g1 .float.r { left: auto; right: 9%; width: 150%; border-radius: 0 12px 12px 0; }
+.tim-row .g1 .tpop-img { left: 9.5%; top: 49.4%; bottom: auto; width: 57.5%; }
+.tim-row .g2 .tpop-img { left: 4.8%; top: 50.7%; bottom: auto; width: 76.6%; }
+.tim-row .g3 .tpop-img { left: 7.6%; top: 69.4%; bottom: auto; width: 88.0%; }
+.tim-row .g4 .tpop-img { left: 6.8%; top: 56.3%; bottom: auto; width: 70.4%; }
+.tim-row .g1 .float { left: 9%; right: auto; width: 150%; border-radius: 12px 0 0 12px; }
+.tim-row .g1 .tpop-img { left: 36%; top: 47%; width: 60%; }
+.tim-row .g4 .tpop-img { left: 5%; width: 82%; top: 55.5%; }
+.tim-row .g1 .tpop-img { top: 52%; }
+/* TIM row v3: screens at full brightness; small popouts that sit clear of the key content,
+   with a plain dark lift instead of a green outline. */
+.tim-row .float, .tim-row .phone > img { filter: none; }
+.tim-row .tpop-img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 22px 44px -12px rgba(0, 0, 0, 0.9); }
+.tim-row .g1 .float { left: 9%; width: 210%; top: 30%; border-radius: 12px 0 0 12px; }
+.tim-row .g1 .tpop-img { left: auto; right: 5%; top: 76%; width: 70%; border-radius: 12px; }
+.tim-row .g2 .tpop-img { left: auto; right: 4%; top: 64%; width: 40%; border-radius: 14px; }
+.tim-row .g4 .tpop-img { left: 5%; width: 82%; top: 55.5%; }
+.tim-row .g1 .float { width: 150%; }
+.tim-row .g2 .tpop-img { left: auto; right: 5%; top: 79%; width: 70%; border-radius: 16px; }
+/* An iOS message notification on the mobile card. */
+.ios-note { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: 6%; display: flex; gap: 10px; align-items: center; padding: 11px 13px 12px 11px; border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; color: #fff; letter-spacing: -0.01em;
+  background: rgba(58, 60, 58, 0.62); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 18px 40px -10px rgba(0, 0, 0, 0.75); }
+.ios-note img { flex: none; width: 38px; height: 38px; border-radius: 9px; }
+.ios-note-body { flex: 1; min-width: 0; }
+.ios-note-body p { margin: 0; font-size: 12.5px; line-height: 1.3; color: rgba(255, 255, 255, 0.92); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ios-note-body p:first-child { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 1px; }
+.ios-note-body b { font-weight: 600; color: #fff; }
+.ios-note-body span { font-size: 11.5px; color: rgba(255, 255, 255, 0.55); }
+@media (max-width: 1100px) { .ios-note { gap: 8px; padding: 9px 10px; border-radius: 16px; } .ios-note img { width: 30px; height: 30px; border-radius: 7px; } .ios-note-body p { font-size: 11px; } }
+.ios-note-body span { text-transform: none; letter-spacing: 0; font-variant: normal; }
+/* Soft dark fade at the bottom of each TIM card so the screens blend away; popouts sit above it. */
+.tim-row .shot-card::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34%; z-index: 2; pointer-events: none; border-radius: 0 0 inherit inherit; mix-blend-mode: normal; opacity: 1;
+  background: linear-gradient(180deg, rgba(11, 12, 11, 0) 0%, rgba(11, 12, 11, 0.55) 45%, rgba(11, 12, 11, 0.92) 85%, #0b0c0b 100%); }
+/* Verified person card on the Directory card, set in the app's own type and colours. */
+.tim-person { position: absolute; z-index: 3; left: 6%; right: 6%; bottom: 7%; display: flex; align-items: center; gap: 11px; padding: 12px 12px 12px 12px; border-radius: 16px;
+  font-family: "Geist", var(--sans), system-ui, sans-serif; color: #f2f4f3; background: rgba(22, 24, 22, 0.92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 20px 44px -14px rgba(0, 0, 0, 0.9); }
+.tim-person-av { flex: none; width: 40px; height: 40px; border-radius: 50%; }
+.tim-person-id { flex: 1; min-width: 0; }
+.tim-person p { margin: 0; }
+.tim-person-name { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.tim-person-name svg { flex: none; }
+.tim-person-role { display: flex; align-items: center; gap: 5px; margin-top: 3px !important; font-size: 11.5px; color: rgba(242, 244, 243, 0.58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tim-person-role img { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.tim-person-chip { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 500; color: #96ed73; background: rgba(150, 237, 115, 0.13); }
+@media (max-width: 1100px) { .tim-person { gap: 8px; padding: 10px; } .tim-person-av { width: 32px; height: 32px; } .tim-person-name { font-size: 12.5px; } .tim-person-chip { display: none; } }
+.tim-person { left: 8%; right: 8%; padding: 12px 16px 12px 12px; gap: 12px; } .tim-person-av { width: 44px; height: 44px; box-shadow: 0 0 0 2px rgba(150,237,115,.35); }
+/* Directory card: the company panel centred as a floating sheet. */
+.tim-row .g2 .float.drawer { left: 17%; width: 66%; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.09), 0 30px 60px -20px rgba(0,0,0,.9); }
+/* Naomi: no ring; the app's online presence dot at the avatar's bottom left. */
+.tim-person-av { box-shadow: none; }
+.tim-person-pic { position: relative; flex: none; display: block; line-height: 0; }
+.tim-person-pic i { position: absolute; left: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 2.5px rgb(22, 24, 22); }
+.tim-person-pic i { left: -2px; bottom: -2px; width: 16px; height: 16px; background: #43b581; box-shadow: 0 0 0 3px rgb(22, 24, 22); }
+/* iOS communication notification, v2: sender photo with app badge, iOS banner proportions,
+   sized to sit just wider than the phone screen. */
+.ios-note { left: 7%; right: auto; width: 72%; bottom: 8%; gap: 9px; align-items: flex-start; padding: 10px 12px 11px 10px; border-radius: 19px;
+  background: rgba(44, 46, 45, 0.72); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(0, 0, 0, 0.7); }
+.ios-note-pic { position: relative; flex: none; width: 34px; height: 34px; margin-top: 1px; line-height: 0; }
+.ios-note-pic img, .ios-note img { width: 34px; height: 34px; border-radius: 50%; }
+.ios-note .ios-note-app { position: absolute; right: -3px; bottom: -3px; width: 15px; height: 15px; border-radius: 4px; box-shadow: 0 0 0 1.5px rgba(44, 46, 45, 1); }
+.ios-note-body p { font-size: 11.5px; line-height: 1.28; letter-spacing: -0.01em; }
+.ios-note-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 1px !important; }
+.ios-note-top b { font-weight: 600; font-size: 11.5px; }
+.ios-note-top span { font-size: 10.5px; color: rgba(255, 255, 255, 0.5); }
+.ios-note-msg { color: rgba(255, 255, 255, 0.9); }
+@media (max-width: 1100px) { .ios-note { gap: 7px; padding: 8px 9px; border-radius: 15px; } .ios-note-pic, .ios-note-pic img { width: 26px; height: 26px; } .ios-note .ios-note-app { width: 12px; height: 12px; } .ios-note-body p, .ios-note-top b { font-size: 10px; } }
+.tim-row .g2 .tim-person { left: 7%; right: 7%; bottom: 9%; }
+/* Centre the phones in the Directory and Mobile cards; popouts centred on them, a little wider. */
+.tim-row .g2 .phone, .tim-row .g4 .phone { left: 17%; width: 66%; }
+.tim-row .g4 .ios-note { left: 11%; right: auto; width: 78%; }
+.tim-row .g2 .tim-person { left: 11%; right: 11%; }
+/* Naomi card, compact: hugs its content, centred on the phone. */
+.tim-row .g2 .tim-person { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 84%; gap: 9px; padding: 8px 14px 8px 8px; border-radius: 13px; }
+.tim-person-av, .tim-person-pic { width: 32px; height: 32px; }
+.tim-person-pic i { width: 11px; height: 11px; left: -1px; bottom: -1px; box-shadow: 0 0 0 2px rgb(22, 24, 22); }
+.tim-person-name { font-size: 12.5px; gap: 4px; }
+.tim-person-name svg { width: 12px; height: 12px; }
+.tim-person-role { font-size: 10.5px; margin-top: 1px !important; gap: 4px; }
+.tim-person-role img { width: 12px; height: 12px; }
+.tim-person-pic i { width: 8px; height: 8px; left: 0; bottom: 0; box-shadow: 0 0 0 1.5px rgb(22, 24, 22); }

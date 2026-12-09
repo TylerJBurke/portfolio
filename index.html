@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261251">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261282">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -83,17 +83,36 @@
           <span class="btn">Read case study <span class="arrow" aria-hidden="true">↗</span></span>
           <dl class="project-facts"><div><dt>Role</dt><dd>Lead Product Designer</dd></div><div><dt>Platforms</dt><dd>iOS, Android, desktop, web</dd></div><div><dt>Years</dt><dd>2025 to present</dd></div></dl>
         </div>
-        <div class="showcase tim-one" data-reveal-together>
-          <div class="shot-card tim-card reveal" data-ad>
-            <canvas class="tim-dither" aria-hidden="true"></canvas>
-            <div class="tim-card-copy">
-              <svg class="word" role="img" aria-label="tim"><use href="#tim-word"/></svg>
-              <p>Where institutions in crypto communicate securely.</p>
+        <div class="showcase tim-row">
+          <div class="shot-card g1 reveal">
+            <p class="shot-kicker">Inbox</p>
+            <p class="shot-title">Every counterparty, one inbox.</p>
+            <img class="float" src="assets/img/tim/home/chat.webp?v=7" alt="TIM on desktop: the inbox beside a group chat" width="1500" height="1500" loading="lazy">
+          </div>
+          <div class="shot-card g2 reveal">
+            <p class="shot-kicker">Verified directory</p>
+            <p class="shot-title">Everyone here is verified.</p>
+            <div class="phone"><img src="assets/img/tim/home/mobile-company.webp?v=2" alt="TIM on iPhone: a verified company profile" width="738" height="1605" loading="lazy"></div>
+            <div class="tim-person" aria-hidden="true">
+              <span class="tim-person-pic"><img class="tim-person-av" src="assets/img/tim/home/naomi.png" alt="" width="80" height="80"><i></i></span>
+              <div class="tim-person-id">
+                <p class="tim-person-name">Naomi Park <svg viewBox="0 0 16 16" width="14" height="14"><path fill="#96ed73" d="M8 .8l1.9 1.4 2.3-.1.7 2.2 1.9 1.4-.8 2.2.8 2.2-1.9 1.4-.7 2.2-2.3-.1L8 15.2l-1.9-1.4-2.3.1-.7-2.2L1.2 10.3 2 8.1l-.8-2.2 1.9-1.4.7-2.2 2.3.1z"/><path d="M5.2 8.2l1.9 1.8 3.7-3.8" fill="none" stroke="#0b0c0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+                <p class="tim-person-role"><img src="assets/img/tim/home/halvex.png" alt="" width="16" height="16">Sales Trader at Halvex</p>
+              </div>
             </div>
-            <div class="tim-card-film">
-              <img class="tim-film-poster" alt="" src="assets/img/tim/tim-ad-poster.webp?v=39" data-src-portrait="assets/img/tim/tim-ad-portrait-poster.webp?v=39">
-              <canvas class="tim-film" aria-hidden="true"></canvas>
-              <video class="ad-video" muted loop playsinline preload="none" data-src="assets/video/tim/tim-ad-alpha.mp4?v=39" data-src-portrait="assets/video/tim/tim-ad-portrait-alpha.mp4?v=41" aria-label="TIM product film: chat with read receipts, the Directory, a company profile and its funding rounds, then a member's profile on iPhone"></video>
+          </div>
+          <div class="shot-card g3 reveal">
+            <p class="shot-kicker">Discover</p>
+            <p class="shot-title">Discover new counterparties.</p>
+            <img class="float" src="assets/img/tim/home/discover.webp?v=5" alt="TIM Discover with news and fundraising cards for crypto firms" width="1100" height="833" loading="lazy">
+          </div>
+          <div class="shot-card g4 reveal">
+            <p class="shot-kicker">Mobile</p>
+            <p class="shot-title">The same product, in your pocket.</p>
+            <div class="phone"><img src="assets/img/tim/home/mobile-inbox.webp" alt="TIM on iPhone: the inbox" width="738" height="1605" loading="lazy"></div>
+            <div class="ios-note" aria-hidden="true">
+              <span class="ios-note-pic"><img src="assets/img/tim/home/hugo.png" alt="" width="126" height="126"><img class="ios-note-app" src="assets/img/tim/app-icon.png" alt="" width="40" height="40"></span>
+              <div class="ios-note-body"><p class="ios-note-top"><b>Hugo Lindqvist</b><span>now</span></p><p class="ios-note-msg">Roll is held for you at 1.85. Can you confirm by 3 PM?</p></div>
             </div>
           </div>
         </div>
@@ -165,6 +184,5 @@
   <script src="assets/js/fx.js?v=20261211" defer></script>
   <script src="assets/js/site.js?v=20261215" defer></script>
   <script src="assets/js/tim-dither.js?v=20261207" defer></script>
-  <script type="module" src="assets/js/tim-card.js?v=38"></script>
 </body>
 </html>
