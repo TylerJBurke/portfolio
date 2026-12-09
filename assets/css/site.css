@@ -1814,3 +1814,79 @@ body::after { opacity: 0 !important; }
   .tim-card-film::before { inset: -18% -30%; background: radial-gradient(closest-side, rgba(11, 12, 11, 0.98), rgba(11, 12, 11, 0.94) 60%, rgba(11, 12, 11, 0.45) 86%, rgba(11, 12, 11, 0) 100%); }
   .tim-card-copy::before { background: radial-gradient(ellipse 100% 80% at 30% 50%, rgba(11, 12, 11, 0.8), rgba(11, 12, 11, 0) 80%); }
 }
+
+/* Case study boards: still dither grounds from the Tie Dither Generator (silver card look) */
+.showcase.board .shot-card[style*="/bg/"] { background-color: #0b0c0b; background-size: cover; background-position: center; }
+.showcase.board.v5.cs-board { --inset: clamp(26px, 4.6vw, 68px); }
+.showcase.board.v5.cs-board .w4 .phone { left: 20%; width: 60%; top: var(--inset); }
+@media (max-width: 720px) { .showcase.board.v5.cs-board { --inset: 20px; } .showcase.board.v5.cs-board .w4 .phone { left: 14%; width: 72%; } }
+
+/* Hero card photo: outdoor portrait, darkened at the top for the label and faded into the card */
+.tcard-photo { position: relative; }
+.tcard-photo img { object-position: 50% 30%; transform: none; filter: saturate(0.92) brightness(0.94); }
+.tcard-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20, 21, 20, 0.55) 0%, rgba(20, 21, 20, 0) 26%), linear-gradient(0deg, rgba(30, 32, 31, 0.9) 0%, rgba(30, 32, 31, 0) 40%); }
+/* Hero card: the photo fills the card and the details sit on frosted glass over it */
+.tcard-main { display: flex; flex-direction: column; }
+.tcard-photo { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+.tcard-photo img { object-position: 50% 12%; }
+.tcard-photo::after { background: linear-gradient(180deg, rgba(20, 21, 20, 0.5) 0%, rgba(20, 21, 20, 0) 24%); }
+.tcard-glass { position: relative; z-index: 2; margin-top: 80%; padding: 20px 20px 16px;
+  background: linear-gradient(180deg, rgba(28, 30, 29, 0.22) 0%, rgba(18, 19, 18, 0.5) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.04); }
+.tcard-glass .tcard-name { margin: 0; }
+.tcard-glass .tcard-stats { border-top-color: rgba(255, 255, 255, 0.16); }
+@media (max-width: 600px) { .tcard-glass { margin-top: 72%; } }
+/* Progressive frost: the glass fades in from clear, so it never cuts across the face */
+.tcard-glass { margin-top: 64%; padding-top: 104px; box-shadow: none;
+  background: linear-gradient(180deg, rgba(18, 19, 18, 0) 0, rgba(18, 19, 18, 0.32) 110px, rgba(18, 19, 18, 0.55) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 104px); mask-image: linear-gradient(180deg, transparent 0, #000 104px); }
+@media (max-width: 600px) { .tcard-glass { margin-top: 52%; } }
+/* Compact details on the glass, so the photo gets more of the card */
+.tcard-glass { margin-top: 78%; padding: 84px 18px 12px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 78px); mask-image: linear-gradient(180deg, transparent 0, #000 78px);
+  background: linear-gradient(180deg, rgba(18, 19, 18, 0) 0, rgba(18, 19, 18, 0.32) 84px, rgba(18, 19, 18, 0.55) 100%); }
+.tcard-glass .tcard-name { font-size: clamp(26px, 2.3vw, 32px); }
+.tcard-glass .tcard-title { margin-top: 4px; font-size: 13px; }
+.tcard-glass .tcard-stats { margin-top: 12px; }
+.tcard-glass .tcard-stats div { padding-top: 8px; padding-bottom: 7px; }
+.tcard-glass .tcard-stats dt { font-size: 11px; }
+.tcard-glass .tcard-stats dd { margin-top: 2px; font-size: clamp(14px, 1.2vw, 16px); }
+@media (max-width: 600px) { .tcard-glass { margin-top: 70%; } }
+/* Hero card polish: one left edge, a neutral smoked frost, quieter hairlines */
+.tcard-glass { padding-left: 24px; padding-right: 24px; padding-bottom: 18px;
+  -webkit-backdrop-filter: blur(30px) saturate(1.15) brightness(0.82); backdrop-filter: blur(30px) saturate(1.15) brightness(0.82);
+  background: linear-gradient(180deg, rgba(14, 15, 14, 0) 0, rgba(14, 15, 14, 0.38) 84px, rgba(14, 15, 14, 0.62) 100%); }
+.tcard-glass .tcard-name, .tcard-glass .tcard-title, .tcard-glass .tcard-stats { margin-left: 0; margin-right: 0; }
+.tcard-glass .tcard-name { letter-spacing: -0.03em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25); }
+.tcard-glass .tcard-title { color: rgba(241, 239, 234, 0.7); }
+.tcard-glass .tcard-stats { margin-top: 14px; padding-bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.tcard-glass .tcard-stats div { border-color: rgba(255, 255, 255, 0.1); }
+.tcard-glass .tcard-stats dt { color: rgba(241, 239, 234, 0.55); }
+.tcard-photo img { filter: none; }
+.tcard-photo::after { background: linear-gradient(180deg, rgba(14, 15, 14, 0.42) 0%, rgba(14, 15, 14, 0) 20%); }
+.tcard { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 50px 90px -30px rgba(0, 0, 0, 0.95); }
+.tcard-photo img { object-position: 54% 0%; }
+/* Hero composition: headline and card share one centre line; the card is a touch smaller */
+.hero-split { align-items: center; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(40px, 7vw, 140px); }
+.hero-split .hero-copy, .hero-copy { align-self: center; align-content: center; }
+.hero-split .tcard { width: clamp(320px, 27vw, 390px); justify-self: end; }
+.hero { padding-block: clamp(32px, 5vw, 72px) clamp(40px, 6vw, 88px); }
+@media (max-width: 960px) { .hero-split { grid-template-columns: 1fr; } .hero-split .tcard { width: min(100%, 400px); justify-self: start; } }
+.tcard-glass .tcard-stats dd { font-weight: 400; letter-spacing: -0.01em; }
+/* Hero card hierarchy: name, then role, then quiet facts. Dark neutral glass, soft vignette on the photo */
+.tcard-glass { -webkit-backdrop-filter: blur(34px) saturate(0.75) brightness(0.7); backdrop-filter: blur(34px) saturate(0.75) brightness(0.7);
+  background: linear-gradient(180deg, rgba(12, 13, 12, 0) 0, rgba(12, 13, 12, 0.45) 84px, rgba(12, 13, 12, 0.7) 100%); }
+.tcard-glass .tcard-name { font-size: clamp(28px, 2.4vw, 34px); font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.tcard-glass .tcard-title { margin-top: 6px; font-size: 14px; font-weight: 400; color: rgba(241, 239, 234, 0.66); }
+.tcard-glass .tcard-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.tcard-glass .tcard-stats div, .tcard-glass .tcard-stats div:nth-child(odd), .tcard-glass .tcard-stats div:nth-child(even) { padding: 0; border: 0; }
+.tcard-glass .tcard-stats dt { font-size: 12px; color: rgba(241, 239, 234, 0.46); }
+.tcard-glass .tcard-stats dd { margin-top: 3px; font-size: 15px; font-weight: 400; color: rgba(246, 244, 239, 0.92); letter-spacing: -0.005em; }
+.tcard-photo::after { background: linear-gradient(180deg, rgba(12, 13, 12, 0.4) 0%, rgba(12, 13, 12, 0) 18%), radial-gradient(130% 90% at 50% 35%, rgba(12, 13, 12, 0) 55%, rgba(12, 13, 12, 0.35) 100%); }
+.tcard-glass { -webkit-backdrop-filter: blur(14px) saturate(0.85) brightness(0.78); backdrop-filter: blur(14px) saturate(0.85) brightness(0.78); background: linear-gradient(180deg, rgba(12, 13, 12, 0) 0, rgba(12, 13, 12, 0.4) 84px, rgba(12, 13, 12, 0.62) 100%); }
+/* Longer, eased fade into the glass so there is no visible edge */
+.tcard-glass { margin-top: 62%; padding-top: 150px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,0.08) 30px, rgba(0,0,0,0.3) 62px, rgba(0,0,0,0.62) 96px, rgba(0,0,0,0.88) 126px, #000 150px);
+  mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,0.08) 30px, rgba(0,0,0,0.3) 62px, rgba(0,0,0,0.62) 96px, rgba(0,0,0,0.88) 126px, #000 150px);
+  background: linear-gradient(180deg, rgba(12, 13, 12, 0) 0, rgba(12, 13, 12, 0.18) 70px, rgba(12, 13, 12, 0.42) 150px, rgba(12, 13, 12, 0.62) 100%); }
+@media (max-width: 600px) { .tcard-glass { margin-top: 54%; } }
