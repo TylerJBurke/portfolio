@@ -2097,3 +2097,80 @@ html::before { opacity: 0.25; }
 .tim-person-role { font-size: 10.5px; margin-top: 1px !important; gap: 4px; }
 .tim-person-role img { width: 12px; height: 12px; }
 .tim-person-pic i { width: 8px; height: 8px; left: 0; bottom: 0; box-shadow: 0 0 0 1.5px rgb(22, 24, 22); }
+/* TIM case study bento grids. */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(44px, 5.2vw, 76px); gap: clamp(10px, 1.2vw, 16px); }
+.bento-mob { grid-template-columns: repeat(4, 1fr); }
+.bento-onb { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(110px, 12.5vw, 180px); }
+.bt { position: relative; overflow: hidden; border-radius: clamp(16px, 1.6vw, 22px); background: #0c0d0c center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); padding: clamp(16px, 1.8vw, 26px); }
+.bt.c1 { grid-column: span 1; } .bt.c2 { grid-column: span 2; } .bt.c3 { grid-column: span 3; } .bt.c4 { grid-column: span 4; }
+.bt.r1 { grid-row: span 1; } .bt.r2 { grid-row: span 2; } .bt.r4 { grid-row: span 4; } .bt.r5 { grid-row: span 5; }
+.bt-k, .bt-t { position: relative; z-index: 2; margin: 0; }
+.bt-k { font-size: 12px; color: #96ed73; letter-spacing: 0.01em; }
+.bt-t { margin-top: 4px; font-size: clamp(14px, 1.3vw, 19px); font-weight: 500; color: #f2f4f3; letter-spacing: -0.015em; line-height: 1.2; }
+.bt-img { position: absolute; display: block; height: auto; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 50px -16px rgba(0, 0, 0, 0.85); }
+.bt.win .bt-img { left: clamp(16px, 1.8vw, 26px); top: clamp(84px, 8.4vw, 112px); width: 140%; border-radius: 10px 0 0 0; }
+.bt.c3.win .bt-img { width: 130%; }
+.bt.pane .bt-img { left: 50%; transform: translateX(-50%); top: clamp(84px, 8.4vw, 112px); width: 78%; border-radius: 12px 12px 0 0; }
+.bt.ph .bt-img { left: 50%; transform: translateX(-50%); top: clamp(84px, 8.4vw, 112px); width: 78%; border-radius: clamp(18px, 2vw, 30px) clamp(18px, 2vw, 30px) 0 0; }
+.bt.ph.big .bt-img { width: 46%; }
+.bt.full { padding: 0; }
+.bt.full .bt-img { inset: 0; width: 100%; height: 100%; object-fit: cover; box-shadow: none; }
+.bt.full .bt-k, .bt.full .bt-t { position: absolute; z-index: 2; left: 14px; }
+.bt.full .bt-k { top: 12px; } .bt.full .bt-t { top: 30px; font-size: 13px; }
+.bt.full.c2 .bt-k { left: 20px; top: 18px; } .bt.full.c2 .bt-t { left: 20px; top: 38px; font-size: clamp(14px, 1.3vw, 19px); }
+.bt.full::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 50%; background: linear-gradient(180deg, rgba(5,5,5,.6), transparent); z-index: 1; }
+.bt:not(.full)::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(180deg, transparent, rgba(8, 9, 8, 0.9)); z-index: 1; pointer-events: none; }
+@media (max-width: 900px) {
+  .bento, .bento-mob, .bento-onb { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 60px; }
+  .bento-onb { grid-auto-rows: 120px; }
+  .bt.c1, .bt.c2, .bt.c3, .bt.c4 { grid-column: span 1; } .bt.c4, .bt.c3, .bt.full.c2 { grid-column: span 2; }
+  .bt.ph.big { grid-column: span 2; }
+}
+/* Bento tiles without labels: screens start near the top edge. */
+.bt.win .bt-img, .bt.pane .bt-img, .bt.ph .bt-img { top: clamp(22px, 2.4vw, 36px); }
+.bt.full::after { content: none; }
+/* Bento v2: green dither grounds, bigger screens, real depth. */
+.bt { box-shadow: inset 0 0 0 1px rgba(150, 237, 115, 0.12); background-color: #0b0c0b; }
+.bt .bt-img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 80px -24px rgba(0, 0, 0, 0.95), 0 0 60px -20px rgba(150, 237, 115, 0.25); }
+.bt.win .bt-img { left: 7%; top: 9%; width: 150%; border-radius: 14px 0 0 0; }
+.bt.c4.r5.win .bt-img { left: 9%; top: 11%; width: 112%; }
+.bt.pane .bt-img { top: 7%; width: 84%; border-radius: 16px 16px 0 0; }
+.bt.ph .bt-img { top: 7%; width: 72%; border-radius: clamp(22px, 2.6vw, 38px); box-shadow: 0 0 0 clamp(4px, 0.45vw, 7px) #151716, 0 0 0 clamp(5px, 0.52vw, 8px) rgba(255, 255, 255, 0.16), 0 40px 80px -20px rgba(0, 0, 0, 0.95), 0 0 70px -20px rgba(150, 237, 115, 0.3); }
+.bt.ph.big .bt-img { width: 40%; top: 8%; }
+.bt:not(.full)::after { height: 18%; background: linear-gradient(180deg, transparent, rgba(11, 12, 11, 0.85)); }
+.bt.full { padding: 0; }
+.bt.full .bt-img { box-shadow: none; }
+.bento-desk { grid-auto-rows: clamp(46px, 5.4vw, 80px); }
+.bento-mob { grid-auto-rows: clamp(50px, 6vw, 88px); }
+.bt.r6 { grid-row: span 6; }
+/* Bento v3: quiet ground, no dither; a faint top light keeps depth. */
+.bt { background: radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 60%), #0d0e0d; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.bt .bt-img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 80px -24px rgba(0, 0, 0, 0.95); }
+.bt.ph .bt-img { box-shadow: 0 0 0 clamp(4px, 0.45vw, 7px) #151716, 0 0 0 clamp(5px, 0.52vw, 8px) rgba(255, 255, 255, 0.16), 0 40px 80px -20px rgba(0, 0, 0, 0.95); }
+.bt.full .bt-img { box-shadow: none; }
+/* TIM case study: devices on the page, no cards. */
+.devices { display: grid; gap: clamp(20px, 3vw, 44px); align-items: start; }
+.devices-desk { grid-template-columns: 1fr 1fr; }
+.devices-mob { grid-template-columns: repeat(3, 1fr); row-gap: clamp(32px, 4.5vw, 64px); }
+.devices-onb { grid-template-columns: repeat(4, 1fr); }
+.dv img { display: block; width: 100%; height: auto; }
+.dv.wide { grid-column: 1 / -1; }
+.dv.wide2 { grid-column: span 2; grid-row: span 2; }
+.dv.win img { border-radius: clamp(8px, 0.9vw, 14px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 90px -30px rgba(0, 0, 0, 0.95); }
+.dv.ph { display: flex; justify-content: center; }
+.dv.ph img { width: 74%; border-radius: clamp(26px, 3vw, 44px); box-shadow: 0 0 0 clamp(5px, 0.6vw, 9px) #141615, 0 0 0 clamp(6px, 0.68vw, 10px) rgba(255, 255, 255, 0.18), 0 50px 90px -30px rgba(0, 0, 0, 0.95); }
+@media (max-width: 900px) { .devices-desk, .devices-onb { grid-template-columns: 1fr; } .dv.wide2 { grid-column: auto; grid-row: auto; } .devices-mob { grid-template-columns: repeat(2, 1fr); } }
+/* Staggered placement so the devices read as a composed set, not a table. */
+.devices-mob .dv.ph:nth-child(3n+2) { transform: translateY(clamp(-48px, -4vw, -24px)); }
+.devices-mob .dv.ph:nth-child(3n+1), .devices-mob .dv.ph:nth-child(3n) { transform: translateY(clamp(16px, 2vw, 32px)); }
+.devices-desk .dv.win:nth-child(3) { margin-top: clamp(40px, 6vw, 96px); }
+.devices-desk .dv.win:nth-child(2) { margin-bottom: clamp(40px, 6vw, 96px); }
+@media (max-width: 900px) { .devices-mob .dv.ph { transform: none !important; } .devices-desk .dv.win { margin: 0 !important; } }
+/* iPhone set: one staggered row of five. */
+.devices-mob { grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2vw, 32px); padding-top: clamp(24px, 3vw, 48px); }
+.devices-mob .dv.ph img { width: 100%; border-radius: clamp(20px, 2.4vw, 36px); }
+.devices-mob .dv.ph:nth-child(n) { transform: none; }
+.devices-mob .dv.ph:nth-child(2), .devices-mob .dv.ph:nth-child(4) { transform: translateY(clamp(28px, 4vw, 64px)); }
+.devices-mob .dv.ph:nth-child(3) { transform: translateY(clamp(-24px, -2vw, -12px)); }
+@media (max-width: 900px) { .devices-mob { grid-template-columns: repeat(3, 1fr); } }
+.devices-onb { grid-template-columns: repeat(3, 1fr); }
