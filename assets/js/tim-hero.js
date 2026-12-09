@@ -11,7 +11,7 @@
   const $ = (r, s) => r.querySelector(s);
   const $$ = (r, s) => [...r.querySelectorAll(s)];
 
-  const L = 18.8; // loop length, seconds
+  const L = 17.4; // loop length, seconds
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const prog = (t, a, d) => clamp((t - a) / d);
   const outQuint = (x) => 1 - Math.pow(1 - x, 5);
@@ -31,11 +31,11 @@
   const TEXT_W = 194;
 
   // When each new row lands, and which inbox preview it brings.
-  const T_OPEN = 3.0;           // welcome hands over to the app
-  const ROW_AT = [4.3, 5.7, 8.35, 9.15, 10.15, 11.2];
-  const PREVIEW_AT = [4.3, 5.7, 8.35, 9.15, 10.15, 11.2]; // h1..h6
-  const TYPE_AT = 6.7, TYPE_STEP = 0.062, SEND_AT = 8.2;
-  const DRAWER_AT = 12.4, OUT_AT = L - 0.7;
+  const T_OPEN = 1.75;           // welcome hands over to the app
+  const ROW_AT = [2.9, 4.3, 6.95, 7.75, 8.75, 9.8];
+  const PREVIEW_AT = [2.9, 4.3, 6.95, 7.75, 8.75, 9.8]; // h1..h6
+  const TYPE_AT = 5.3, TYPE_STEP = 0.062, SEND_AT = 6.8;
+  const DRAWER_AT = 11.0, OUT_AT = L - 0.7;
 
   const u = () => desk.clientWidth / 1440;
 
@@ -101,7 +101,7 @@
   const pc = $(phone, '.hm-pc'), pblur = $(phone, '.hm-pblur');
   const pc0 = pc.cloneNode(); pc0.style.opacity = 0; pc0.alt = '';
   pc.after(pc0);
-  const MAX = 736, P_AT = 13.8;
+  const MAX = 736, P_AT = 12.4;
   function renderPhone(t) {
     const k = phone.clientWidth / 804;
     const s = MAX * inOut(prog(t, P_AT, 2.8));
