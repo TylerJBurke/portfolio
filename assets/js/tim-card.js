@@ -84,7 +84,7 @@ if (card) {
   }
   v.addEventListener('playing', () => { if (!rvfc) requestAnimationFrame(pump); });
   if (rvfc) v.requestVideoFrameCallback(pump);
-  window.addEventListener('resize', () => { sizeFilm(); if (v.paused) draw(); });
+  window.addEventListener('resize', ((function(){var w=innerWidth;return function(f){return function(){if(innerWidth===w)return;w=innerWidth;f.apply(this,arguments)}}})())(() => { sizeFilm(); if (v.paused) draw(); }));
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let onScreen = false, loaded = '';

@@ -188,7 +188,7 @@
 
   layout();
   draw(0);
-  window.addEventListener('resize', function () { layout(); draw((performance.now() - t0) / 1000); });
+  window.addEventListener('resize', ((function(){var w=innerWidth;return function(f){return function(){if(innerWidth===w)return;w=innerWidth;f.apply(this,arguments)}}})())(function () { layout(); draw((performance.now() - t0) / 1000); }));
   window.addEventListener('load', function () { layout(); draw(0); });
   // Phones hold the first frame: the field is texture, and scrolling matters more.
   if (reduced || window.matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches) return;

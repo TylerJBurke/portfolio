@@ -152,6 +152,7 @@
   }
 
   var lastY = window.scrollY, ticking = false;
+  var COARSE = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   function frame() {
     ticking = false;
     var y = window.scrollY, vh = window.innerHeight;
@@ -166,8 +167,8 @@
       var max = document.documentElement.scrollHeight - vh;
       bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
     }
-    var k = window.innerWidth < 700 ? 0.5 : 1;
-    for (var i = 0; i < layers.length; i++) {
+    var k = COARSE ? 0 : (window.innerWidth < 700 ? 0.5 : 1);
+    for (var i = 0; k && i < layers.length; i++) {
       var l = layers[i];
       var r = l.el.getBoundingClientRect();
       if (r.width === 0) continue; // hidden by the platform toggle

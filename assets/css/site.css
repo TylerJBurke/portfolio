@@ -3510,3 +3510,60 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 .fm-ds-tabs .fm-tier-row-ds { grid-template-columns: 1fr; gap: 20px; padding-top: 0; border-top: 0; }
 .fm-ds-tabs .fm-ds-n, .fm-ds-tabs .fm-ds-h h3 { display: none; }
 .fm-ds-tabs .fm-ds-h p { margin: 0; max-width: 560px; }
+/* Horizontal carousels on phones scroll sideways only: their phone mockups bleed below the strip, which made the strip scroll vertically too. */
+@media (max-width: 900px) { .showcase, .fm-track, .fm-tabbar, .car-track, .devices, .onb-shots, .st-list { overflow-y: hidden; overscroll-behavior-x: contain; } }
+/* iOS Safari: overflow + radius does not clip the floating card's blurred glass, so the bottom corners went square. Clip explicitly. */
+.tcard-link .tcard[data-tilt] .tcard-main { border-radius: inherit; overflow: hidden; clip-path: inset(0 round 24px); -webkit-mask-image: -webkit-radial-gradient(white, black); isolation: isolate; }
+
+/* ================= Phone polish: calmer, cheaper motion ================= */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* Lighter entrances: short rise and fade, no clip wipes on big images (they stutter and start cropped). */
+  .js .reveal { transform: translateY(18px); transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: min(var(--d, 0s), .15s); }
+  .js figure.reveal, .js .project-art.reveal { clip-path: none; opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .8s var(--ease); }
+  .js figure.reveal.in, .js .project-art.reveal.in { clip-path: none; opacity: 1; transform: none; }
+  .js .shot-card.reveal { transform: translateY(24px); transition: opacity .7s var(--ease), transform .8s var(--ease); }
+  /* Anything inside a sideways strip is already there when you swipe to it. */
+  .js :is(.showcase, .car-track, .devices, .onb-shots, .st-list, .fm-track) .reveal,
+  .js :is(.showcase, .car-track, .devices, .onb-shots, .st-list, .fm-track) .reveal:not(.in) { opacity: 1; transform: none; clip-path: none; transition: none; }
+  /* Blur in keyframes is a full-layer repaint on phones. */
+  @keyframes swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+  .screens img + img, .shot-card.flip .screens img:first-child { filter: none; }
+  /* The background field holds its size while the toolbar slides, instead of stretching. */
+  .fx { height: 100lvh; bottom: auto; }
+  /* Taps, not hovers. */
+  .js a.project:hover .shot-card.reveal.in:nth-child(odd), .js a.project:hover .shot-card.reveal.in:nth-child(even) { transform: none; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+}
+@media (max-width: 760px) {
+  /* Desktop + phone pairs: keep the phone inside the page edge instead of hanging off it. */
+  .pair > .dv.ph { margin: 0 0 -12% 0; }
+  .cs-stage.pair { padding-right: 0; }
+}
+@media (max-width: 900px) {
+  /* Nothing mid-entrance can widen the page, so it never wobbles sideways under a thumb. */
+  html, body { overflow-x: clip; }
+  .dv-js .pair .dv.ph { translate: 0 40px; rotate: 0deg; }
+}
+@media (max-width: 900px) {
+  /* First paint on a phone should feel instant: shorter, earlier hero entrance. */
+  .js .rise { transition: opacity .7s var(--ease) .15s, transform .8s var(--ease) .15s; }
+  .js .tcard.rise, .js .tcard-link .tcard[data-tilt].rise { translate: 0 32px; scale: .98; transition: opacity .7s var(--ease) .1s, translate .9s var(--ease) .1s, scale .9s var(--ease) .1s; }
+}
+@media (max-width: 760px) {
+  /* Desktop + phone pairs on a phone: the window runs full width, the phone sits large and centred under it,
+     overlapping its lower edge, so the iPhone screen is readable instead of a thumbnail hanging off the side. */
+  .pair { grid-template-rows: auto auto auto; }
+  .pair > .dv.win { grid-area: 1 / 1; width: 100%; }
+  .pair > .dv.ph { grid-area: 2 / 1; justify-self: center; align-self: start; width: 60%; margin: -14% 0 0 !important; transform: none !important; }
+  .pair > figcaption { grid-area: 3 / 1; margin-top: 24px; }
+  .dv-js .pair .dv.ph { translate: 0 32px; rotate: 0deg; }
+}
+/* Wide composite images (four phones side by side) swipe on a phone instead of shrinking to thumbnails. */
+@media (max-width: 760px) {
+  .fig-swipe-in { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; overscroll-behavior-x: contain; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .fig-swipe-in::-webkit-scrollbar { display: none; }
+  .fig-swipe-in img { width: 210%; max-width: none; height: auto; }
+  .fig-swipe figcaption::after { content: "  Swipe to see all"; color: rgba(242, 245, 241, .4); }
+}

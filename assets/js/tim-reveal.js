@@ -77,7 +77,7 @@
     }
     size();
     card.classList.add('has-reveal');
-    window.addEventListener('resize', function () { size(); if (done) draw(total); });
+    window.addEventListener('resize', ((function(){var w=innerWidth;return function(f){return function(){if(innerWidth===w)return;w=innerWidth;f.apply(this,arguments)}}})())(function () { size(); if (done) draw(total); }));
     if (reduce) { draw(total); card.classList.add('building', 'built'); return; }
     draw(0);
     new IntersectionObserver(function (en, io) {
