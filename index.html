@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tyler Burke | Senior Product Designer</title>
   <meta name="description" content="Tyler Burke is a Senior Product Designer at The Tie in New York who designs data-heavy products and ships them in code. Lead designer of TIM, The Tie Instant Messenger.">
@@ -17,7 +18,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261353">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261404">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,7 +51,8 @@
             <a class="btn ghost" href="#work">View selected work</a>
           </div>
         </div>
-        <figure class="tcard rise">
+        <a class="tcard-link" href="about/" aria-label="About Tyler Burke">
+        <figure class="tcard rise" data-tilt>
           <div class="tcard-main">
             <div class="tcard-head"><span>Portfolio</span><span>2026</span></div>
             <div class="tcard-photo"><img src="assets/img/home/profile-cliff.jpg?v=5" alt="Portrait of Tyler Burke" width="1640" height="1640" fetchpriority="high"></div>
@@ -61,11 +63,13 @@
               <div><dt>Based in</dt><dd>New York</dd></div>
               <div><dt>Currently</dt><dd>The Tie</dd></div>
               <div><dt>Focus</dt><dd>Financial data</dd></div>
-              <div><dt>Off hours</dt><dd>Oil painting</dd></div>
+              <div><dt>Off hours</dt><dd>Oil painting, reading</dd></div>
             </dl>
             </div>
           </div>
+          <span class="tcard-sheen" aria-hidden="true"></span><span class="tcard-glint" aria-hidden="true"></span>
         </figure>
+        </a>
       </div>
     </section>
 
@@ -78,8 +82,8 @@
       <a class="project" href="tim/" aria-label="Read the case study: TIM, The Tie Instant Messenger">
         <div class="project-head v2">
           <p class="project-tag"><span class="project-num">01</span>Lead case study</p>
-          <h3 class="h1 project-title">TIM, The Tie Instant Messenger</h3>
-          <p class="project-lede">A secure messenger for institutions in crypto. I lead its design across iOS, Android, desktop and web, and ship features alongside a small engineering team.</p>
+          <h3 class="h1 project-title">Taking TIM from zero to launch</h3>
+          <p class="project-lede">The Tie Instant Messenger is secure messaging for institutions in crypto. I lead its design across iOS, Android, desktop and web, and ship features alongside a small engineering team.</p>
           <span class="btn">Read case study <span class="arrow" aria-hidden="true">↗</span></span>
           <dl class="project-facts"><div><dt>Role</dt><dd>Lead Product Designer</dd></div><div><dt>Platforms</dt><dd>iOS, Android, desktop, web</dd></div><div><dt>Years</dt><dd>2025 to present</dd></div></dl>
         </div>
@@ -151,18 +155,22 @@
         </div>
       </a>
 
-      <div class="project">
+      <a class="project" href="frosty-metrics/" aria-label="Read the case study: Frosty Metrics, Chill Factor">
         <div class="project-head v2">
-          <p class="project-tag"><span class="project-num">03</span>In progress</p>
+          <p class="project-tag"><span class="project-num">03</span>Case study</p>
           <h3 class="h1 project-title">Frosty Metrics Refresh</h3>
           <p class="project-lede">A UI transformation that reinvents the look of the site with a refreshing, gamified atmosphere.</p>
-          <span class="project-soon">Case study coming soon</span>
+          <span class="btn">Read case study <span class="arrow" aria-hidden="true">↗</span></span>
           <dl class="project-facts"><div><dt>Role</dt><dd>Lead Senior Product Designer</dd></div><div><dt>Platforms</dt><dd>Avalanche</dd></div></dl>
         </div>
-        <div class="project-art reveal">
-          <img src="assets/img/home/frosty-metrics.png" alt="Frosty Metrics interface refresh" width="1800" height="1125" loading="lazy">
+        <div class="project-art fmh reveal">
+          <span class="fmh-snow" data-fm-snow="0.8" aria-hidden="true"></span>
+          <div class="fmh-win"><div class="fmh-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/img/frosty/ytd.webp?v=2" alt="Frosty Metrics, the year to date breakdown with every activity on one radar" width="2400" height="1540" loading="lazy"></div>
+          <img class="fmh-card fmh-act" src="assets/img/frosty/c-activity.webp?v=1" alt="Daily activity goal and activity metrics with XP progress bars" width="1014" height="1424" loading="lazy">
+          <img class="fmh-card fmh-score" src="assets/img/frosty/c-score.webp?v=1" alt="My score card at Camp 2 with 69,745 XP" width="796" height="778" loading="lazy">
+          <img class="fmh-card fmh-map" src="assets/img/frosty/c-map.webp?v=1" alt="The tier map card with the climb to Camp 2" width="796" height="606" loading="lazy">
         </div>
-      </div>
+      </a>
     </section>
   </main>
 
@@ -181,8 +189,9 @@
     </div>
   </footer>
 
+  <script src="assets/js/fm-snow.js?v=1" defer></script>
   <script src="assets/js/fx.js?v=20261213" defer></script>
-  <script src="assets/js/site.js?v=20261215" defer></script>
+  <script src="assets/js/site.js?v=20261218" defer></script>
   <script src="assets/js/tim-dither.js?v=20261207" defer></script>
 </body>
 </html>

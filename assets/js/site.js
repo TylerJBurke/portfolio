@@ -67,7 +67,9 @@
         requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
       });
     }
-    root.classList.add('loaded');
+    // Two frames first, so the hidden start state is painted and the entrance always plays,
+    // even when cached fonts resolve before the first render.
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('loaded'); }); });
   }
   if (document.fonts && document.fonts.ready) {
     // Never let a slow font hold the page: start after 900ms regardless.
@@ -88,22 +90,6 @@
     setInterval(tick, 15000);
   }
 
-  /* ---------- Hero card: a gentle tilt and sheen toward the pointer ---------- */
-  var tcard = document.querySelector('[data-tilt]');
-  if (tcard && !reduced && window.matchMedia('(hover: hover)').matches) {
-    tcard.addEventListener('pointermove', function (e) {
-      var r = tcard.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      tcard.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
-      tcard.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
-      tcard.style.setProperty('--sx', (x * 100).toFixed(1) + '%');
-      tcard.style.setProperty('--sy', (y * 100).toFixed(1) + '%');
-    });
-    tcard.addEventListener('pointerleave', function () {
-      tcard.style.setProperty('--rx', '0deg');
-      tcard.style.setProperty('--ry', '0deg');
-    });
-  }
 
   /* ---------- Scroll reveals ---------- */
   var revealEls = document.querySelectorAll('.reveal');
