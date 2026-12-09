@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261221">
   <style>
     /* TIM's own brand green, as it appears on the app's dark theme. */
     :root { --accent: #a3ec86; --accent-ink: #0b0d0c; --accent-soft: rgba(163, 236, 134, 0.14); --glow: rgba(96, 190, 78, 0.28); }
@@ -46,7 +46,7 @@
       <header class="wrap cs-hero">
         <p class="eyebrow">Case study</p>
         <h1 data-lines class="display">TIM, The Tie Instant Messenger</h1>
-        <p class="lede rise">A compliance-grade messenger for institutions. As lead product designer I own the mobile and desktop apps, and when the design file stopped being the fastest way to get it right, I started shipping the product myself.</p>
+        <p class="lede rise">A secure messenger for institutions in crypto. I lead its design across iOS, Android, desktop and web, and build much of it alongside a small team of engineers.</p>
         <dl class="cs-meta rise">
           <div><dt>Company</dt><dd>The Tie</dd></div>
           <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
@@ -66,50 +66,54 @@
         </figure>
       </header>
 
-      <!-- Responsibilities -->
+      <!-- Overview -->
       <section class="wrap section" aria-labelledby="s-overview">
         <div class="split">
           <div class="stack">
-            <h2 id="s-overview" class="h2">Key responsibilities</h2>
-            <ul class="pill-list">
-              <li>Product experience across the iOS, Android, desktop and web clients.</li>
-              <li>Design system, theming and brand, from sign-in to the composer.</li>
-              <li>Feature design taken from ticket to merged code, with its tests.</li>
-              <li>Visual verification of every state, light and dark, on both clients.</li>
-            </ul>
+            <p class="eyebrow">Overview</p>
+            <h2 id="s-overview" class="h2">What TIM is</h2>
+            <p class="body">TIM is where funds, market makers and custodians talk across company lines. Every counterparty is verified and every message is part of a compliance record, so it has to feel effortless and be exactly right.</p>
           </div>
-          <div>
-            <p class="lede">TIM is how institutions in digital assets talk to each other: funds, market makers, custodians and the teams inside them. Conversations cross company lines, counterparties are verified, and every message is part of a compliance record. An unread count that lies or a message that lands out of order is not a papercut here. It is a trust problem.</p>
+          <div class="stack">
+            <h3 class="h3">My role</h3>
+            <ul class="pill-list">
+              <li>Design lead for iOS, Android, desktop and web</li>
+              <li>Owner of the design system and brand</li>
+              <li>Engineer across both apps, the API and the database</li>
+              <li>Partner to a small engineering team</li>
+            </ul>
           </div>
         </div>
         <div class="stats reveal" style="margin-top: clamp(40px, 6vw, 72px)">
+          <div class="stat"><b>241</b><span>tickets shipped, design to production</span></div>
           <div class="stat"><b>289</b><span>commits merged to main</span></div>
-          <div class="stat"><b>90+</b><span>tickets taken from design to done</span></div>
-          <div class="stat"><b>1 in 4</b><span>commits shipped with its own test</span></div>
-          <div class="stat"><b>4th</b><span>most active of 30 contributors</span></div>
+          <div class="stat"><b>600+</b><span>test files written or updated</span></div>
+          <div class="stat"><b>3rd</b><span>most commits on the whole team</span></div>
         </div>
-        <p class="small muted" style="margin-top: 14px">Counted from the repository's git history, August to November 2026. Much of this code was written with AI coding agents that I directed and reviewed.</p>
+        <p class="small muted" style="margin-top: 14px">Counted from Linear and the repository's git history, August to November 2026. Much of this code was written with AI coding agents that I directed and reviewed.</p>
       </section>
 
-      <!-- The bar -->
-      <section class="wrap section" aria-labelledby="s-bar">
-        <div class="section-head">
-          <p class="eyebrow">The bar</p>
-          <h2 id="s-bar" class="h2">Three rules every screen is judged against.</h2>
+      <!-- Journey -->
+      <section class="wrap section" aria-labelledby="s-journey">
+        <div class="section-head prose">
+          <p class="eyebrow">Designer and engineer</p>
+          <h2 id="s-journey" class="h2">From designing the product to building it.</h2>
+          <p class="body">On a small team, every handoff costs time. I closed the gap one layer at a time, working alongside the engineers who own the core infrastructure.</p>
         </div>
-        <div class="grid-3">
-          <div class="tile reveal"><span class="num">01</span><h3 class="h3">It is always correct</h3><p>No lost, duplicated or reordered messages. Read state never lies. So I design states from the data outward: what the app knows, what it is still fetching, and what it must never guess.</p></div>
-          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Fast is a number</h3><p>One round trip per navigation, zero frames in the wrong scroll position. Instant first, an honest spinner second, and never an estimated jump or a flash of empty state.</p></div>
-          <div class="tile reveal"><span class="num">03</span><h3 class="h3">Proven, not claimed</h3><p>"It looks right on my machine" does not count. A change is done when a harness has driven the real flow and the screenshots show it, in light and dark, on both clients.</p></div>
-        </div>
+        <ol class="steps four">
+          <li class="reveal"><b>Aug: design in code</b><span>Polish shipped straight into the app.</span></li>
+          <li class="reveal"><b>Sep: both platforms</b><span>Every pattern on mobile and desktop.</span></li>
+          <li class="reveal"><b>Oct: raising the bar</b><span>Tests and CI the whole team relies on.</span></li>
+          <li class="reveal"><b>Nov: full stack</b><span>Features from the database to both apps.</span></li>
+        </ol>
       </section>
 
-      <!-- Core chat and inbox -->
+      <!-- Chat and inbox -->
       <section class="wrap section" aria-labelledby="s-chat">
         <div class="section-head prose">
           <p class="eyebrow">Chat and inbox</p>
-          <h2 id="s-chat" class="h2">The everyday loop, with nothing in the way.</h2>
-          <p class="body">Most of a messenger's value lives in two screens, and I spent the most time here, removing the small frictions people feel hundreds of times a day without being able to name them. "Typing…" now shows in the inbox row itself, so you see a reply coming before you open the chat, and on iOS formatting moved into the native text-selection menu so the composer stays one calm row.</p>
+          <h2 id="s-chat" class="h2">The everyday loop, without friction.</h2>
+          <p class="body">Typing shows in the inbox, new chats exist only once you send, and the composer never shifts under your fingers.</p>
         </div>
         <figure>
           <div class="showcase board v4 v5 cs-board" data-dither="../assets/img/tim/bluenoise-128.png">
@@ -122,19 +126,34 @@
           </div>
           <figcaption>Starting a conversation on desktop and iPhone.</figcaption>
         </figure>
-        <div class="grid-3" style="margin-top: clamp(32px, 5vw, 56px)">
-          <div class="tile reveal"><span class="num">01</span><h3 class="h3">Nothing is created until you send</h3><p>Picking a person used to create an empty chat on the spot. Now the new DM or team chat exists only on your side until the first message goes out. No empty threads, no notifications about nothing.</p></div>
-          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Every chat starts with context</h3><p>A starting-state hero opens each conversation: who this is, which company they belong to and whether that company is verified. You know who you are talking to before you type.</p></div>
-          <div class="tile reveal"><span class="num">03</span><h3 class="h3">The composer never moves</h3><p>On desktop the text dropped one pixel on the first keystroke. I traced it to a 30px mic button morphing into a 32px send button, and fixed both to one size.</p></div>
-        </div>
       </section>
 
-      <!-- Onboarding, invites and auth -->
+      <!-- Brand and design system -->
+      <section class="wrap section" aria-labelledby="s-brand">
+        <div class="section-head prose">
+          <p class="eyebrow">Brand and design system</p>
+          <h2 id="s-brand" class="h2">One system, light and dark.</h2>
+          <p class="body">I led the rebrand and built the theme both apps share, from sign-in to every email.</p>
+        </div>
+        <figure>
+          <div class="showcase board v4 v5 cs-board" data-dither="../assets/img/tim/bluenoise-128.png">
+            <div class="shot-card w8 reveal">
+              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-chat-light.jpg" alt="TIM on desktop in light mode: the inbox beside a team chat" width="1600" height="1000" loading="lazy"></div></div>
+            </div>
+            <div class="shot-card w4 reveal">
+              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-inbox-light.png" alt="TIM on iPhone in light mode: the inbox" width="1206" height="2622" loading="lazy"></div></div>
+            </div>
+          </div>
+          <figcaption>The inbox in light mode on desktop and iPhone.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Onboarding and invites -->
       <section class="wrap section" aria-labelledby="s-onboard">
         <div class="section-head prose">
           <p class="eyebrow">Onboarding and invites</p>
-          <h2 id="s-onboard" class="h2">The first minute sets the trust level.</h2>
-          <p class="body">People arrive at TIM through an invitation from a counterparty. The first screens have to feel like the product of a serious firm, and they have to get a busy person into the conversation they were invited to without detours.</p>
+          <h2 id="s-onboard" class="h2">From invite to first message, fast.</h2>
+          <p class="body">Invites name the company asking, Create account goes straight to the form, and onboarding moves the way iOS does.</p>
         </div>
         <figure>
           <div class="showcase board v4 v5 cs-board" data-dither="../assets/img/tim/bluenoise-128.png">
@@ -145,19 +164,14 @@
           </div>
           <figcaption>Sign-in on desktop, and the mark it is built from.</figcaption>
         </figure>
-        <div class="grid-3" style="margin-top: clamp(32px, 5vw, 56px)">
-          <div class="tile reveal"><span class="num">01</span><h3 class="h3">A sign-in with a point of view</h3><p>I rebranded auth around a pixel wordmark that condenses out of a blue-noise dither field. It is the one place the app is allowed to be expressive, and it is identical on desktop and mobile.</p></div>
-          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Onboarding that feels like iOS</h3><p>A glass back button, a call to action pinned above the home indicator, and step transitions that move the way the system does. Familiar motion makes a new app feel safe.</p></div>
-          <div class="tile reveal"><span class="num">03</span><h3 class="h3">Invites name the company</h3><p>Every TIM email was redesigned, and the invite now says which company is asking you to join. "Create account" goes straight to the form instead of making you choose again.</p></div>
-        </div>
       </section>
 
-      <!-- Compliance and trust -->
+      <!-- Trust -->
       <section class="wrap section" aria-labelledby="s-trust">
         <div class="section-head prose">
-          <p class="eyebrow">Compliance and trust</p>
-          <h2 id="s-trust" class="h2">Trust signals that mean what they say.</h2>
-          <p class="body">In a network of institutions, the interface makes promises: this firm is who it claims to be, this person has read your message. If the UI promises more than the data can back, the design is wrong, however good it looks.</p>
+          <p class="eyebrow">Trust and compliance</p>
+          <h2 id="s-trust" class="h2">Trust signals that are always true.</h2>
+          <p class="body">The verified badge follows a company's business verification, and read receipts come from the same data as the ticks.</p>
         </div>
         <figure>
           <div class="showcase board v4 v5 cs-board" data-dither="../assets/img/tim/bluenoise-128.png">
@@ -170,18 +184,14 @@
           </div>
           <figcaption>Read receipts on desktop and a verified company on iPhone.</figcaption>
         </figure>
-        <div class="grid-2" style="margin-top: clamp(32px, 5vw, 56px)">
-          <div class="tile reveal"><span class="num">01</span><h3 class="h3">The verified seal follows the business</h3><p>The seal used to follow a verified email. That says something about an inbox, not a firm. I moved it to follow the company's business verification and carried the change through desktop, mobile and the events server so the seal means one thing everywhere.</p></div>
-          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Receipts that agree with themselves</h3><p>On a cold open, the details panel listed every member under "Sent" while the ticks on the bubble said "Read". Two parts of the UI were answering one question from different data. I rebuilt the panel on the same cursor the ticks use, so they cannot disagree.</p></div>
-        </div>
       </section>
 
-      <!-- One design, two clients -->
+      <!-- Desktop and mobile -->
       <section class="wrap section" aria-labelledby="s-parity">
         <div class="section-head prose">
-          <p class="eyebrow">One design, two clients</p>
-          <h2 id="s-parity" class="h2">Parity without sameness.</h2>
-          <p class="body">TIM is two codebases. A design decision lands on both in the same slice of work, built from each platform's own primitives, so the apps feel like one product and each feels native where it runs. On mobile that means pages, not sheets: New Message and profile previews are full pushed pages that give the keyboard room.</p>
+          <p class="eyebrow">Desktop and mobile</p>
+          <h2 id="s-parity" class="h2">Two apps, one product.</h2>
+          <p class="body">I design and build in both codebases, so every change lands on mobile and desktop together, native to each.</p>
         </div>
         <figure>
           <div class="showcase board v4 v5 cs-board" data-dither="../assets/img/tim/bluenoise-128.png">
@@ -194,41 +204,40 @@
           </div>
           <figcaption>The Directory on desktop and iPhone.</figcaption>
         </figure>
-        <div class="grid-3" style="margin-top: clamp(32px, 5vw, 56px)">
-          <div class="tile reveal"><span class="num">01</span><h3 class="h3">Polish travels both ways</h3><p>The green and warm-neutral theme started on desktop and I ported it to mobile. The paywall, billing and card polish started on mobile and I ported it to desktop.</p></div>
-          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Directory replaces Connections</h3><p>People were not looking for their connections. They were looking for a firm. The Directory tab, with free quick filters, shipped on both clients together.</p></div>
-          <div class="tile reveal"><span class="num">03</span><h3 class="h3">The desktop app, folded to a phone</h3><p>For the web build I did not start a second mobile UI. The master-detail layout collapses to stacked navigation in a phone shell that matches the native app.</p></div>
-        </div>
       </section>
 
-      <!-- Debugging -->
+      <!-- Discover -->
+      <section class="wrap section" aria-labelledby="s-discover">
+        <div class="section-head prose">
+          <p class="eyebrow">Discover</p>
+          <h2 id="s-discover" class="h2">The market, inside the messenger.</h2>
+          <p class="body">Fundraising news on every firm in the Directory, one tap from a conversation.</p>
+        </div>
+        <figure>
+          <div class="showcase board v4 v5 cs-board" data-dither="../assets/img/tim/bluenoise-128.png">
+            <div class="shot-card w8 reveal" data-video="../assets/video/tim/desktop-demo-discover.mp4" data-bar="discover" data-beats="0.5,13.4,Discover:Fundraising news on every firm" data-cam="0,50,50,1">
+              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-discover.jpg" alt="TIM desktop Discover page with recent fundraising across firms" width="1600" height="1000" loading="lazy"></div></div>
+            </div>
+            <div class="shot-card w4 reveal">
+              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-discover.png" alt="TIM iPhone Discover page with recent fundraising" width="1206" height="2622" loading="lazy"></div></div>
+            </div>
+          </div>
+          <figcaption>Discover on desktop and iPhone.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Challenges -->
       <section class="wrap section" aria-labelledby="s-bugs">
         <div class="section-head prose">
-          <p class="eyebrow">Beyond design</p>
-          <h2 id="s-bugs" class="h2">Debugging as a designer.</h2>
-          <p class="body">A designer notices when something is off by a pixel or a beat. I learned to follow that feeling down into the code until I found the cause, and then to fix it.</p>
+          <p class="eyebrow">Key challenges</p>
+          <h2 id="s-bugs" class="h2">Three flows that took the most work.</h2>
+          <p class="body">Each meant redesigning the journey, then fixing what sat underneath it with engineering.</p>
         </div>
         <div class="grid-3">
-          <div class="tile reveal"><span class="num">01</span><h3 class="h3">Every attachment failed to send</h3><p>Messages with a photo, video or file showed "Not delivered". The outbox sent the media type <code>image</code> where the server only accepts <code>images</code>. I fixed the type and added a regression test so it cannot drift again.</p></div>
-          <div class="tile reveal"><span class="num">02</span><h3 class="h3">The composer dipped on the mic</h3><p>Starting a voice note dropped the composer about 26px and dismissed the keyboard, because recording swapped its whole content tree. Now one persistent tree hides its controls under the recorder, so nothing remounts and nothing moves.</p></div>
-          <div class="tile reveal"><span class="num">03</span><h3 class="h3">Deleted messages kept their photos</h3><p>Attachments had no deleted check of their own, and the delete missed sibling photos still uploading. I guarded attachments on the deleted state and included in-flight uploads in the delete.</p></div>
+          <div class="tile reveal"><span class="num">01</span><h3 class="h3">Working across companies</h3><p>Clear cues for which firm you are in, and removals that truly remove you from every chat.</p></div>
+          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Staying in sync</h3><p>Unread counts, mentions and receipts moved onto one rule, so every device agrees.</p></div>
+          <div class="tile reveal"><span class="num">03</span><h3 class="h3">Upgrading to paid</h3><p>A paywall that previews what you unlock, and a one-tap ask to an owner.</p></div>
         </div>
-      </section>
-
-      <!-- Process -->
-      <section class="wrap section" aria-labelledby="s-process">
-        <div class="section-head prose">
-          <p class="eyebrow">Process</p>
-          <h2 id="s-process" class="h2">How a decision becomes a merged change.</h2>
-          <p class="body">I still start in Figma when a problem needs exploring. But for most of TIM the real material is the running app, so this loop is where the design work happens. I direct AI coding agents through it, read what they produce, and own the result.</p>
-        </div>
-        <ol class="steps">
-          <li class="reveal"><b>Ticket</b><span>Every change gets one, written as the full slice: data, API, both clients, tests.</span></li>
-          <li class="reveal"><b>Design in code</b><span>Build it in the real app with each platform's own components.</span></li>
-          <li class="reveal"><b>Test</b><span>A feature ships with a spec. A fix ships with a test that failed before it.</span></li>
-          <li class="reveal"><b>Verify by eye</b><span>A harness drives the real flow and screenshots every state, light and dark.</span></li>
-          <li class="reveal"><b>Ship</b><span>Pull request, review, release train. The ticket closes in production.</span></li>
-        </ol>
       </section>
 
       <!-- Outcome and reflection -->
@@ -236,14 +245,13 @@
         <div class="split" style="align-items: start">
           <div class="stack">
             <p class="eyebrow">Outcome</p>
-            <h2 class="h2">One product, native everywhere.</h2>
-            <p class="body">TIM runs on iOS, Android, desktop and web from one set of design decisions. Its trust signals mean one thing on every client, and the everyday loop of inbox, chat and composer has had its small frictions taken out.</p>
+            <h2 class="h2">Results</h2>
+            <p class="body">One product across four platforms, shipped faster by a small team because design and engineering are no longer separate steps.</p>
           </div>
           <div class="stack">
             <p class="eyebrow">Reflection</p>
-            <h2 id="s-reflect" class="h2">What changed in how I work.</h2>
-            <p class="body">The hardest part was never a single screen. It was holding one product together across two codebases while the rules stayed strict. Design files could describe that standard. They could not enforce it. Working in code closed the gap: I argue for decisions with a running build instead of a mockup, and the distance between noticing something and fixing it is now minutes.</p>
-            <p class="body" style="margin-top: 0">I am still a designer first. I just do not stop at the edge of the canvas anymore.</p>
+            <h2 id="s-reflect" class="h2">What I learned</h2>
+            <p class="body">Working in code lets me hold the product to the standard I design for. I am still a designer first. I just no longer stop at the handoff.</p>
           </div>
         </div>
       </section>

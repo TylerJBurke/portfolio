@@ -198,6 +198,7 @@ a.project:hover .project-art.contain > img { transform: scale(1.06); }
 .steps li::after { content: "0" counter(step); font-family: var(--sans); font-size: 14px; letter-spacing: 0; color: var(--muted); order: -1; }
 .steps b { font-weight: 600; font-size: 18px; }
 .steps span { font-size: 15px; color: var(--ink-2); }
+.steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 figure img { border-radius: 10px; }
 figcaption { margin-top: 16px; font-family: var(--sans); font-size: 14px; letter-spacing: 0; color: var(--muted); }
@@ -289,7 +290,7 @@ figcaption { margin-top: 16px; font-family: var(--sans); font-size: 14px; letter
   .project-head { grid-template-columns: minmax(40px, auto) minmax(0, 1fr); }
   .project-side { grid-column: 2; }
   .about-photo { position: static; max-width: 420px; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; border-top: 0; }
+  .steps, .steps.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; border-top: 0; }
   .steps li { border-top: 1px solid var(--line-2); }
   .grid-3 { grid-template-columns: 1fr; }
   .cs-meta, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
@@ -305,7 +306,7 @@ figcaption { margin-top: 16px; font-family: var(--sans); font-size: 14px; letter
   .project-art.devices { padding: 9% 6% 0; }
   .project-art.devices .phone { width: 27%; left: 4%; bottom: -10%; }
   .view-pill { display: none; }
-  .steps { grid-template-columns: 1fr; }
+  .steps, .steps.four { grid-template-columns: 1fr; }
   .bug dl > div { grid-template-columns: 1fr; gap: 2px; }
   .platform-toggle button { min-width: 112px; }
   .phones { gap: 10px; }
