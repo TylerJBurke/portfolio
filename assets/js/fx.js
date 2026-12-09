@@ -93,7 +93,7 @@
     }
     gl.uniform2f(uR, w, hgt);
     // Narrow screens have no quiet margins, so the whole field is turned down.
-    gl.uniform1f(uK, window.innerWidth < 700 ? 0.62 : 1.0);
+    gl.uniform1f(uK, window.innerWidth < 700 ? 0.52 : 0.82);
   }
 
   var scroll = 0, scrollTo = 0, mx = 0, my = 0, mxTo = 0, myTo = 0;
@@ -102,7 +102,8 @@
     scroll += (scrollTo - scroll) * 0.08;
     mx += (mxTo - mx) * 0.04;
     my += (myTo - my) * 0.04;
-    gl.uniform1f(uT, ms / 1000);
+    // Start the drift at the warm left-edge leak (t = 94 s), not at t = 0.
+    gl.uniform1f(uT, ms / 1000 + 94);
     gl.uniform1f(uS, scroll);
     gl.uniform2f(uM, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -123,7 +124,7 @@
   }
   function start() {
     cancelAnimationFrame(raf);
-    if (still.matches || document.hidden) { scroll = 0; draw(52000); return; }
+    if (still.matches || document.hidden) { scroll = 0; draw(0); return; }
     raf = requestAnimationFrame(loop);
   }
 
@@ -132,7 +133,7 @@
   window.addEventListener('resize', function () {
     if (LITE && window.innerWidth === lastW) return;
     lastW = window.innerWidth;
-    resize(); if (still.matches) draw(52000);
+    resize(); if (still.matches) draw(0);
   });
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
