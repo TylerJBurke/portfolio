@@ -79,8 +79,12 @@
   var uK = gl.getUniformLocation(prog, 'k');
   var uS = gl.getUniformLocation(prog, 'sc');
   var uM = gl.getUniformLocation(prog, 'ms');
-  // One composition for the whole site, so the backdrop carries across page transitions.
-  gl.uniform1f(gl.getUniformLocation(prog, 'seed'), 3.1);
+  // A new composition each visit, kept for the session so it carries across page transitions.
+  var SEED, T0;
+  try { SEED = parseFloat(sessionStorage.getItem('fx-seed')); T0 = parseFloat(sessionStorage.getItem('fx-t0')); } catch (e) {}
+  if (!(SEED >= 0)) { SEED = Math.random() * 40; T0 = Math.random() * 600; try { sessionStorage.setItem('fx-seed', SEED); sessionStorage.setItem('fx-t0', T0); } catch (e) {} }
+  gl.uniform1f(gl.getUniformLocation(prog, 'seed'), SEED);
+  var SPEED = 2.6; // how fast the light drifts
 
   var SCALE = 0.5; // render at half size; the browser smooths it back up
   function resize() {
@@ -102,8 +106,8 @@
     scroll += (scrollTo - scroll) * 0.08;
     mx += (mxTo - mx) * 0.04;
     my += (myTo - my) * 0.04;
-    // Start the drift at the warm left-edge leak (t = 94 s), not at t = 0.
-    gl.uniform1f(uT, ms / 1000 + 94);
+    // Each visit starts somewhere new in the drift, and the drift runs faster than real time.
+    gl.uniform1f(uT, (ms / 1000) * SPEED + T0);
     gl.uniform1f(uS, scroll);
     gl.uniform2f(uM, mx, my);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

@@ -1942,7 +1942,6 @@ html::before { opacity: 0.25; }
 .tim-row .float.r { left: auto; right: 9%; }
 .tim-row .phone { left: 14%; width: 72%; top: 29%; border-radius: 13% / 6%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 5px #0f100f, 0 0 0 6px rgba(255, 255, 255, 0.08), 0 40px 70px -18px rgba(0, 0, 0, 0.85); }
 .tim-row .float { width: 112%; }
-.tim-row .shot-card::after { content: none; }
 /* TIM row framing: the chat pane starts on its own left edge and runs off the right;
    the company drawer stands centred like the phone. */
 .tim-row .g1 .float { left: 9%; right: auto; width: 128%; border-radius: 12px 0 0 12px; }
@@ -2174,3 +2173,37 @@ html::before { opacity: 0.25; }
 .devices-mob .dv.ph:nth-child(3) { transform: translateY(clamp(-24px, -2vw, -12px)); }
 @media (max-width: 900px) { .devices-mob { grid-template-columns: repeat(3, 1fr); } }
 .devices-onb { grid-template-columns: repeat(3, 1fr); }
+/* TIM case study devices on phones: windows stack, iPhones swipe. */
+@media (max-width: 760px) {
+  .devices-onb { grid-template-columns: 1fr; }
+  .devices-onb .dv.wide2 { grid-column: auto; grid-row: auto; }
+  .devices-mob { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 20px 24px; margin: 0 -20px; scrollbar-width: none; }
+  .devices-mob::-webkit-scrollbar { display: none; }
+  .devices-mob .dv.ph { flex: 0 0 58%; scroll-snap-align: center; transform: none !important; }
+  .devices-mob .dv.ph img { border-radius: 30px; }
+}
+.shot-card.g1, .shot-card.g2, .shot-card.g3, .shot-card.g4 { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+/* TIM row: the card edge sits on the top layer so screens never cover it. */
+.tim-row .shot-card { box-shadow: none; }
+.tim-row .shot-card::before { opacity: 1; background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.tim-row .shot-card:hover::before { background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 40%, transparent 65%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+/* TIM row: lift the dither shapes out from behind the screens so the green reads around them. */
+.tim-row .shot-card.g1, .tim-row .shot-card.g2, .tim-row .shot-card.g3, .tim-row .shot-card.g4 { background-size: 140% auto; background-position: 50% 100%; }
+/* TIM row: screens fade out into the dither instead of under a dark band. */
+.tim-row .shot-card > .float, .tim-row .shot-card > .phone { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 96%); mask-image: linear-gradient(180deg, #000 55%, transparent 96%); }
+/* TIM row: the card bottom fades to dark, over the dither and the screens. */
+.tim-row .shot-card::after { z-index: 4; height: 42%; background: linear-gradient(180deg, rgba(11, 12, 11, 0) 0%, rgba(11, 12, 11, 0.7) 50%, #0b0c0b 92%); }
+.tim-row .shot-card .tim-person, .tim-row .shot-card .ios-note { z-index: 5; }
+.tim-row .shot-card::after { height: 46%; background: linear-gradient(180deg, rgba(11, 12, 11, 0) 0%, rgba(11, 12, 11, 0.85) 42%, #0b0c0b 72%); }
+@media (max-width: 760px) { .tim-row .shot-card::after { height: 40%; } }
+.tim-row .shot-card::after { display: block; }
+/* Softer bottom fade. */
+.tim-row .shot-card::after { height: 34%; background: linear-gradient(180deg, rgba(11, 12, 11, 0) 0%, rgba(11, 12, 11, 0.55) 55%, rgba(11, 12, 11, 0.92) 100%); }
+@media (max-width: 760px) { .tim-row .shot-card::after { height: 32%; } }
+/* TIM row: a muted dither, darkened under a flat veil of the ground colour. */
+.tim-row .shot-card.g1 { background-image: linear-gradient(rgba(11, 12, 11, 0.45), rgba(11, 12, 11, 0.45)), url(../img/tim/home/g1.webp?v=2); }
+.tim-row .shot-card.g2 { background-image: linear-gradient(rgba(11, 12, 11, 0.45), rgba(11, 12, 11, 0.45)), url(../img/tim/home/g2.webp); }
+.tim-row .shot-card.g3 { background-image: linear-gradient(rgba(11, 12, 11, 0.45), rgba(11, 12, 11, 0.45)), url(../img/tim/home/g3.webp); }
+.tim-row .shot-card.g4 { background-image: linear-gradient(rgba(11, 12, 11, 0.45), rgba(11, 12, 11, 0.45)), url(../img/tim/home/g4.webp); }
+.tim-row .shot-card.g1, .tim-row .shot-card.g2, .tim-row .shot-card.g3, .tim-row .shot-card.g4 { background-size: 100% 100%, 140% auto; background-position: center, 50% 100%; }
+.tim-row .shot-card > .float, .tim-row .shot-card > .phone { -webkit-mask-image: none; mask-image: none; }
