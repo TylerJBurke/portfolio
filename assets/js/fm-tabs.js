@@ -20,13 +20,27 @@
     });
     box.insertBefore(bar, box.firstChild);
     function place(i) { var b = btns[i]; pill.style.width = b.offsetWidth + 'px'; pill.style.transform = 'translateX(' + b.offsetLeft + 'px)'; }
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function show(i, user) {
+      // Ease the box between panel heights instead of letting the page jump.
+      var from = user && !reduced ? box.offsetHeight : 0;
       panels.forEach(function (p, k) {
         var on = k === i; p.hidden = !on; p.classList.toggle('fm-pn-on', on && !!user);
         btns[k].setAttribute('aria-selected', on ? 'true' : 'false'); btns[k].tabIndex = on ? 0 : -1;
       });
       if (user) [].forEach.call(panels[i].querySelectorAll('.reveal'), function (r) { r.classList.add('in'); });
       place(i);
+      if (from) {
+        box.style.height = '';
+        var to = box.offsetHeight;
+        if (Math.abs(to - from) > 2) {
+          box.classList.add('fm-sizing'); box.style.height = from + 'px';
+          box.offsetHeight; // commit the start height
+          box.style.height = to + 'px';
+          clearTimeout(box._t);
+          box._t = setTimeout(function () { box.style.height = ''; box.classList.remove('fm-sizing'); }, 520);
+        }
+      }
     }
     show(0);
     window.addEventListener('resize', function () { place(btns.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; })); });

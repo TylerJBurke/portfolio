@@ -3567,3 +3567,41 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
   .fig-swipe-in img { width: 210%; max-width: none; height: auto; }
   .fig-swipe figcaption::after { content: "  Swipe to see all"; color: rgba(242, 245, 241, .4); }
 }
+
+/* ================= Motion pass: one system, compositor-only ================= */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-soft: cubic-bezier(0.22, 1, 0.36, 1); --t-enter: .9s; --t-move: 1.1s; }
+/* Page to page: a quick fade out, a soft rise in. No full-page blur, which drops frames on every navigation. */
+::view-transition-old(root) { animation: vt2-out .26s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt2-in .6s var(--ease-out) .04s both; }
+@keyframes vt2-out { to { opacity: 0; transform: translate3d(0, -8px, 0); } }
+@keyframes vt2-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+/* Scroll reveals: shorter travel, one rhythm, GPU-friendly. */
+.js .reveal { transform: translate3d(0, 26px, 0); transition: opacity var(--t-enter) var(--ease-soft), transform var(--t-move) var(--ease-out); transition-delay: var(--d, 0s); }
+.js .reveal.in { transform: translate3d(0, 0, 0); }
+/* Images used to wipe open with an animated clip-path, which repaints the whole image every frame.
+   They now settle in with opacity, a short rise and a hint of scale: same feel, compositor only. */
+.js figure.reveal, .js .project-art.reveal { clip-path: none; opacity: 0; transform: translate3d(0, 28px, 0) scale(.985); transition: opacity 1s var(--ease-soft), transform 1.3s var(--ease-out); transition-delay: var(--d, 0s); }
+.js figure.reveal.in, .js .project-art.reveal.in { clip-path: none; opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+.js .project-art.fmh.reveal, .js .project-art.fmh.reveal.in { transform: none; opacity: 1; }
+/* Tab panels cross-fade while the box eases to its new height (fm-tabs.js). */
+.fm-tabs { transition: height .5s var(--ease-out); }
+.fm-tabs.fm-sizing { overflow: hidden; }
+.fm-pn-on { animation: fm-pn-in2 .5s var(--ease-out) both; }
+@keyframes fm-pn-in2 { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+/* How it started: chapters slide a touch less and fade a touch faster. */
+.fm-hs.fm-st-on > .fm-hs-i { transition: opacity .5s var(--ease-soft), visibility 0s .5s; }
+.fm-hs.fm-st-on > .fm-hs-i.on { transition: opacity .6s var(--ease-soft) .08s, visibility 0s; }
+/* Buttons and links respond quickly and settle gently. */
+.btn { transition: transform .35s var(--ease-out), background-color .25s ease, color .25s ease, border-color .25s ease; }
+.btn:active { transform: scale(.97); transition-duration: .1s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .js .reveal, .js figure.reveal, .js .project-art.reveal { transform: none; transition: opacity .3s linear; }
+  .fm-tabs { transition: none; }
+}
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .js .reveal { transform: translate3d(0, 16px, 0); transition: opacity .6s var(--ease-soft), transform .8s var(--ease-out); transition-delay: min(var(--d, 0s), .15s); }
+  .js figure.reveal, .js .project-art.reveal { transform: translate3d(0, 18px, 0); transition: opacity .6s var(--ease-soft), transform .85s var(--ease-out); transition-delay: 0s; }
+  .js :is(.showcase, .car-track, .devices, .onb-shots, .st-list, .fm-track) .reveal { opacity: 1; transform: none; transition: none; }
+  ::view-transition-new(root) { animation-duration: .45s; }
+}
