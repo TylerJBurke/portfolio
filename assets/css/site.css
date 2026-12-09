@@ -3207,3 +3207,17 @@ a.project:hover .project-art.fmh > img.fmh-map { transform: translateY(-4%); }
 .js .tcard-glass { opacity: 0; transition: opacity 0.9s var(--ease) 0.7s; }
 .js.loaded .tcard-glass { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .js .tcard-glass { opacity: 1; transition: none; } }
+/* Header badge: one smooth assembly. Layers settle in order with no overshoot, on the compositor,
+   and a single shadow sits on the whole badge instead of one per moving layer. */
+.fm-hl:nth-child(n + 3) img { filter: none; }
+.fm-head-badge { filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.5)); }
+.js .fm-hl { will-change: opacity, translate, scale; opacity: 0; translate: 0 calc((var(--i) - 2.5) * -16px); scale: 0.985;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), translate 1.4s cubic-bezier(0.16, 1, 0.3, 1), scale 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(0.3s + var(--i) * 0.12s); }
+.js.loaded .fm-hl { opacity: 1; translate: none; scale: 1; }
+/* Smoother still: no scale (resampling a raster layer shimmers), shorter travel, longer ease */
+.js .fm-hl { scale: none; translate: 0 calc((var(--i) - 2.5) * -10px); backface-visibility: hidden;
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), translate 1.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.35s + var(--i) * 0.1s); }
+.js.loaded .fm-hl { translate: 0 0; }
+.fm-head-badge { animation-delay: 3s; }
