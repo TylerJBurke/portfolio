@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261305">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261350">
   <style>
     /* TIM's own brand green, as it appears on the app's dark theme. */
     :root { --accent: #a3ec86; --accent-ink: #0b0d0c; --accent-soft: rgba(163, 236, 134, 0.14); --glow: rgba(96, 190, 78, 0.28); }
@@ -53,217 +53,283 @@
           <div><dt>Platform</dt><dd>iOS, Android, desktop and web</dd></div>
           <div><dt>Timeline</dt><dd>2025 to present</dd></div>
         </dl>
-        <figure class="cs-stage">
-          <div class="showcase board v4 v5 cs-board">
-            <div class="shot-card w8 reveal" style="background-image: url(../assets/img/tim/bg/hero-desk.webp)">
-              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-chat.jpg?v=2" alt="TIM on desktop: the inbox beside a team chat with replies, a mention, a PDF and reactions" width="2880" height="1800"></div></div>
-            </div>
-            <div class="shot-card w4 green reveal">
-              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-inbox.png" alt="TIM on iPhone: the inbox with unread conversations" width="1206" height="2622"></div></div>
-            </div>
-          </div>
+        <figure class="cs-stage pair hero-pair reveal" data-hero-motion>
+          <div class="dv win"><div class="hm-desk" data-hm-desk role="img" aria-label="TIM on desktop: the welcome screen opens into a group chat where a block trade is agreed in real time, then the group details drawer slides open">
+            <img class="hm-base" src="../assets/img/tim/hero/base.webp?v=1" alt="" decoding="async">
+            <div class="hm-side"><div class="hm-slot" data-slot="0"><img class="" src="../assets/img/tim/hero/s_hugo.webp?v=1" alt="" decoding="async"></div><div class="hm-slot" data-slot="1"><img class="" src="../assets/img/tim/hero/s_lattice.webp?v=1" alt="" decoding="async"></div><div class="hm-slot" data-slot="2"><img class="" src="../assets/img/tim/hero/s_flowbit.webp?v=1" alt="" decoding="async"></div><div class="hm-slot hm-hx" data-slot="3"><img class="" src="../assets/img/tim/hero/h0.webp?v=1" alt="" decoding="async"><img class="" src="../assets/img/tim/hero/h1.webp?v=1" alt="" decoding="async"><img class="" src="../assets/img/tim/hero/h2.webp?v=1" alt="" decoding="async"><img class="" src="../assets/img/tim/hero/h3.webp?v=1" alt="" decoding="async"><img class="" src="../assets/img/tim/hero/h4.webp?v=1" alt="" decoding="async"><img class="" src="../assets/img/tim/hero/h5.webp?v=1" alt="" decoding="async"><img class="" src="../assets/img/tim/hero/h6.webp?v=1" alt="" decoding="async"></div></div>
+            <div class="hm-pane"><img class="hm-hist" src="../assets/img/tim/hero/hist.webp?v=3" alt="" decoding="async"><div class="hm-row" data-h="88"><img class="" src="../assets/img/tim/hero/r1.webp?v=1" alt="" decoding="async"></div><div class="hm-row" data-h="58"><img class="" src="../assets/img/tim/hero/r2.webp?v=1" alt="" decoding="async"></div><div class="hm-row" data-h="58"><img class="" src="../assets/img/tim/hero/r3.webp?v=1" alt="" decoding="async"></div><div class="hm-row" data-h="29"><img class="" src="../assets/img/tim/hero/r3r.webp?v=1" alt="" decoding="async"></div><div class="hm-row" data-h="58"><img class="" src="../assets/img/tim/hero/r4.webp?v=1" alt="" decoding="async"></div><div class="hm-row" data-h="58"><img class="" src="../assets/img/tim/hero/r5.webp?v=1" alt="" decoding="async"></div></div>
+            <div class="hm-comp"><img class="hm-ca" src="../assets/img/tim/hero/compA.webp?v=1" alt="" decoding="async"><img class="hm-cb" src="../assets/img/tim/hero/compB.webp?v=1" alt="" decoding="async"><span class="hm-text"><img class="" src="../assets/img/tim/hero/ctext.webp?v=1" alt="" decoding="async"></span><i class="hm-caret"></i></div>
+            <img class="hm-dpane" src="../assets/img/tim/hero/dpane.webp?v=1" alt="" decoding="async"><img class="hm-dpanel" src="../assets/img/tim/hero/dpanel.webp?v=1" alt="" decoding="async">
+            <video class="hm-welcome" src="../assets/video/tim/desktop-demo-signin.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+          </div></div>
+          <div class="dv ph"><div class="hm-phone" data-hm-phone role="img" aria-label="TIM on iPhone: a verified contact&rsquo;s profile scrolling through company, connection and verification details">
+            <img class="hm-pc" src="../assets/img/tim/hero/p-content.webp?v=1" alt="" decoding="async"><div class="hm-pblur"></div><img class="hm-phead" src="../assets/img/tim/hero/p-head.png?v=1" alt="" decoding="async">
+          </div></div>
           <figcaption>Real builds of the app running on mock data. Every person, firm and message shown is fictional.</figcaption>
         </figure>
       </header>
 
-      <!-- Overview -->
+      <!-- Responsibilities -->
       <section class="wrap section" aria-labelledby="s-overview">
         <div class="split">
           <div class="stack">
-            <p class="eyebrow">Overview</p>
-            <h2 id="s-overview" class="h2">What TIM is</h2>
-            <p class="body">TIM is where funds, market makers and custodians talk across company lines. Every counterparty is verified and every message is part of a compliance record, so it has to feel effortless and be exactly right.</p>
-          </div>
-          <div class="stack">
-            <h3 class="h3">My role</h3>
+            <h2 id="s-overview" class="h2">Key responsibilities</h2>
             <ul class="pill-list">
-              <li>Design lead for iOS, Android, desktop and web</li>
-              <li>Owner of the design system and brand</li>
-              <li>Engineer across both apps, the API and the database</li>
-              <li>Partner to a small engineering team</li>
+              <li>Product design across iOS, Android, desktop and web.</li>
+              <li>Owned the brand and the design system both apps share.</li>
+              <li>Built features in code across both apps, the API and the database.</li>
+              <li>Partnered with a small engineering team on every release.</li>
             </ul>
           </div>
+          <p class="lede">Crypto runs on chat, and most of it ran on apps built for everyone. TIM is the messenger built for the desk: every person and firm is verified, client relationships belong to the firm, and every message can be archived for compliance. My job was to make all of that feel as easy as the apps people already used.</p>
         </div>
       </section>
 
-      <!-- Journey -->
-      <section class="wrap section" aria-labelledby="s-journey">
+      <!-- Problem -->
+      <section class="wrap section" aria-labelledby="s-problem">
         <div class="section-head prose">
-          <p class="eyebrow">Designer and engineer</p>
-          <h2 id="s-journey" class="h2">From designing the product to building it.</h2>
-          <p class="body">On a small team, every handoff costs time. I closed the gap one layer at a time, working alongside the engineers who own the core infrastructure.</p>
+          <p class="eyebrow">The problem</p>
+          <h2 id="s-problem" class="h2">Desks were doing deals on apps they could not trust.</h2>
+          <p class="body">Before TIM, deals between funds, OTC desks and exchanges were negotiated in Telegram and WhatsApp groups. Those apps are fast and familiar, but they were built for everyone, and a trading desk needs three things they will never offer.</p>
         </div>
-        <ol class="steps four">
-          <li class="reveal"><b>Aug: design in code</b><span>Polish shipped straight into the app.</span></li>
-          <li class="reveal"><b>Sep: both platforms</b><span>Every pattern on mobile and desktop.</span></li>
-          <li class="reveal"><b>Oct: raising the bar</b><span>Tests and CI the whole team relies on.</span></li>
-          <li class="reveal"><b>Nov: full stack</b><span>Features from the database to both apps.</span></li>
-        </ol>
+        <div class="grid-3">
+          <div class="tile reveal"><span class="num">01</span><h3 class="h3">Who am I talking to?</h3><p>Anyone can sign up under any name. Impersonation and phishing were a daily risk, with no way to tell a real counterparty from a fake one.</p></div>
+          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Who owns the client?</h3><p>Client chats lived on personal phones. When a trader left the firm, their clients and the whole history left with them.</p></div>
+          <div class="tile reveal"><span class="num">03</span><h3 class="h3">What was actually said?</h3><p>Compliance teams had no reliable record of how their people spoke to clients, and no way to control it.</p></div>
+        </div>
+        <p class="body prose" style="margin-top: clamp(40px, 5vw, 72px)">The brief was to keep everything people liked about the apps they already used, then add verification, firm ownership and a complete record without any of it feeling like work. Most of my design decisions came back to that trade-off.</p>
       </section>
 
-      <!-- Chat and inbox -->
+      <!-- Conversations -->
       <section class="wrap section" aria-labelledby="s-chat">
         <div class="section-head prose">
-          <p class="eyebrow">Chat and inbox</p>
-          <h2 id="s-chat" class="h2">The everyday loop, without friction.</h2>
-          <p class="body">Typing shows in the inbox, new chats exist only once you send, and the composer never shifts under your fingers.</p>
+          <p class="eyebrow">Conversations</p>
+          <h2 id="s-chat" class="h2">Every counterparty, one inbox.</h2>
+          <p class="body">The inbox is where people spend their day, so it had to stay calm when dozens of firms are talking at once. Rows show who is typing, who mentioned you and what is unread, and a group chat with six firms reads as clearly as a one-to-one.</p>
         </div>
-        <figure>
-          <div class="showcase board v4 v5 cs-board">
-            <div class="shot-card w8 reveal" style="background-image: url(../assets/img/tim/bg/chat-desk.webp)">
-              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-draft.jpg?v=2" alt="TIM on desktop: a new message draft with recipients chosen and text typed, before the chat exists" width="2880" height="1800" loading="lazy"></div></div>
-            </div>
-            <div class="shot-card w4 reveal" style="background-image: url(../assets/img/tim/bg/chat-phone.webp)">
-              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-draft.png" alt="TIM on iPhone: the New Message page with recipients and a typed message" width="1206" height="2622" loading="lazy"></div></div>
-            </div>
-          </div>
-          <figcaption>Starting a conversation on desktop and iPhone.</figcaption>
+        <figure class="pair reveal">
+          <div class="dv win"><img src="../assets/img/tim/cs/chat-details.webp" alt="TIM on desktop: a group chat with its members and settings open" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/cs/m-chat.webp" alt="TIM on iPhone: the same group chat" width="804" height="1748" loading="lazy"></div>
+          <figcaption>A group chat with six firms, on desktop and iPhone.</figcaption>
         </figure>
-      </section>
-
-      <!-- Brand and design system -->
-      <section class="wrap section" aria-labelledby="s-brand">
-        <div class="section-head prose">
-          <p class="eyebrow">Brand and design system</p>
-          <h2 id="s-brand" class="h2">One system, light and dark.</h2>
-          <p class="body">I led the rebrand and built the theme both apps share, from sign-in to every email.</p>
+        <div class="grid-2" style="margin-top: clamp(32px, 5vw, 56px)">
+          <p class="body">Starting a chat used to create an empty conversation the moment you picked someone. Now a chat only exists once you send, so nobody receives a blank thread and the inbox never fills with drafts.</p>
+          <p class="body" style="margin-top: 0">The composer was rebuilt so it never jumps while you type, attach a file or reply to a message. Replies, mentions, files and reactions all follow one set of patterns on both platforms.</p>
         </div>
-        <figure>
-          <div class="showcase board v4 v5 cs-board">
-            <div class="shot-card w8 reveal" style="background-image: url(../assets/img/tim/bg/brand-desk.webp)">
-              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-chat-light.jpg?v=2" alt="TIM on desktop in light mode: the inbox beside a team chat" width="2880" height="1800" loading="lazy"></div></div>
-            </div>
-            <div class="shot-card w4 reveal" style="background-image: url(../assets/img/tim/bg/brand-phone.webp)">
-              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-inbox-light.png" alt="TIM on iPhone in light mode: the inbox" width="1206" height="2622" loading="lazy"></div></div>
-            </div>
+        <div class="carousel more-shots reveal" data-carousel>
+          <div class="car-head"><p class="car-title">More in Conversations</p><span class="car-count"></span><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="car-next" aria-label="Next screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+          <div class="car-track" tabindex="0" aria-label="More in Conversations">
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-replies.webp?v=2" alt="TIM on desktop: a chat with a quoted reply, a mention, a file and a voice message" width="1000" height="1250" loading="lazy"><figcaption><b>Replies and mentions</b>Quote a message, mention a person, attach a file or a voice note.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-voice.webp?v=9" alt="TIM on desktop: a voice message paused part way, its waveform filled to where it stopped" width="1000" height="1250" loading="lazy"><figcaption><b>Voice messages</b>Record a note instead of typing it. The waveform fills as it plays.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-menu.webp?v=9" alt="TIM on desktop: the actions menu on a message, with quick reactions" width="1000" height="1250" loading="lazy"><figcaption><b>Message actions</b>Reply, react, forward, copy or save to your notes, each with a shortcut.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-chatmenu.webp?v=9" alt="TIM on desktop: right-clicking a chat in the inbox opens preview, mark as read, mute, members, tags, bulk select, leave and archive" width="1000" height="1250" loading="lazy"><figcaption><b>Chat actions</b>Right-click any chat to preview, mute, tag or archive it without opening it.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-react.webp?v=3" alt="TIM on desktop: the reaction picker" width="1000" height="1250" loading="lazy"><figcaption><b>Reactions</b>Recent reactions first, then the full emoji set.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-delivery.webp?v=1" alt="TIM on desktop: delivery details for a message, with two people who read it, two who have it and one still sending" width="1000" height="1250" loading="lazy"><figcaption><b>Delivery details</b>Who read it and when, who has it but has not read it, and who it is still reaching.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-preview.webp?v=9" alt="TIM on desktop: two Staking Rewards links in a chat, each shown as a card with the live staking rate for Ethereum and Solana" width="1000" height="1250" loading="lazy"><figcaption><b>Link previews</b>Links open as a card with the page&rsquo;s image and title, like this live Staking Rewards rate.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-admin.webp?v=9" alt="TIM on desktop: the group details panel with a member menu open: view profile, make group admin, remove from group, above the group settings" width="1000" height="1250" loading="lazy"><figcaption><b>Group admin</b>Admins add and remove people, make other admins, and edit, archive or close the group.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-chatimage.webp?v=1" alt="TIM on desktop: editing a group, with a rocket emoji chosen as the group image and a grid of background colours below it" width="1000" height="1250" loading="lazy"><figcaption><b>Chat image</b>Give a group a photo, or pick an emoji and a colour behind it.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-search.webp?v=2" alt="TIM on desktop: searching every chat for the word collar" width="1000" height="1250" loading="lazy"><figcaption><b>Search everywhere</b>Chats, people, firms and messages, with the match highlighted.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-insearch.webp?v=3" alt="TIM on desktop: searching one conversation for the word staked" width="1000" height="1250" loading="lazy"><figcaption><b>Search in a chat</b>Every match in one conversation, with a step through each one.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-forward.webp?v=3" alt="TIM on desktop: forwarding a message to another chat" width="1000" height="1250" loading="lazy"><figcaption><b>Forward</b>Send a message on to another chat, or to your own notes.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-draft.webp?v=2" alt="TIM on desktop: writing a first message to Naomi Park from her profile" width="1000" height="1250" loading="lazy"><figcaption><b>First message</b>A chat only exists once you send, so nobody gets a blank thread.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-files.webp?v=6" alt="TIM on desktop: every file shared in a group, in one place" width="1000" height="1250" loading="lazy"><figcaption><b>Shared files</b>Every file shared in a chat, in one place.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-links.webp?v=2" alt="TIM on desktop: the links shared in a group chat" width="1000" height="1250" loading="lazy"><figcaption><b>Shared links</b>Every link in a chat, with who sent it and when.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-tags.webp?v=2" alt="TIM on desktop: managing inbox tags" width="1000" height="1250" loading="lazy"><figcaption><b>Tags</b>Group chats by deal or client, then filter the inbox by them.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-notify.webp?v=2" alt="TIM on desktop: notification settings" width="1000" height="1250" loading="lazy"><figcaption><b>Notifications</b>Everything, mentions only or nothing, plus quiet hours.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/conv-dm.webp?v=6" alt="TIM on desktop: the profile of the person you are talking to" width="1000" height="1250" loading="lazy"><figcaption><b>Profile in a chat</b>Who you are talking to, and their firm.</figcaption></figure>
           </div>
-          <figcaption>The inbox in light mode on desktop and iPhone.</figcaption>
-        </figure>
-      </section>
-
-      <section class="wrap section" aria-labelledby="s-desk">
-        <div class="section-head prose">
-          <p class="eyebrow">Desktop</p>
-          <h2 id="s-desk" class="h2">A closer look at the desktop app.</h2>
-          <p class="body">Built for desks that live in chat all day: dense, quiet and fast to scan.</p>
+          <div class="car-dots"></div>
         </div>
-        <div class="devices devices-desk">
-            <div class="dv win wide reveal"><img src="../assets/img/tim/bento/d-chat.webp" alt="TIM desktop: inbox beside a group chat" width="1800" height="1125" loading="lazy"></div>
-            <div class="dv win reveal"><img src="../assets/img/tim/bento/d-company-full.webp" alt="TIM desktop: verified company profile" width="1800" height="1125" loading="lazy"></div>
-            <div class="dv win reveal"><img src="../assets/img/tim/bento/d-events-full.webp" alt="TIM desktop: event guest card" width="1800" height="1125" loading="lazy"></div>
-        </div>
-      </section>
-
-      <section class="wrap section" aria-labelledby="s-mob">
-        <div class="section-head prose">
-          <p class="eyebrow">iPhone</p>
-          <h2 id="s-mob" class="h2">Everything, on the go.</h2>
-          <p class="body">The same product on iOS, built with native patterns rather than a shrunk desktop.</p>
-        </div>
-        <div class="devices devices-mob">
-            <div class="dv ph reveal"><img src="../assets/img/tim/bento/m-inbox.webp" alt="TIM iPhone inbox" width="600" height="1304" loading="lazy"></div>
-            <div class="dv ph reveal"><img src="../assets/img/tim/bento/m-chat.webp" alt="TIM iPhone group chat" width="600" height="1304" loading="lazy"></div>
-            <div class="dv ph reveal"><img src="../assets/img/tim/bento/m-receipts.webp" alt="TIM iPhone read receipts" width="600" height="1304" loading="lazy"></div>
-            <div class="dv ph reveal"><img src="../assets/img/tim/bento/m-company.webp" alt="TIM iPhone verified company profile" width="600" height="1304" loading="lazy"></div>
-            <div class="dv ph reveal"><img src="../assets/img/tim/bento/m-discover.webp" alt="TIM iPhone Discover" width="600" height="1304" loading="lazy"></div>
-        </div>
-      </section>
-
-      <!-- Onboarding and invites -->
-      <section class="wrap section" aria-labelledby="s-onboard">
-        <div class="section-head prose">
-          <p class="eyebrow">Onboarding and invites</p>
-          <h2 id="s-onboard" class="h2">From invite to first message, fast.</h2>
-          <p class="body">Invites name the company asking, Create account goes straight to the form, and onboarding moves the way iOS does.</p>
-        </div>
-        <figure>
-          <div class="showcase board v4 v5 cs-board">
-            <div class="shot-card w8 reveal" style="background-image: url(../assets/img/tim/bg/onboard-desk.webp)">
-              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-signin.jpg?v=2" alt="TIM welcome screen with the wordmark over a dithered field" width="2880" height="1800" loading="lazy"></div></div>
-            </div>
-            <div class="shot-card w4 brand-tile tile-white reveal" aria-hidden="true"><canvas class="tile-mark" data-tim-reveal data-shape="mark" data-ink="95,194,58"></canvas></div>
-          </div>
-          <figcaption>Sign-in on desktop, and the mark it is built from.</figcaption>
-        </figure>
-        <div class="devices devices-onb" style="margin-top: clamp(24px, 3vw, 40px)">
-            <div class="dv win wide2 reveal"><img src="../assets/img/tim/bento/o-1.webp?v=2" alt="TIM create account" width="1400" height="875" loading="lazy"></div>
-            <div class="dv win reveal"><img src="../assets/img/tim/bento/o-6.webp?v=2" alt="TIM you are in" width="1400" height="875" loading="lazy"></div>
-            <div class="dv win reveal"><img src="../assets/img/tim/bento/o-8.webp?v=2" alt="TIM notifications step" width="1400" height="875" loading="lazy"></div>
-        </div>
-      </section>
-
-      <!-- Trust -->
-      <section class="wrap section" aria-labelledby="s-trust">
-        <div class="section-head prose">
-          <p class="eyebrow">Trust and compliance</p>
-          <h2 id="s-trust" class="h2">Trust signals that are always true.</h2>
-          <p class="body">The verified badge follows a company's business verification, and read receipts come from the same data as the ticks.</p>
-        </div>
-        <figure>
-          <div class="showcase board v4 v5 cs-board">
-            <div class="shot-card w8 reveal" style="background-image: url(../assets/img/tim/bg/trust-desk.webp)">
-              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-receipts.jpg?v=2" alt="TIM desktop message details panel listing who has read and who has received a message" width="2880" height="1800" loading="lazy"></div></div>
-            </div>
-            <div class="shot-card w4 green reveal">
-              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-company.png?v=2" alt="TIM iPhone company page showing the verified seal beside the company name" width="1206" height="2622" loading="lazy"></div></div>
-            </div>
-          </div>
-          <figcaption>Read receipts on desktop and a verified company on iPhone.</figcaption>
-        </figure>
-      </section>
-
-      <!-- Desktop and mobile -->
-      <section class="wrap section" aria-labelledby="s-parity">
-        <div class="section-head prose">
-          <p class="eyebrow">Desktop and mobile</p>
-          <h2 id="s-parity" class="h2">Two apps, one product.</h2>
-          <p class="body">I design and build in both codebases, so every change lands on mobile and desktop together, native to each.</p>
-        </div>
-        <figure>
-          <div class="showcase board v4 v5 cs-board">
-            <div class="shot-card w8 reveal" data-taps="2.15,37,22" style="background-image: url(../assets/img/tim/bg/parity-desk.webp)">
-              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-directory.jpg?v=2" alt="TIM desktop Directory listing companies and people with quick filters" width="2880" height="1800" loading="lazy"></div></div>
-            </div>
-            <div class="shot-card w4 reveal" style="background-image: url(../assets/img/tim/bg/parity-phone.webp)">
-              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-directory.png" alt="TIM iPhone Directory listing companies and people with quick filters" width="1206" height="2622" loading="lazy"></div></div>
-            </div>
-          </div>
-          <figcaption>The Directory on desktop and iPhone.</figcaption>
-        </figure>
       </section>
 
       <!-- Discover -->
       <section class="wrap section" aria-labelledby="s-discover">
         <div class="section-head prose">
-          <p class="eyebrow">Discover</p>
-          <h2 id="s-discover" class="h2">The market, inside the messenger.</h2>
-          <p class="body">Fundraising news on every firm in the Directory, one tap from a conversation.</p>
+          <p class="eyebrow">Directory and Discover</p>
+          <h2 id="s-discover" class="h2">Find the right firm, then start talking.</h2>
+          <p class="body">The Directory lists every verified company and person on TIM. Discover adds market context on top: news and recent fundraising for the firms people already deal with, one tap away from a conversation.</p>
         </div>
-        <figure>
-          <div class="showcase board v4 v5 cs-board">
-            <div class="shot-card w8 reveal" style="background-image: url(../assets/img/tim/bg/discover-desk.webp)">
-              <div class="window"><div class="screens"><img src="../assets/img/tim/desktop-discover.jpg?v=2" alt="TIM desktop Discover page with company news and recent fundraising" width="2880" height="1800" loading="lazy"></div></div>
-            </div>
-            <div class="shot-card w4 reveal" style="background-image: url(../assets/img/tim/bg/discover-phone.webp)">
-              <div class="phone"><div class="screens"><img src="../assets/img/tim/mobile-discover.png" alt="TIM iPhone Discover page with recent fundraising" width="1206" height="2622" loading="lazy"></div></div>
-            </div>
-          </div>
+        <figure class="pair reveal" style="margin-top: clamp(48px, 7vw, 96px)">
+          <div class="dv win"><img src="../assets/img/tim/cs/directory-person.webp" alt="TIM on desktop: a verified person profile at Halvex" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/cs/m-filter-drawer.webp" alt="TIM on iPhone: the company filter drawer with three companies selected" width="804" height="1748" loading="lazy"></div>
+          <figcaption>The Directory on desktop with a verified profile open, and filtering by company on iPhone.</figcaption>
+        </figure>
+        <figure class="pair reveal" style="margin-top: clamp(72px, 9vw, 140px)">
+          <div class="dv win"><img src="../assets/img/tim/cs/discover.webp?v=2" alt="TIM on desktop: Discover with company news and recent fundraising" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/cs/m-discover.webp" alt="TIM on iPhone: Discover with recent fundraising" width="804" height="1748" loading="lazy"></div>
           <figcaption>Discover on desktop and iPhone.</figcaption>
         </figure>
+        <div class="carousel more-shots reveal" data-carousel>
+          <div class="car-head"><p class="car-title">More in the Directory</p><span class="car-count"></span><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="car-next" aria-label="Next screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+          <div class="car-track" tabindex="0" aria-label="More in the Directory">
+            <figure class="dv win"><img src="../assets/img/tim/cs/dir-companies.webp?v=4" alt="TIM on desktop: the list of verified companies" width="1000" height="1250" loading="lazy"><figcaption><b>Companies</b>Every verified company, sorted by funding.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/dir-company.webp?v=6" alt="TIM on desktop: a verified company profile" width="1000" height="1250" loading="lazy"><figcaption><b>Company profile</b>Verification and domains up front.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/dir-funds.webp?v=4" alt="TIM on desktop: the list of funds" width="1000" height="1250" loading="lazy"><figcaption><b>Funds</b>Funds, with the same filters.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/dir-invite.webp?v=1" alt="TIM on desktop: inviting colleagues by work email or a personal link" width="1000" height="1250" loading="lazy"><figcaption><b>Invite to TIM</b>Invite by work email or share a personal link. Signing up connects you.</figcaption></figure>
+          </div>
+          <div class="car-dots"></div>
+        </div>
+      </section>
+
+      <!-- Beyond chat -->
+      <section class="wrap section" aria-labelledby="s-desk">
+        <div class="section-head prose">
+          <p class="eyebrow">Events</p>
+          <h2 id="s-desk" class="h2">Events, in the same app.</h2>
+          <p class="body">Each event gets its own space in the app: the agenda and speakers from the event site, the list of who else is attending, and a guest card to share. Meeting someone at a conference leads straight into a verified conversation. Shown here with the real program from The Bridge, The Tie&#39;s conference.</p>
+        </div>
+        <figure class="pair reveal">
+          <div class="dv win"><img src="../assets/img/tim/cs/speakers.webp" alt="TIM on desktop: The Bridge speakers, each with their session" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/cs/m-agenda.webp" alt="TIM on iPhone: an agenda session opened to show its speakers" width="804" height="1748" loading="lazy"></div>
+          <figcaption>The Bridge speakers on desktop, and a session on the agenda on iPhone.</figcaption>
+        </figure>
+        <div class="carousel more-shots reveal" data-carousel>
+          <div class="car-head"><p class="car-title">More in Events</p><span class="car-count"></span><div class="car-nav"><button type="button" class="car-prev" aria-label="Previous screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="car-next" aria-label="Next screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+          <div class="car-track" tabindex="0" aria-label="More in Events">
+            <figure class="dv win"><img src="../assets/img/tim/cs/ev-agenda.webp?v=3" alt="TIM on desktop: the agenda for Mainstage 1" width="1000" height="1250" loading="lazy"><figcaption><b>Agenda</b>Every session by stage and time, from the event site.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/ev-attendees.webp?v=4" alt="TIM on desktop: everyone attending The Bridge" width="1000" height="1250" loading="lazy"><figcaption><b>Attendees</b>Everyone going, with a chat one tap away.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/ev-meeting.webp?v=3" alt="TIM on desktop: a meeting request to Halvex" width="1000" height="1250" loading="lazy"><figcaption><b>Meeting requests</b>Ask a firm to meet at the event, in a message they can answer.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/ev-sponsors.webp?v=4" alt="TIM on desktop: The Bridge sponsors by tier" width="1000" height="1250" loading="lazy"><figcaption><b>Sponsors</b>Sponsors by tier, as on the event site.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/ev-guest.webp?v=4" alt="TIM on desktop: a shareable guest card for The Bridge" width="1000" height="1250" loading="lazy"><figcaption><b>Guest card</b>A card to share that you are going.</figcaption></figure>
+            <figure class="dv win"><img src="../assets/img/tim/cs/ev-connect.webp?v=3" alt="TIM on desktop: a connect card with a QR code" width="1000" height="1250" loading="lazy"><figcaption><b>Connect card</b>A QR code that lets anyone at the event join TIM and connect.</figcaption></figure>
+          </div>
+          <div class="car-dots"></div>
+        </div>
+      </section>
+
+      <!-- iPhone -->
+      <section class="wrap section" aria-labelledby="s-mob">
+        <div class="section-head prose">
+          <p class="eyebrow">iPhone</p>
+          <h2 id="s-mob" class="h2">Native on iPhone, not a shrunk desktop.</h2>
+          <p class="body">The mobile app follows iOS patterns: full pages instead of popups, native navigation and gestures, and notifications that open the right message. Every feature lands on mobile and desktop in the same release.</p>
+        </div>
+        <div class="devices devices-mob">
+          <div class="dv ph"><img src="../assets/img/tim/bento/m-inbox.webp" alt="TIM on iPhone: the inbox" width="600" height="1304" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/bento/m-chat.webp" alt="TIM on iPhone: a group chat" width="600" height="1304" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/bento/m-receipts.webp" alt="TIM on iPhone: read receipts" width="600" height="1304" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/bento/m-company.webp" alt="TIM on iPhone: a verified company profile" width="600" height="1304" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/bento/m-discover.webp" alt="TIM on iPhone: Discover" width="600" height="1304" loading="lazy"></div>
+        </div>
+        <p class="dv-cap">Inbox, chat, read receipts, a company profile and Discover on iPhone.</p>
+      </section>
+
+      <!-- Onboarding -->
+      <section class="wrap section" aria-labelledby="s-onboard">
+        <div class="section-head prose">
+          <p class="eyebrow">Onboarding and invites</p>
+          <h2 id="s-onboard" class="h2">From invite to first message, fast.</h2>
+          <p class="body">Most people arrive through an invite from a firm they already work with. The invite names the company asking, Create account goes straight to the form, and a work email matches people to their company so they can ask to join it.</p>
+        </div>
+        <figure class="pair reveal">
+          <div class="dv win"><video src="../assets/video/tim/desktop-demo-signin.mp4" poster="../assets/img/tim/cs/welcome-poster.webp" width="1920" height="1200" autoplay muted loop playsinline preload="metadata" aria-label="TIM on desktop: the welcome screen cycling through its lines"></video></div>
+          <div class="dv ph"><video src="../assets/video/tim/mobile-welcome.mp4" poster="../assets/img/tim/cs/m-welcome-poster.webp" width="804" height="1748" autoplay muted loop playsinline preload="metadata" aria-label="TIM on iPhone: the welcome screen cycling through its lines"></video></div>
+          <figcaption>The welcome screen on desktop and iPhone. Each line makes the case for TIM over a slow dither in the brand green.</figcaption>
+        </figure>
+        <ol class="onb-steps">
+          <li class="reveal"><div class="onb-copy"><span class="num">01</span><b>Create an account</b><p>An invite opens straight on the form. People confirm their work email, then accept the terms once.</p></div><div class="onb-shots"><figure class="dv win"><img src="../assets/img/tim/cs/onb-s1.webp?v=2" alt="TIM on desktop: the create account form" width="1200" height="750" loading="lazy"><figcaption>Create account</figcaption></figure><figure class="dv win"><img src="../assets/img/tim/cs/onb-s2.webp?v=2" alt="TIM on desktop: check your inbox for a confirmation link" width="1200" height="750" loading="lazy"><figcaption>Check your inbox</figcaption></figure><figure class="dv win"><img src="../assets/img/tim/cs/onb-s3.webp?v=2" alt="TIM on desktop: the terms of use to accept" width="1200" height="750" loading="lazy"><figcaption>Terms of use</figcaption></figure></div></li>
+          <li class="reveal"><div class="onb-copy"><span class="num">02</span><b>Join your company</b><p>A work email matches people to their firm. They ask to join, see that the request is waiting, and are in the moment an admin approves.</p></div><div class="onb-shots"><figure class="dv win"><img src="../assets/img/tim/cs/onb-s4.webp?v=2" alt="TIM on desktop: your work email matches Flowbit" width="1200" height="750" loading="lazy"><figcaption>Matched to Flowbit</figcaption></figure><figure class="dv win"><img src="../assets/img/tim/cs/onb-s5.webp?v=2" alt="TIM on desktop: the join request is waiting for an admin" width="1200" height="750" loading="lazy"><figcaption>Request sent</figcaption></figure><figure class="dv win"><img src="../assets/img/tim/cs/onb-s6.webp?v=2" alt="TIM on desktop: you have joined Flowbit" width="1200" height="750" loading="lazy"><figcaption>Joined</figcaption></figure></div></li>
+          <li class="reveal"><div class="onb-copy"><span class="num">03</span><b>Finish setting up</b><p>People confirm the name others will see, choose whether to get notifications now that the reason is clear, and land in the app with a profile ready.</p></div><div class="onb-shots"><figure class="dv win"><img src="../assets/img/tim/cs/onb-s7.webp?v=2" alt="TIM on desktop: confirm your name" width="1200" height="750" loading="lazy"><figcaption>Confirm your name</figcaption></figure><figure class="dv win"><img src="../assets/img/tim/cs/onb-s8.webp?v=2" alt="TIM on desktop: turn on notifications" width="1200" height="750" loading="lazy"><figcaption>Notifications</figcaption></figure><figure class="dv win"><img src="../assets/img/tim/cs/onb-s9.webp?v=2" alt="TIM on desktop: editing your profile in Settings" width="1200" height="750" loading="lazy"><figcaption>Your profile</figcaption></figure></div></li>
+        </ol>
+      </section>
+
+      <!-- Design system -->
+      <section class="wrap section" aria-labelledby="s-brand">
+        <div class="section-head prose">
+          <p class="eyebrow">Brand and design system</p>
+          <h2 id="s-brand" class="h2">One system, light and dark.</h2>
+          <p class="body">I led the rebrand and built the theme both apps share. Colour, type, spacing and components come from one source, so a change lands everywhere at once, from sign-in to every email.</p>
+        </div>
+        <figure class="pair reveal tswipe" data-tswipe>
+          <span class="ts-tag d">Dark</span><span class="ts-tag l">Light</span>
+          <div class="dv win"><img src="../assets/img/tim/cs/chat-dark.webp" alt="TIM on desktop in dark mode: the inbox beside a group chat" width="2400" height="1500" loading="lazy"><img class="lyr-l" src="../assets/img/tim/cs/chat-light.webp" alt="The same screen in light mode" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/tim/cs/m-inbox.webp" alt="TIM on iPhone in dark mode: the inbox" width="804" height="1748" loading="lazy"><img class="lyr-l" src="../assets/img/tim/cs/m-inbox-light.webp" alt="The same screen in light mode" width="804" height="1748" loading="lazy"></div>
+          <div class="ts-line"><button type="button" class="ts-knob" role="slider" aria-label="Compare dark and light mode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
+          <figcaption>Drag to compare dark and light. Same screens, same tokens.</figcaption>
+        </figure>
+        <div class="sys reveal">
+          <div class="sys-head"><p class="sys-k">Colour</p><h3 class="sys-t">One set of tokens, two themes.</h3><p class="sys-p">Both apps read the same named tokens, so a component never picks a colour, only a role. Text colours are checked for contrast against the background they sit on.</p></div>
+          <div class="sys-legend"><span><i class="d"></i>Dark</span><span><i class="l"></i>Light</span></div>
+          <p class="sys-g">Surfaces</p>
+          <ul class="swatches">
+            <li><div class="sw2"><span style="background:#0B0C0B"></span><span style="background:#F9FBFA"></span></div><b>Background</b><code>--background</code><small>The app behind everything</small><dl><div><dt>Dark</dt><dd>#0B0C0B</dd></div><div><dt>Light</dt><dd>#F9FBFA</dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#101211"></span><span style="background:#F7F8F7"></span></div><b>Card</b><code>--card</code><small>Lists, panels and sheets</small><dl><div><dt>Dark</dt><dd>#101211</dd></div><div><dt>Light</dt><dd>#F7F8F7</dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#131614"></span><span style="background:#FDFEFE"></span></div><b>Popover</b><code>--popover</code><small>Menus and floating panels</small><dl><div><dt>Dark</dt><dd>#131614</dd></div><div><dt>Light</dt><dd>#FDFEFE</dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#272B29"></span><span style="background:#EEF2F0"></span></div><b>Secondary</b><code>--secondary</code><small>Quiet buttons and fills</small><dl><div><dt>Dark</dt><dd>#272B29</dd></div><div><dt>Light</dt><dd>#EEF2F0</dd></div></dl></li>
+          </ul>
+          <p class="sys-g">Text and lines</p>
+          <ul class="swatches">
+            <li><div class="sw2"><span style="background:#F7F8F7"></span><span style="background:#111312"></span></div><b>Foreground</b><code>--foreground</code><small>Names and message text</small><dl><div><dt>Dark</dt><dd>#F7F8F7<em>18.3:1 AAA</em></dd></div><div><dt>Light</dt><dd>#111312<em>17.9:1 AAA</em></dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#A0A7A3"></span><span style="background:#5D6561"></span></div><b>Muted text</b><code>--muted-foreground</code><small>Roles, times and hints</small><dl><div><dt>Dark</dt><dd>#A0A7A3<em>8.0:1 AAA</em></dd></div><div><dt>Light</dt><dd>#5D6561<em>5.8:1 AA</em></dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#1F2321"></span><span style="background:#D8DFDB"></span></div><b>Border</b><code>--border</code><small>Dividers and outlines</small><dl><div><dt>Dark</dt><dd>#1F2321</dd></div><div><dt>Light</dt><dd>#D8DFDB</dd></div></dl></li>
+          </ul>
+          <p class="sys-g">Signals</p>
+          <ul class="swatches">
+            <li><div class="sw2"><span style="background:#96ED73"></span><span style="background:#31AD00"></span></div><b>Brand</b><code>--brand</code><small>Unread, mentions, verified</small><dl><div><dt>Dark</dt><dd>#96ED73</dd></div><div><dt>Light</dt><dd>#31AD00</dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#12301D"></span><span style="background:#D8F3E2"></span></div><b>Brand soft</b><code>--brand-soft</code><small>Selected and highlighted rows</small><dl><div><dt>Dark</dt><dd>#12301D</dd></div><div><dt>Light</dt><dd>#D8F3E2</dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#3BBBF7"></span><span style="background:#0DA2E7"></span></div><b>Link</b><code>--link</code><small>Links in messages</small><dl><div><dt>Dark</dt><dd>#3BBBF7</dd></div><div><dt>Light</dt><dd>#0DA2E7</dd></div></dl></li>
+            <li><div class="sw2"><span style="background:#E14E4E"></span><span style="background:#D52020"></span></div><b>Destructive</b><code>--destructive</code><small>Delete and leave</small><dl><div><dt>Dark</dt><dd>#E14E4E<em>5.0:1 AA</em></dd></div><div><dt>Light</dt><dd>#D52020<em>5.0:1 AA</em></dd></div></dl></li>
+          </ul>
+        </div>
+        <div class="sys reveal">
+          <div class="sys-head"><p class="sys-k">Type</p><h3 class="sys-t">Geist, one family everywhere.</h3><p class="sys-p">Five sizes cover every screen. Hierarchy comes from size and weight, never from colour alone.</p></div>
+          <div class="spec2"><div class="aa2">Aa</div><ul class="wts2"><li><b style="font-weight:400">Ag</b><span>Regular 400</span></li><li><b style="font-weight:500">Ag</b><span>Medium 500</span></li><li><b style="font-weight:600">Ag</b><span>Semibold 600</span></li><li><b style="font-weight:700">Ag</b><span>Bold 700</span></li></ul></div>
+          <ol class="scale">
+            <li><div class="sc-m"><b>Large title</b><span>34 / Bold</span></div><p class="sc-x" style="font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.025em">Inbox</p><span class="sc-u">Screen titles</span></li>
+            <li><div class="sc-m"><b>Title</b><span>22 / Semibold</span></div><p class="sc-x" style="font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.015em">Halvex OTC Desk</p><span class="sc-u">Chat and profile headers</span></li>
+            <li><div class="sc-m"><b>Body</b><span>17 / Regular</span></div><p class="sc-x" style="font-size:clamp(17px,1.5vw,21px)">Basis update: LAT 3M is at 4.2%, down from 11%.</p><span class="sc-u">Messages and lists</span></li>
+            <li><div class="sc-m"><b>Secondary</b><span>15 / Regular</span></div><p class="sc-x" style="font-size:clamp(15px,1.3vw,18px);color:var(--ink-2)">Chief Compliance Officer · Flowbit</p><span class="sc-u">Roles, firms and timestamps</span></li>
+            <li><div class="sc-m"><b>Section label</b><span>13 / Semibold</span></div><p class="sc-x" style="font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--muted)">VERIFICATION</p><span class="sc-u">Groups inside panels</span></li>
+          </ol>
+        </div>
+        <div class="sys reveal">
+          <div class="sys-head"><p class="sys-k">Components</p><h3 class="sys-t">Built once, shared by both apps.</h3><p class="sys-p">Every list in TIM is built from the same row. Each part answers a question a trader asks before replying: who is this, which firm, are they real, and is it waiting on me.</p></div>
+          <div class="anat" data-anat data-on="0"><div class="ui dark anat-row"><div class="li big"><span class="av"><img class="f" src="../assets/img/tim/ui/naomi.webp" alt="" width="64" height="64"><span class="on hp" data-part="0"></span><span class="lg hp" data-part="1"><img src="../assets/img/tim/ui/halvex.webp" alt="" width="32" height="32"></span></span><div class="t"><b><span class="hp" data-part="2">Naomi Park</span><span class="hp" data-part="3"><svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></b><span><span class="hp" data-part="4">Sales Trader · Halvex</span></span></div><div class="r"><span class="hp" data-part="5">6:53 PM</span><span class="hp" data-part="6"><span class="pill">@1</span></span></div></div></div><ul class="legend" role="list"><li><button type="button" data-part="0" aria-pressed="true"><b>Presence</b><span>Online now, from the socket, never guessed.</span></button></li><li><button type="button" data-part="1" aria-pressed="false"><b>Firm logo</b><span>Which company they are speaking for.</span></button></li><li><button type="button" data-part="2" aria-pressed="false"><b>Name</b><span>Their real name, from a verified work email.</span></button></li><li><button type="button" data-part="3" aria-pressed="false"><b>Verified seal</b><span>Only once the firm's checks have passed.</span></button></li><li><button type="button" data-part="4" aria-pressed="false"><b>Role and firm</b><span>From their profile, so you know who you are reaching.</span></button></li><li><button type="button" data-part="5" aria-pressed="false"><b>Last activity</b><span>Time today, day name this week.</span></button></li><li><button type="button" data-part="6" aria-pressed="false"><b>Mention</b><span>Someone tagged you; plain counts are unread messages.</span></button></li></ul></div>
+          <p class="sys-g">Inventory, in dark and light</p>
+          <ul class="inv"><li><div class="pv"><div class="ui dark"><span class="uchip on">All</span><span class="uchip">Unread</span></div><div class="ui light"><span class="uchip on">All</span><span class="uchip">Unread</span></div></div><b>Filter chip</b><small>Selected and idle</small></li><li><div class="pv"><div class="ui dark"><span class="uchip on">Company <span class="n">2</span></span></div><div class="ui light"><span class="uchip on">Company <span class="n">2</span></span></div></div><b>Count chip</b><small>Filter with a count</small></li><li><div class="pv"><div class="ui dark"><span class="ubtn p">Message</span><span class="ubtn s">Invite</span></div><div class="ui light"><span class="ubtn p">Message</span><span class="ubtn s">Invite</span></div></div><b>Buttons</b><small>Primary and secondary</small></li><li><div class="pv"><div class="ui dark"><span class="uchip tag">Add tag</span></div><div class="ui light"><span class="uchip tag">Add tag</span></div></div><b>Tag</b><small>Add or remove a tag</small></li><li><div class="pv"><div class="ui dark"><span class="pill">4</span><span class="pill">12</span></div><div class="ui light"><span class="pill">4</span><span class="pill">12</span></div></div><b>Unread count</b><small>Brand fill</small></li><li><div class="pv"><div class="ui dark"><span class="pill">@1</span></div><div class="ui light"><span class="pill">@1</span></div></div><b>Mention</b><small>Brand fill with @</small></li><li><div class="pv"><div class="ui dark"><svg class="seal lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ui light"><svg class="seal lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><b>Verified seal</b><small>Company verified</small></li><li><div class="pv"><div class="ui dark"><span class="box on"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="box"></span></div><div class="ui light"><span class="box on"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="box"></span></div></div><b>Checkbox</b><small>On and off</small></li></ul>
+        </div>
+        <div class="sys reveal">
+          <div class="sys-head"><p class="sys-k">Inbox cards</p><h3 class="sys-t">What is waiting on you, inside the list.</h3><p class="sys-p">Invitations, meeting requests and settings that need attention sit in the inbox as quiet outlined cards. They share the chat rows&rsquo; columns and type, so they read as part of the list, never as a banner over it. Green is for people waiting on you; amber is for something of your own that is switched off.</p></div>
+          <div class="cards3"><div class="ui dark phone"><p class="hd">Inbox</p><div class="ic"><div class="disc b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h8M8 14h5" /><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8z"/></svg></div><div class="t"><b>3 Chat invitations</b><span>Hugo Lindqvist, Lena Fischer and 1 other</span></div><span class=dot></span><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="ic"><div class="disc b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 4 2 3-2 3 1 4 4-4 4-4 3-3-2-3 1z"/><path d="M11 9l-3 3 2 2 3-2"/></svg></div><div class="t"><b>2 meeting requests</b><span>Waiting for your answer</span></div><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="ic"><div class="disc w"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><div class="t"><b>Turn on push notifications</b><span>Know the moment a message arrives</span></div><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="ic"><div class="disc b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg></div><div class="t"><b>Invite your network to TIM</b><span>Share your personal link</span></div><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="li"><span class="av"><img class="f" src="../assets/img/tim/ui/naomi.webp" alt="" width="64" height="64"><span class="on"></span><span class="lg"><img src="../assets/img/tim/ui/halvex.webp" alt="" width="32" height="32"></span></span><div class="t"><b>Naomi Park<svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Sales Trader · Halvex</span></div><div class="r"><span>6:53 PM</span><span class=pill>@1</span></div></div><div class="li"><span class="av"><img class="f" src="../assets/img/tim/ui/aisha.webp" alt="" width="64" height="64"><span class="lg"><img src="../assets/img/tim/ui/flowbit.webp" alt="" width="32" height="32"></span></span><div class="t"><b>Aisha Rahman<svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Chief Compliance Officer · Flowbit</span></div><div class="r"><span>Mon</span><span class=pill>4</span></div></div><div class="li"><span class="av"><img class="f" src="../assets/img/tim/ui/claire.webp" alt="" width="64" height="64"><span class="on"></span><span class="lg"><img src="../assets/img/tim/ui/aldra-labs.webp" alt="" width="32" height="32"></span></span><div class="t"><b>Claire Beaumont<svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Partner · Aldra Labs</span></div><div class="r"><span>Fri</span></div></div></div><div class="ui light phone"><p class="hd">Inbox</p><div class="ic"><div class="disc b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h8M8 14h5" /><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8z"/></svg></div><div class="t"><b>3 Chat invitations</b><span>Hugo Lindqvist, Lena Fischer and 1 other</span></div><span class=dot></span><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="ic"><div class="disc b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 4 2 3-2 3 1 4 4-4 4-4 3-3-2-3 1z"/><path d="M11 9l-3 3 2 2 3-2"/></svg></div><div class="t"><b>2 meeting requests</b><span>Waiting for your answer</span></div><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="ic"><div class="disc w"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><div class="t"><b>Turn on push notifications</b><span>Know the moment a message arrives</span></div><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="ic"><div class="disc b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg></div><div class="t"><b>Invite your network to TIM</b><span>Share your personal link</span></div><svg class="ucv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="li"><span class="av"><img class="f" src="../assets/img/tim/ui/naomi.webp" alt="" width="64" height="64"><span class="on"></span><span class="lg"><img src="../assets/img/tim/ui/halvex.webp" alt="" width="32" height="32"></span></span><div class="t"><b>Naomi Park<svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Sales Trader · Halvex</span></div><div class="r"><span>6:53 PM</span><span class=pill>@1</span></div></div><div class="li"><span class="av"><img class="f" src="../assets/img/tim/ui/aisha.webp" alt="" width="64" height="64"><span class="lg"><img src="../assets/img/tim/ui/flowbit.webp" alt="" width="32" height="32"></span></span><div class="t"><b>Aisha Rahman<svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Chief Compliance Officer · Flowbit</span></div><div class="r"><span>Mon</span><span class=pill>4</span></div></div><div class="li"><span class="av"><img class="f" src="../assets/img/tim/ui/claire.webp" alt="" width="64" height="64"><span class="on"></span><span class="lg"><img src="../assets/img/tim/ui/aldra-labs.webp" alt="" width="32" height="32"></span></span><div class="t"><b>Claire Beaumont<svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Partner · Aldra Labs</span></div><div class="r"><span>Fri</span></div></div></div><ul class="notes"><li><i class="">Brand</i><b>Chat invitations</b><span>Someone outside your firm wants to talk. Opens Requests, where you accept or decline before they can message you.</span></li><li><i class="">Brand</i><b>Meeting requests</b><span>Asks to meet at an event, waiting for your answer. Shown only while the event is on.</span></li><li><i class="w">Warning</i><b>Turn on push notifications</b><span>Appears only when notifications are off on this device, and goes away the moment they are on.</span></li><li><i class="">Brand</i><b>Invite your network</b><span>Shares your personal link. Dismissed once, it stays gone.</span></li></ul></div>
+        </div>
+        <div class="sys reveal">
+          <div class="sys-head"><p class="sys-k">Everyday features</p><h3 class="sys-t">The small things that make it the desk&rsquo;s app.</h3><p class="sys-p">Built from the same patterns on iPhone, Android and desktop, so people find each one where they expect it.</p></div>
+          <ul class="feats"><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></span><b>Tags</b><span>Group chats by deal, desk or client, then filter the inbox by them.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13"/><path d="M13 8l4 4-4 4"/><path d="M21 5v14"/></svg></span><b>Swipe actions</b><span>Mark read, archive or mute a chat with one swipe on the phone.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><b>Drafts</b><span>A half-written reply waits in the chat until you come back to send it.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Chat peek</b><span>Long-press a chat to read it without marking it read.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Search everywhere</b><span>People, firms and messages, with a jump straight to the hit.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/></svg></span><b>Voice messages</b><span>Record and play back, with a waveform you can scrub.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><b>Edit history</b><span>Edited messages are marked and keep their history.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H9a6 6 0 0 0-6 6v1"/></svg></span><b>Forward</b><span>Forwarded messages say who they came from.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></span><b>Reactions</b><span>A quick acknowledgement without another message in the thread.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><b>Link previews</b><span>Titles and images for links, with a choice to remove them before sending.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4M17 12h4"/><path d="M12 6v8"/><path d="M8.5 11.5L12 15l3.5-3.5"/></svg></span><b>Unread divider</b><span>Opens at the first message you missed, with a jump back to the latest.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 9-5.2"/><path d="M18 11v5l2 2H4"/><path d="M3 3l18 18"/></svg></span><b>Per-chat notifications</b><span>All messages, mentions only, or muted for a while, chat by chat.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span><b>Media, links and files</b><span>Everything shared in a chat, sorted into tabs in its details.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M14 10h4M14 14h3M5.5 16a3.5 3.5 0 0 1 7 0"/></svg></span><b>Share a contact</b><span>Introduce two people by sharing a contact card into a chat.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 10H7v4h2v-1.5M12 10v4M15 14v-4h2.5M15 12h2"/></svg></span><b>GIFs and emoji</b><span>Recents first, on every platform.</span></li><li><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><b>Block and report</b><span>Hides a blocked person&rsquo;s messages, even in groups you share.</span></li></ul>
+        </div>
+      </section>
+
+      <!-- Designer and engineer -->
+      <section class="wrap section" aria-labelledby="s-journey">
+        <div class="section-head prose">
+          <p class="eyebrow">Designer and engineer</p>
+          <h2 id="s-journey" class="h2">From designing the product to building it.</h2>
+          <p class="body">My role grew well beyond product design this year. At mid-year I was designing in Figma and building single pages with AI. By the end I was designing, building, testing and shipping features myself across four production codebases. That removed the handoff between design and engineering for most of my work, and freed the engineers to focus on backend and infrastructure.</p>
+        </div>
+        <div class="steps-phase" aria-hidden="true"><span>Mid-year: designing in Figma</span><span>Year end: shipping features myself</span></div>
+        <ol class="steps four">
+          <li class="reveal"><b>Design in code</b><span>Instead of handing over a spec, I polished screens directly in the app, so what ships is what was designed.</span></li>
+          <li class="reveal"><b>Both platforms</b><span>Every feature designed and built for desktop and mobile at once, from onboarding and chat to events, billing and verification.</span></li>
+          <li class="reveal"><b>Raising the bar</b><span>Tests and checks on every change, so new features and fixes hold up on two platforms with different constraints.</span></li>
+          <li class="reveal"><b>Full stack</b><span>Features taken from the database to both apps, alongside the engineers who own the core infrastructure.</span></li>
+        </ol>
       </section>
 
       <!-- Challenges -->
       <section class="wrap section" aria-labelledby="s-bugs">
         <div class="section-head prose">
           <p class="eyebrow">Key challenges</p>
-          <h2 id="s-bugs" class="h2">Three flows that took the most work.</h2>
-          <p class="body">Each meant redesigning the journey, then fixing what sat underneath it with engineering.</p>
+          <h2 id="s-bugs" class="h2">So much goes into one message.</h2>
+          <p class="body">A messenger looks simple until you list everything that can happen to a single message. A lot of my time went into finding those cases, deciding what the app should do in each one, and making desktop and mobile behave exactly the same way.</p>
         </div>
-        <div class="grid-3">
-          <div class="tile reveal"><span class="num">01</span><h3 class="h3">Working across companies</h3><p>Clear cues for which firm you are in, and removals that truly remove you from every chat.</p></div>
-          <div class="tile reveal"><span class="num">02</span><h3 class="h3">Staying in sync</h3><p>Unread counts, mentions and receipts moved onto one rule, so every device agrees.</p></div>
-          <div class="tile reveal"><span class="num">03</span><h3 class="h3">Upgrading to paid</h3><p>A paywall that previews what you unlock, and a one-tap ask to an owner.</p></div>
+        <div class="states reveal" data-states>
+          <div class="st-list" role="tablist" aria-label="Message states"><p class="st-g">Sending</p><button type="button" role="tab" id="st-t0" aria-controls="st-p0" aria-selected="true" tabindex="0">Sending</button><button type="button" role="tab" id="st-t1" aria-controls="st-p1" aria-selected="false" tabindex="-1">Delivered and read</button><button type="button" role="tab" id="st-t2" aria-controls="st-p2" aria-selected="false" tabindex="-1">Offline</button><button type="button" role="tab" id="st-t3" aria-controls="st-p3" aria-selected="false" tabindex="-1">Failed to send</button><p class="st-g">Changing</p><button type="button" role="tab" id="st-t4" aria-controls="st-p4" aria-selected="false" tabindex="-1">Edited</button><button type="button" role="tab" id="st-t5" aria-controls="st-p5" aria-selected="false" tabindex="-1">Deleted</button><p class="st-g">Staying in sync</p><button type="button" role="tab" id="st-t6" aria-controls="st-p6" aria-selected="false" tabindex="-1">Catching up</button><button type="button" role="tab" id="st-t7" aria-controls="st-p7" aria-selected="false" tabindex="-1">Read somewhere else</button><button type="button" role="tab" id="st-t8" aria-controls="st-p8" aria-selected="false" tabindex="-1">Someone leaves</button><p class="st-g">Identity and access</p><button type="button" role="tab" id="st-t9" aria-controls="st-p9" aria-selected="false" tabindex="-1">Two companies, one login</button><button type="button" role="tab" id="st-t10" aria-controls="st-p10" aria-selected="false" tabindex="-1">Not verified yet</button><button type="button" role="tab" id="st-t11" aria-controls="st-p11" aria-selected="false" tabindex="-1">Locked feature</button></div>
+          <div class="st-view"><div class="st-pane" role="tabpanel" id="st-p0" aria-labelledby="st-t0"><div class="ui dark stage st-stage"><div class="st-ctx"><img src="../assets/img/tim/ui/naomi.webp" alt="" width="28" height="28"><div><span>Naomi Park <i>9:38 AM</i></span><div class="b in">Can you size the Halvex block today?</div></div></div><div class="b">Can you do 250 at 1.853?</div><div class="meta"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Sending</div></div><div class="st-copy"><b>Sending</b><span>Shows the instant you hit send, before the server confirms it, and never jumps when it lands.</span></div></div><div class="st-pane" role="tabpanel" id="st-p1" aria-labelledby="st-t1" hidden><div class="ui dark stage st-stage"><div class="st-ctx"><img src="../assets/img/tim/ui/naomi.webp" alt="" width="28" height="28"><div><span>Naomi Park <i>9:38 AM</i></span><div class="b in">Can you size the Halvex block today?</div></div></div><div class="b">Can you do 250 at 1.853?</div><div class="meta"><span class="g"><svg width="18" height="14" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12.5l4.5 4.5L18 6M11 17l1 0L24 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Read by 4 of 6</div></div><div class="st-copy"><b>Delivered and read</b><span>Ticks and the read list come from the same data, so they can never disagree.</span></div></div><div class="st-pane" role="tabpanel" id="st-p2" aria-labelledby="st-t2" hidden><div class="ui dark stage st-stage"><div class="st-ctx"><img src="../assets/img/tim/ui/naomi.webp" alt="" width="28" height="28"><div><span>Naomi Park <i>9:38 AM</i></span><div class="b in">Can you size the Halvex block today?</div></div></div><div class="ban">Reconnecting to TIM. Messages you send will deliver once you are reconnected.</div><div class="b">Holding until 3pm</div><div class="meta"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Queued</div></div><div class="st-copy"><b>Offline</b><span>Messages queue on the device and send in order as soon as the connection returns.</span></div></div><div class="st-pane" role="tabpanel" id="st-p3" aria-labelledby="st-t3" hidden><div class="ui dark stage st-stage"><div class="st-ctx"><img src="../assets/img/tim/ui/naomi.webp" alt="" width="28" height="28"><div><span>Naomi Park <i>9:38 AM</i></span><div class="b in">Can you size the Halvex block today?</div></div></div><div class="b">Updated term sheet attached</div><div class="meta red">Not delivered · <span class="lk">Retry</span></div></div><div class="st-copy"><b>Failed to send</b><span>A failed send stays in place with a clear retry, instead of quietly disappearing.</span></div></div><div class="st-pane" role="tabpanel" id="st-p4" aria-labelledby="st-t4" hidden><div class="ui dark stage st-stage"><div class="st-ctx"><img src="../assets/img/tim/ui/naomi.webp" alt="" width="28" height="28"><div><span>Naomi Park <i>9:38 AM</i></span><div class="b in">Can you size the Halvex block today?</div></div></div><div class="b">Spot is flat and Halvex say their OTC flow is two-way.</div><div class="meta">10:22 AM · edited</div></div><div class="st-copy"><b>Edited</b><span>Everyone sees the latest version, and every earlier version stays in the compliance record.</span></div></div><div class="st-pane" role="tabpanel" id="st-p5" aria-labelledby="st-t5" hidden><div class="ui dark stage st-stage"><div class="st-ctx"><img src="../assets/img/tim/ui/naomi.webp" alt="" width="28" height="28"><div><span>Naomi Park <i>9:38 AM</i></span><div class="b in">Can you size the Halvex block today?</div></div></div><div class="b in del">This message was deleted</div><div class="meta l">Naomi · 9:41 AM</div></div><div class="st-copy"><b>Deleted</b><span>Gone for everyone in the chat, still archived for the firm.</span></div></div><div class="st-pane" role="tabpanel" id="st-p6" aria-labelledby="st-t6" hidden><div class="ui dark stage st-stage"><div class="st-ctx"><img src="../assets/img/tim/ui/naomi.webp" alt="" width="28" height="28"><div><span>Naomi Park <i>9:38 AM</i></span><div class="b in">Can you size the Halvex block today?</div></div></div><div class="b in">Roll is held for you</div><div class="dv2">3 new messages</div><div class="b in">Signatures go out tonight</div></div><div class="st-copy"><b>Catching up</b><span>The new messages line and the unread badge always agree, on every device.</span></div></div><div class="st-pane" role="tabpanel" id="st-p7" aria-labelledby="st-t7" hidden><div class="ui dark stage st-stage"><div class="dev"><b>iPhone</b> read at 9:41</div><div class="dev"><b>Desktop</b> badge cleared at 9:41</div></div><div class="st-copy"><b>Read somewhere else</b><span>Read a chat on your phone and it is read on your desktop too, without a refresh.</span></div></div><div class="st-pane" role="tabpanel" id="st-p8" aria-labelledby="st-t8" hidden><div class="ui dark stage st-stage"><div class="b in">Looping in both desks</div><div class="sysm">Hugo left Halvex and the group</div></div><div class="st-copy"><b>Someone leaves</b><span>Leaving a company removes you from every one of its chats, and the history stays with the firm.</span></div></div><div class="st-pane" role="tabpanel" id="st-p9" aria-labelledby="st-t9" hidden><div class="ui dark stage st-stage"><div class="row"><img class="av2" src="../assets/img/tim/ui/maya.webp" alt="" width="34" height="34"><div><div class="nm">Maya Chen</div><div class="sb">Messaging as Halvex</div></div></div></div><div class="st-copy"><b>Two companies, one login</b><span>People who work with more than one firm always see which company they are speaking for.</span></div></div><div class="st-pane" role="tabpanel" id="st-p10" aria-labelledby="st-t10" hidden><div class="ui dark stage st-stage"><div class="row"><span class="nm">Jordan Reyes</span><span class="nos">Pending</span></div><div class="row"><span class="nm">Naomi Park</span><svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="M7.5 12.2l3 3 6-6.2" stroke="var(--sealfg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="st-copy"><b>Not verified yet</b><span>The seal only appears once a work email and the firm&rsquo;s checks both pass, never before.</span></div></div><div class="st-pane" role="tabpanel" id="st-p11" aria-labelledby="st-t11" hidden><div class="ui dark stage st-stage"><div class="row sp"><span class="nm" style="font-weight:400">Fundraising and investors</span><span class="pill">Pro</span></div><div class="sb">Ask your owner to upgrade</div></div><div class="st-copy"><b>Locked feature</b><span>Members see what Pro unlocks and can ask their owner, instead of hitting a dead end.</span></div></div></div>
         </div>
+        <ol class="challenges">
+          <li class="reveal"><div class="dv ph"><img src="../assets/img/tim/cs/m-switcher.webp" alt="TIM on iPhone: switching between Flowbit and Halvex from the inbox" width="804" height="1748" loading="lazy"></div><span class="num">01</span><h3 class="h3">Working across companies</h3><p>Many people belong to more than one firm. One login holds a profile for each, the inbox always shows which company you are in, and leaving a company removes you from every one of its chats.</p></li>
+          <li class="reveal"><div class="dv ph"><img src="../assets/img/tim/cs/m-receipts.webp" alt="TIM on iPhone: message details with read and delivered lists" width="804" height="1748" loading="lazy"></div><span class="num">02</span><h3 class="h3">Staying in sync</h3><p>Unread counts, mentions and read receipts follow one rule on every device. A message read on your phone is read on your desktop, and the ticks always match the read list.</p></li>
+          <li class="reveal"><div class="dv ph"><img src="../assets/img/tim/cs/m-paywall.webp" alt="TIM on iPhone: the Pro upgrade sheet comparing Basic and Pro" width="804" height="1748" loading="lazy"></div><span class="num">03</span><h3 class="h3">Upgrading to paid</h3><p>Locked features open a sheet that shows what Pro adds. Owners can upgrade on the spot, and members are told who to ask, so nobody hits a dead end.</p></li>
+        </ol>
       </section>
 
       <!-- Outcome and reflection -->
@@ -271,12 +337,12 @@
         <div class="split" style="align-items: start">
           <div class="stack">
             <p class="eyebrow">Outcome</p>
-            <h2 class="h2">Results</h2>
-            <p class="body">One product across four platforms, shipped faster by a small team because design and engineering are no longer separate steps.</p>
+            <h2 class="h2">One product, four platforms.</h2>
+            <p class="body">TIM runs on iOS, Android, desktop and web from one design system, and new features reach every platform together. Because design and engineering are no longer separate steps, a small team ships more, and what ships matches the design.</p>
           </div>
           <div class="stack">
             <p class="eyebrow">Reflection</p>
-            <h2 id="s-reflect" class="h2">What I learned</h2>
+            <h2 id="s-reflect" class="h2">What I took from it.</h2>
             <p class="body">Working in code lets me hold the product to the standard I design for. I am still a designer first. I just no longer stop at the handoff.</p>
           </div>
         </div>
@@ -307,9 +373,15 @@
     </div>
   </footer>
 
-  <script src="../assets/js/fx.js?v=20261212" defer></script>
+  <script src="../assets/js/fx.js?v=20261213" defer></script>
   <script src="../assets/js/site.js?v=20261207" defer></script>
   <script src="../assets/js/tim-dither.js?v=20261207" defer></script>
   <script src="../assets/js/tim-reveal.js?v=20261207" defer></script>
+  <script src="../assets/js/tim-devices.js?v=1" defer></script>
+  <script src="../assets/js/tim-carousel.js?v=6" defer></script>
+  <script src="../assets/js/tim-swipe.js?v=3" defer></script>
+  <script src="../assets/js/tim-states.js?v=1" defer></script>
+  <script src="../assets/js/tim-anat.js?v=1" defer></script>
+  <script src="../assets/js/tim-hero.js?v=5" defer></script>
 </body>
 </html>

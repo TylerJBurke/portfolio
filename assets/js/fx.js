@@ -37,7 +37,7 @@
     // A white-hot burn line with a chromatic fringe, drifting slowly.
     ' float sx=(r.x/r.y)*(.86+.04*sin(t*.06))+rip*.6;',
     ' float d=xs-sx;',
-    ' c+=(vec3(1.,.3,.12)*exp(-pow((d-.016)*30.,2.))*.5+vec3(1.,.93,.84)*exp(-pow(d*45.,2.))*.6+vec3(.25,.38,1.)*exp(-pow((d+.018)*30.,2.))*.5)*smoothstep(.5,1.,vy+.25);',
+    ' c+=(vec3(1.,.3,.12)*exp(-pow((d-.03)*11.,2.))*.32+vec3(1.,.93,.84)*exp(-pow(d*16.,2.))*.38+vec3(.25,.38,1.)*exp(-pow((d+.03)*11.,2.))*.32)*smoothstep(.5,1.,vy+.25);',
     // Segmented bars where the leak is strong, like a scanned edge code.
     ' float bar=step(.42,h(vec2(floor(gl_FragCoord.x/3.),floor(gl_FragCoord.y/46.)+floor(t*.5))));',
     ' float seg=smoothstep(.55,.75,fbm(vec2(p.x*.8,p.y*2.6)+seed*2.));',
