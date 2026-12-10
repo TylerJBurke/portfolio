@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=20261470">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261481">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,8 +34,7 @@
 
   <main id="main" class="wrap section ab">
     <header class="ab-head">
-      <p class="eyebrow rise">About</p>
-      <h1 data-lines class="ab-title">I design the hard parts, then <em>build</em>&nbsp;them.</h1>
+      <h1 data-lines class="ab-title">About</h1>
     </header>
 
     <div class="ab-grid">
@@ -53,7 +52,7 @@
           </ul>
           <p>I'm a senior product designer in New York working on institutional crypto. I've led three products from first sketch to launch: TIM, a compliance-grade messenger across every platform; The Tie Terminal's iOS and Android app; and Chill Factor, the game layer on Frosty&nbsp;Metrics.</p>
           <p>I close the gap between design and engineering. On TIM I design across iOS, Android, desktop and web, then ship features and bug fixes in the React Native and Electron codebases alongside our engineers, so what gets designed is what&nbsp;ships.</p>
-          <p>Before product, I was a painter. I grew up outside Boston playing competitive hockey, found oil painting while studying in Rome, and won John Cabot University's Fine Art Award. That eye is why dense financial data in my work reads calm and&nbsp;clear.</p>
+          <p class="ab-bio-art">Before product, I was a painter. I grew up outside Boston playing competitive hockey, found oil painting while studying in Rome, and won John Cabot University's Fine Art Award. That eye is why dense financial data in my work reads calm and&nbsp;clear.</p>
           <p class="ab-cta"><a class="btn" href="mailto:tyler@thetie.io">Get in touch <span class="arrow" aria-hidden="true">↗</span></a> <a class="btn ghost" href="https://www.linkedin.com/in/tylerjburke/" rel="noopener">LinkedIn</a></p>
         </div>
 
@@ -151,15 +150,19 @@
 
     <section class="ab-life" aria-labelledby="life-title">
       <div class="ab-band-head reveal">
-        <p class="eyebrow">Off the clock</p>
-        <h2 id="life-title" class="ab-h2">Boston raised, Rome inspired, New York&nbsp;based.</h2>
+        <h2 id="life-title" class="ab-h2">When I&rsquo;m not designing.</h2>
       </div>
       <div class="ab-life-grid">
         <figure class="ab-life-art reveal">
-          <a href="../artwork/" aria-label="See all paintings">
-            <img src="../assets/img/about/paint-02-1400.jpg?v=1" alt="Oil painting of two people sitting on stone steps" width="1400" height="990" loading="lazy" decoding="async">
-          </a>
-          <figcaption><span>Oil on canvas</span><a href="../artwork/">See the paintings <span aria-hidden="true">→</span></a></figcaption>
+          <div class="ab-strip" data-edge-fade aria-label="Paintings, swipe for more" tabindex="0">
+            <a href="../artwork/" class="ab-slide"><img src="../assets/img/artwork/w900/02.jpg" alt="Oil painting of two people sitting on stone steps" width="900" height="636" loading="lazy" decoding="async"></a>
+            <a href="../artwork/" class="ab-slide"><img src="../assets/img/artwork/w900/01.jpg" alt="Oil painting of a church at dusk" width="900" height="883" loading="lazy" decoding="async"></a>
+            <a href="../artwork/" class="ab-slide"><img src="../assets/img/artwork/w900/03.jpg" alt="Oil painting of a person reading in a field" width="900" height="732" loading="lazy" decoding="async"></a>
+            <a href="../artwork/" class="ab-slide"><img src="../assets/img/artwork/w900/07.jpg" alt="Oil painting of an espresso cup" width="900" height="875" loading="lazy" decoding="async"></a>
+            <a href="../artwork/" class="ab-slide"><img src="../assets/img/artwork/w900/09.jpg" alt="Oil painting of a moonlit shore" width="900" height="800" loading="lazy" decoding="async"></a>
+            <a href="../artwork/" class="ab-slide"><img src="../assets/img/artwork/w900/13.jpg" alt="Oil painting of a dalmatian" width="811" height="900" loading="lazy" decoding="async"></a>
+          </div>
+          <figcaption><span class="ab-strip-count" aria-hidden="true">01 / 06</span><a href="../artwork/">See the paintings <span aria-hidden="true">→</span></a></figcaption>
         </figure>
         <dl class="ab-life-list">
           <div class="reveal">
@@ -176,7 +179,7 @@
           </div>
           <div class="reveal">
             <dt>Training</dt>
-            <dd>Lifting and running. Consistency over intensity, in the gym and in product&nbsp;work.</dd>
+            <dd>Lifting and running.</dd>
           </div>
         </dl>
       </div>
@@ -185,20 +188,25 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="label">Get in touch</p>
-      <a class="footer-cta" href="mailto:tyler@thetie.io"><span>Let's <em>talk</em></span> <span aria-hidden="true">↗</span></a>
+      <div class="footer-top">
+        <div>
+          <p class="label">Get in touch</p>
+          <a class="footer-cta" href="mailto:tyler@thetie.io">Email me<span class="footer-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://www.linkedin.com/in/tylerjburke/" rel="noopener">LinkedIn<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/TylerJBurke" rel="noopener">GitHub<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
       <div class="footer-row">
-        <span>© 2026 Tyler Burke. Designed and built by me.</span>
-        <nav aria-label="Footer">
-          <a href="mailto:tyler@thetie.io">Email</a>
-          <a href="https://www.linkedin.com/in/tylerjburke/" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/TylerJBurke" rel="noopener">GitHub</a>
-        </nav>
+        <span>© 2026 Tyler Burke</span>
+        <span class="footer-made">Designed and built in New York</span>
+        <a class="footer-top-link" href="#">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
   <script src="../assets/js/fx.js?v=20261213" defer></script>
-  <script src="../assets/js/site.js?v=20261232" defer></script>
+  <script src="../assets/js/site.js?v=20261238" defer></script>
 </body>
 </html>

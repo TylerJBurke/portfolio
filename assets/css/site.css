@@ -4066,3 +4066,154 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 .tie-badge { display: inline-grid; place-items: center; flex: none; width: 1.45em; height: 1.45em; border-radius: 50%; background: #0b0c0b; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.14); }
 .tie-badge .tie-mark { height: 0.72em; }
 .hero-id small .tie-co { margin-left: 0; }
+
+/* ---------- Artwork page ----------
+   An editorial intro, a captioned masonry of the paintings, and a full-screen viewer. */
+.art-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 20px clamp(32px, 6vw, 104px); align-items: end; margin-bottom: clamp(40px, 6vw, 88px); }
+.art-head .eyebrow { grid-column: 1 / -1; }
+.art-head .eyebrow::before { content: none; }
+.art-title { font-family: var(--display); font-weight: 560; font-size: clamp(40px, 6.4vw, 100px); line-height: 1.02; letter-spacing: -0.04em; color: var(--ink); }
+.art-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #f6e7dc; }
+.art-title .line { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.art-intro p { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: var(--ink-2); max-width: 44ch; text-wrap: pretty; }
+.art-meta { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 16px 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+.art-meta dt { font-size: 12.5px; color: var(--muted); }
+.art-meta dd { margin: 3px 0 0; font-size: 14.5px; color: var(--ink); }
+.art-grid { columns: 3 280px; column-gap: clamp(16px, 2vw, 28px); }
+.art-grid .art { break-inside: avoid; margin: 0 0 clamp(22px, 2.6vw, 36px); background: none; border-radius: 0; overflow: visible; }
+.art-grid .art a { display: block; overflow: hidden; border-radius: 3px; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.06), 0 30px 60px -36px rgba(0, 0, 0, 0.9); cursor: zoom-in; }
+.art-grid img { display: block; width: 100%; height: auto; transition: scale 1.1s var(--enter-ease, var(--ease)), filter 0.5s; }
+.gallery.art-grid:hover img { filter: none; }
+@media (hover: hover) { .art-grid .art a:hover img { scale: 1.03; } }
+.art-grid .art a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.art-grid figcaption { display: flex; gap: 10px; margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
+.art-grid figcaption span { color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Calm rise for each painting, not the clip wipe. */
+.js .art-grid figure.reveal { clip-path: none; opacity: 0; transform: translateY(28px); transition: opacity var(--enter-dur, .9s) var(--enter-ease, var(--ease)) var(--d, 0s), transform 1s var(--enter-ease, var(--ease)) var(--d, 0s); }
+.js .art-grid figure.reveal.in { opacity: 1; transform: none; }
+/* Viewer */
+.art-view { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6, 7, 6, 0.96); color: var(--ink); }
+.art-view::backdrop { background: transparent; }
+.art-view[open] { display: grid; place-items: center; animation: art-in 0.35s var(--enter-ease, ease) both; }
+@keyframes art-in { from { opacity: 0; } }
+.art-view figure { margin: 0; display: grid; justify-items: center; gap: 14px; padding: 64px 72px 40px; }
+.art-view img { max-width: min(92vw, 1400px); max-height: calc(100dvh - 150px); width: auto; height: auto; border-radius: 3px; box-shadow: 0 40px 100px -40px #000; }
+.art-view figcaption { font-size: 14px; color: var(--ink-2); }
+.art-view figcaption span { color: var(--muted); margin-right: 10px; }
+.art-view button { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(243, 239, 232, 0.08); color: var(--ink); font-size: 20px; cursor: pointer; transition: background 0.2s; }
+.art-view button:hover { background: rgba(243, 239, 232, 0.16); }
+.art-x { top: 18px; right: 18px; }
+.art-prev { left: 18px; top: 50%; translate: 0 -50%; }
+.art-next { right: 18px; top: 50%; translate: 0 -50%; }
+@media (max-width: 760px) {
+  .art-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 32px; }
+  .art-intro p { font-size: 15.5px; }
+  .art-meta { grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 18px; }
+  .art-meta div:last-child { display: none; }
+  .art-grid { columns: 2; column-gap: 12px; }
+  .art-grid .art { margin-bottom: 18px; }
+  .art-grid figcaption { margin-top: 7px; font-size: 12px; gap: 6px; }
+  .art-view figure { padding: 64px 12px 90px; }
+  .art-view img { max-width: 100%; max-height: calc(100dvh - 190px); }
+  .art-prev, .art-next { top: auto; bottom: 22px; translate: none; }
+  .art-prev { left: calc(50% - 56px); } .art-next { right: calc(50% - 56px); }
+}
+@media (prefers-reduced-motion: reduce) { .art-view[open] { animation: none; } .js .art-grid figure.reveal { opacity: 1; transform: none; } }
+.art-view:focus { outline: none; }
+
+/* ---------- About, refined for phones ----------
+   Shorter photo, tighter type, the painter paragraph left to "Off the clock",
+   small chips, and calmer spacing between sections. */
+@media (max-width: 760px) {
+  .ab-head { margin-bottom: 20px; }
+  .ab-grid { gap: 28px; }
+  .ab-photo img { aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 30%; height: auto; }
+  .ab-bio .ab-lede { font-size: 21px; line-height: 1.3; }
+  .ab-bio p { font-size: 15px; line-height: 1.58; }
+  .ab-bio .ab-bio-art { display: none; }
+  .ab-stats { margin: 20px 0 !important; padding: 16px 0 !important; gap: 12px !important; }
+  .ab-stats b, .ab-stats strong { font-size: 24px !important; }
+  .ab-stats span, .ab-stats small { font-size: 12px !important; line-height: 1.35 !important; }
+  .ab-cta { margin-top: 22px !important; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ab-cta .btn { justify-content: center; padding: 12px 14px; font-size: 14.5px; }
+  .ab-cv { gap: 0 !important; }
+  .ab-sec { padding: 22px 0 !important; margin: 0 !important; }
+  .ab-sec + .ab-sec { border-top: 1px solid var(--line); }
+  .ab-org b { font-size: 16.5px; }
+  .ab-org span, .ab-note, .ab-led { font-size: 13.5px; }
+  .ab-note { display: none; }
+  .ab-path li { font-size: 14.5px; padding-block: 5px !important; }
+  .ab-skillset { gap: 16px !important; }
+  .ab-tags { gap: 6px !important; }
+  .ab-tags li { font-size: 12.5px !important; padding: 5px 10px !important; }
+  .ab-how { margin-top: 12px !important; padding-top: 32px !important; }
+  .ab-principles li { padding: 16px 0 !important; }
+  .ab-principles h3 { font-size: 16px; }
+  .ab-principles p { font-size: 14px; line-height: 1.55; margin-top: 6px; }
+  .ab-life { margin-top: 20px !important; padding-top: 40px !important; }
+  .ab-h2 { font-size: 26px !important; line-height: 1.12; }
+  .ab-band-head { margin-bottom: 20px !important; }
+  .ab-life-art img { aspect-ratio: 16 / 10; object-fit: cover; }
+  .ab-life-list > div { padding: 14px 0 !important; }
+  .ab-life-list dt { font-size: 11.5px; }
+  .ab-life-list dd { font-size: 14.5px; line-height: 1.5; margin-top: 4px; }
+}
+@media (max-width: 760px) {
+  .ab-cv { margin-top: 28px !important; padding-top: 6px !important; }
+  .ab-life-art { margin: 0 0 12px !important; }
+  .ab-life-grid { gap: 16px !important; }
+}
+
+/* ---------- Footer, editorial ----------
+   The email itself is the call to action; profiles sit beside it as quiet hairline rows. */
+.site-footer { padding-block: clamp(56px, 7vw, 104px) clamp(40px, 5vw, 64px); }
+.site-footer .label { font-size: 13px; color: var(--muted); letter-spacing: 0; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 300px); gap: 40px clamp(32px, 6vw, 96px); align-items: end; }
+.site-footer .footer-cta { display: inline-flex; align-items: baseline; justify-content: flex-start; gap: 0.28em; margin-top: 14px; font-family: var(--display); font-weight: 520; font-size: clamp(30px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 0.06em; transition: color 0.3s, background-size 0.6s var(--enter-ease, var(--ease)); }
+.site-footer .footer-cta:hover { color: var(--ink); background-size: 100% 1px; }
+.footer-arrow { font-family: var(--sans); font-weight: 300; font-size: 0.62em; color: var(--muted); transition: transform 0.5s var(--enter-ease, var(--ease)), color 0.3s; }
+.site-footer .footer-cta:hover .footer-arrow { transform: translate(4px, -4px); color: var(--accent); }
+.footer-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.footer-links li { border-bottom: 1px solid var(--line); }
+.footer-links a { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 15px; color: var(--ink-2); transition: color 0.2s, padding 0.4s var(--enter-ease, var(--ease)); }
+.footer-links a span { color: var(--muted); transition: transform 0.4s var(--enter-ease, var(--ease)), color 0.2s; }
+.footer-links a:hover { color: var(--ink); padding-left: 6px; }
+.footer-links a:hover span { color: var(--accent); transform: translate(2px, -2px); }
+.site-footer .footer-row { margin-top: clamp(48px, 6vw, 80px); padding-top: 0; border-top: 0; display: flex; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: var(--muted); }
+.footer-top-link { color: var(--muted); }
+.footer-top-link:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  .site-footer { padding-block: 48px 36px; margin-top: 24px; }
+  .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  .site-footer .footer-cta { font-size: clamp(30px, 9.4vw, 40px); margin-top: 10px; }
+  .footer-links a { padding: 13px 0; font-size: 15px; }
+  .site-footer .footer-row { margin-top: 36px; display: grid; grid-template-columns: 1fr auto; font-size: 12.5px; }
+  .footer-made { display: none; }
+}
+@media (max-width: 760px) { .site-footer .footer-cta { flex-direction: row; flex-wrap: nowrap; } }
+
+/* ---------- About: swipeable strip of paintings under "Off the clock" ---------- */
+@property --sl { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sr { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.ab-strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  --sl: 0px; --sr: 0px; transition: --sl 0.3s, --sr 0.3s;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--sl), #000 calc(100% - var(--sr)), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 var(--sl), #000 calc(100% - var(--sr)), transparent 100%); }
+.ab-strip::-webkit-scrollbar { display: none; }
+.ab-strip.has-more-left { --sl: 32px; }
+.ab-strip.has-more-right { --sr: 56px; }
+.ab-strip:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.ab-life-art .ab-slide { flex: none; display: block; height: clamp(240px, 26vw, 360px); overflow: hidden; border-radius: 4px; scroll-snap-align: start; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.07); }
+.ab-life-art .ab-slide img { height: 100%; width: auto; aspect-ratio: auto; object-fit: initial; }
+@media (hover: hover) { .ab-life-art .ab-slide:hover img { scale: 1.03; } }
+.ab-strip-count { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .ab-strip { margin-inline: calc(var(--gutter, 20px) * -1); padding-inline: var(--gutter, 20px); scroll-padding-inline: var(--gutter, 20px); gap: 10px; }
+  .ab-life-art .ab-slide { height: 240px; }
+  .ab-life-art .ab-slide img { aspect-ratio: auto; }
+}
+.ab-life .ab-h2 { max-width: none; }
+.ab-life .ab-band-head .ab-h2 { grid-column: 1 / -1; }
+/* The footer already draws a hairline; drop the one right above it. */
+.project:last-child, .ab-life-list > div:last-child { border-bottom: 0; }
+.ab-life .ab-life-list > div:last-child, main .next { border-bottom: 0 !important; }

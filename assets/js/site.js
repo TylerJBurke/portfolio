@@ -120,7 +120,7 @@
 
   /* ---------- Text reveals: each line item of a project head, section head and the footer
      fades in on its own as it scrolls up into view. Items arriving together stagger in order. ---------- */
-  var txItems = document.querySelectorAll('.project-head > :not(.project-facts), .project-facts > div, .work-head > *, .site-footer .label, .site-footer .footer-cta, .site-footer .footer-row');
+  var txItems = document.querySelectorAll('.project-head > :not(.project-facts), .project-facts > div, .work-head > *, .site-footer .label, .site-footer .footer-cta, .site-footer .footer-links li');
   if (txItems.length && 'IntersectionObserver' in window && !reduced) {
     root.classList.add('stage-ready');
     Array.prototype.forEach.call(txItems, function (el) { el.classList.add('tx'); });
@@ -654,3 +654,57 @@
 })();
 
 /* ---------- Product film: drawn by tim-card.js (the film composited over the card's dither) ---------- */
+
+/* ---------- Artwork viewer: open a painting full screen, step through with arrows or swipe ---------- */
+(function () {
+  var view = document.querySelector('.art-view');
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-art]'));
+  if (!view || !links.length || typeof view.showModal !== 'function') return;
+  var img = view.querySelector('img'), at = 0;
+  function show(i) {
+    at = (i + links.length) % links.length;
+    var a = links[at];
+    img.src = a.getAttribute('href');
+    img.alt = a.querySelector('img').alt;
+  }
+  links.forEach(function (a, i) {
+    // Focus the viewer itself on open, so the close button doesn't show a focus ring after a tap.
+    a.addEventListener('click', function (e) { e.preventDefault(); show(i); view.showModal(); view.focus(); });
+  });
+  view.querySelector('.art-x').addEventListener('click', function () { view.close(); });
+  view.querySelector('.art-prev').addEventListener('click', function () { show(at - 1); });
+  view.querySelector('.art-next').addEventListener('click', function () { show(at + 1); });
+  view.addEventListener('click', function (e) { if (e.target === view || e.target.tagName === 'FIGURE') view.close(); });
+  view.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+  view.addEventListener('close', function () { links[at].focus({ preventScroll: true }); });
+  var x0 = null;
+  view.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  view.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  });
+})();
+
+/* ---------- About strip: keep the "01 / 06" counter in step with the swipe ---------- */
+(function () {
+  var strip = document.querySelector('.ab-strip');
+  var count = document.querySelector('.ab-strip-count');
+  if (!strip || !count) return;
+  var slides = strip.children, total = slides.length, raf = 0;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function update() {
+    raf = 0;
+    var left = strip.getBoundingClientRect().left + parseFloat(getComputedStyle(strip).paddingLeft || 0), best = 0, bestD = Infinity;
+    for (var i = 0; i < total; i++) {
+      var d = Math.abs(slides[i].getBoundingClientRect().left - left);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    if (strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4) best = total - 1;
+    count.textContent = pad(best + 1) + ' / ' + pad(total);
+  }
+  strip.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+})();
