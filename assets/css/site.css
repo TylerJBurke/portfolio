@@ -3659,3 +3659,41 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 .js:not(.loaded) [data-lines]:not(.is-split) { visibility: hidden; }
 /* The picture wrapper must not change the card photo's box. */
 .tcard-photo picture { display: contents; }
+
+/* Frosty showcase, refined: corners and window chrome scale with the composition, so small phone
+   cards don't read as pills; the entrance is a short, crisp settle with no blur. */
+.fmh-win { border-radius: clamp(4px, 0.6vw, 8px); }
+.fmh-card, .project-art.fmh > .fmh-card { border-radius: clamp(3px, 0.45vw, 6px); }
+.fmh-bar { gap: clamp(2px, 0.35vw, 5px); }
+.fmh-bar i { width: clamp(3px, 0.5vw, 7px); height: clamp(3px, 0.5vw, 7px); }
+.js .fmh > .fmh-win, .js .fmh > .fmh-card, .js .fmh > .fmh-snow { filter: none; }
+.js .fmh > .fmh-win, .js .fmh > .fmh-card {
+  transition-property: opacity, translate, scale, rotate, transform;
+  transition-duration: .5s, .8s, .8s, .8s, .6s;
+  transition-timing-function: cubic-bezier(.2, 0, 0, 1), var(--ease), var(--ease), var(--ease), var(--ease); }
+.js .fmh > .fmh-win { translate: 0 3%; scale: .98; transition-delay: 0s; }
+.js .fmh > .fmh-score { translate: -6% 4%; rotate: 0deg; transition-delay: .08s, .08s, .08s, .08s, 0s; }
+.js .fmh > .fmh-act { translate: 6% 4%; rotate: 0deg; transition-delay: .14s, .14s, .14s, .14s, 0s; }
+.js .fmh > .fmh-map { translate: 0 10%; scale: .97; transition-delay: .2s, .2s, .2s, .2s, 0s; }
+.js .fmh > .fmh-snow { transition: opacity .8s ease .3s; }
+/* Only the entrance is staggered; the hover move (transform) starts at once. */
+
+/* Header polish. The stuck background snaps in quickly instead of fading through a see-through
+   half-state; phones get a near-solid bar, a slimmer height and a hairline that reads on dark. */
+.site-header { transition: transform 0.45s var(--ease), background-color 0.18s linear, border-color 0.18s linear; }
+.site-header .brand { transition: opacity 0.3s var(--ease), translate 0.3s var(--ease), visibility 0s linear 0s; }
+@media (max-width: 960px) {
+  .site-header .wrap { min-height: 60px; }
+  .site-header.brand-quiet .brand { opacity: 0; translate: 0 6px; visibility: hidden; pointer-events: none; transition: opacity 0.2s var(--ease), translate 0.2s var(--ease), visibility 0s linear 0.2s; }
+  .nav a { padding: 8px 0; }
+  .nav a::after { bottom: 2px; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .site-header.is-stuck { background: #080908; border-bottom-color: rgba(243, 239, 232, 0.09); }
+}
+
+/* Homepage Frosty snow: the field spills a little past the composition and fades out on every
+   side, so flakes drift in and dissolve instead of appearing and vanishing at a hard edge. */
+.project-art.fmh > .fmh-snow { inset: -12% -8% -10% -8%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, rgba(0, 0, 0, 0.5) 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, rgba(0, 0, 0, 0.5) 78%, transparent 100%); }

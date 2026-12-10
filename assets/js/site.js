@@ -153,6 +153,22 @@
 
   /* ---------- Header, progress and the scroll loop ---------- */
   var header = document.querySelector('.site-header');
+  // Phones: the hero's identity row already names the page, so the header name waits until that
+  // row has scrolled under the header, then fades in, like a large title collapsing into a nav bar.
+  var heroId = document.querySelector('.hero-id');
+  if (header && heroId && 'IntersectionObserver' in window) {
+    var idIO = null;
+    var watchId = function () {
+      if (idIO) idIO.disconnect();
+      idIO = new IntersectionObserver(function (en) {
+        // The name returns once most of the row has slid under the header.
+        header.classList.toggle('brand-quiet', en[0].intersectionRatio > 0.5);
+      }, { rootMargin: '-' + Math.round(header.offsetHeight) + 'px 0px 0px 0px', threshold: [0, 0.5, 1] });
+      idIO.observe(heroId);
+    };
+    watchId();
+    window.addEventListener('resize', watchId, { passive: true });
+  }
   var article = document.querySelector('article');
   var bar = null;
   if (article) {
@@ -168,7 +184,7 @@
     ticking = false;
     var y = window.scrollY, vh = window.innerHeight;
     if (header) {
-      header.classList.toggle('is-stuck', y > 12);
+      header.classList.toggle('is-stuck', y > 2);
       // Hide on the way down, return on the way up.
       if (y > 400 && y > lastY + 4) header.classList.add('is-hidden');
       else if (y < lastY - 4 || y <= 400) header.classList.remove('is-hidden');
