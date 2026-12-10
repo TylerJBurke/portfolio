@@ -4243,3 +4243,117 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
   .ab-cta { display: flex !important; flex-wrap: wrap; gap: 10px; }
   .ab-cta .btn { white-space: nowrap; flex: 0 0 auto; }
 }
+
+/* ---------- Case studies on phones, pass two ----------
+   Long stacked card lists become swipe rows with an edge fade; dense lists get tighter. */
+@media (max-width: 760px) {
+  .inv[data-edge-fade], .cards3[data-edge-fade] {
+    display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); align-items: start;
+    --sl: 0px; --sr: 0px; transition: --sl 0.3s, --sr 0.3s;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--sl), #000 calc(100% - var(--sr)), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 var(--sl), #000 calc(100% - var(--sr)), transparent 100%); }
+  .inv[data-edge-fade]::-webkit-scrollbar, .cards3[data-edge-fade]::-webkit-scrollbar { display: none; }
+  .inv[data-edge-fade].has-more-left, .cards3[data-edge-fade].has-more-left { --sl: 28px; }
+  .inv[data-edge-fade].has-more-right, .cards3[data-edge-fade].has-more-right { --sr: 48px; }
+  .inv[data-edge-fade] > li { flex: 0 0 62%; scroll-snap-align: start; }
+  .cards3[data-edge-fade] > * { flex: 0 0 80%; scroll-snap-align: start; }
+  .cards3[data-edge-fade] > [hidden], .cards3[data-edge-fade] > .light { display: none; }
+
+  .feats li { grid-template-columns: 26px 1fr; column-gap: 12px; padding: 13px 0; }
+  .feats li .fi svg { width: 18px; height: 18px; }
+  .feats b { font-size: 14.5px; }
+  .feats span { font-size: 13.5px; line-height: 1.45; margin-top: 2px; }
+
+  .scale li { padding-block: 12px !important; }
+}
+
+/* ---------- TIM on phones: show the whole desktop window, tap to enlarge ----------
+   Replaces the cropped 215% sideways-scroll view. */
+@media (max-width: 960px) {
+  .pair:not(.hero-pair):not(.tswipe) > .dv.win:has(> img) { overflow: hidden; transform: none !important; cursor: zoom-in; }
+  .pair:not(.hero-pair):not(.tswipe) > .dv.win:has(> img) > img { width: 100%; max-width: 100%; height: auto; }
+  .pair:not(.hero-pair):not(.tswipe):has(> .dv.win > img) > figcaption::after { content: "Tap the desktop view to enlarge"; }
+}
+.zoomable { cursor: zoom-in; }
+.shot-view .art-prev, .shot-view .art-next { display: none; }
+.shot-view img { max-width: 100%; max-height: calc(100dvh - 120px); }
+.shot-view figure { padding: 64px 10px 40px; }
+@media (min-width: 761px) { .shot-view figure { padding: 64px 48px 40px; } .shot-view img { max-width: min(94vw, 1600px); } }
+/* Phone portrait: the enlarged screenshot fills the height and pans sideways. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .shot-view[open] { display: block; }
+  .shot-view figure { height: 100dvh; padding: 72px 0 32px; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+  .shot-view figure::-webkit-scrollbar { display: none; }
+  .shot-view img { height: min(100%, 560px); width: auto; max-width: none; max-height: none; margin: 0 16px; flex: none; }
+}
+@media (max-width: 760px) and (orientation: portrait) { .shot-view figure { width: 100vw; max-width: 100vw; box-sizing: border-box; } }
+
+/* ---------- TIM hero on phones: the iPhone tells its own story ----------
+   Built on a 1206 x 2622 stage (the screenshots' size) that tim-hero-phone.js scales to fit. */
+.hmp { display: none; }
+@media (max-width: 960px) {
+  .hmp { display: block; position: absolute; inset: 0; z-index: 5; overflow: hidden; border-radius: inherit; background: #0b0c0b; }
+}
+.hmp-stage { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; transform-origin: 0 0; overflow: hidden; background: #0b0c0b;
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.hmp .hmp-welcome { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; object-fit: cover; }
+.hmp-scr { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; background: #0b0c0b; will-change: transform; }
+.hmp-chat, .hmp-prof { box-shadow: -40px 0 80px rgba(0, 0, 0, 0.55); visibility: hidden; }
+.hm-phone .hmp img { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; }
+.hm-phone .hmp .hmp-body { clip-path: inset(330px 0 462px 0); will-change: transform; }
+.hm-phone .hmp .hmp-head { clip-path: inset(0 0 2292px 0); }
+.hmp-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.hmp-hl { position: absolute; left: 0; top: 1088px; width: 1206px; height: 204px; background: #fff; opacity: 0; }
+.hmp-bubble { position: absolute; left: 203px; width: 945px; top: 2128px; box-sizing: border-box; padding: 34px 38px 22px; border-radius: 54px; background: #292e2b; opacity: 0; transform-origin: 90% 100%; will-change: transform; }
+.hmp-bubble p { margin: 0; font-size: 48px; line-height: 1.32; color: #f3f4f3; letter-spacing: -0.2px; }
+.hmp-bubble small { display: block; text-align: right; margin-top: 6px; font-size: 31px; color: #8c938e; }
+.hmp-bubble small b { font-weight: 600; color: #6fd858; letter-spacing: -6px; margin-left: 6px; }
+.hmp-comp { position: absolute; left: 36px; top: 2345px; width: 1114px; height: 130px; border-radius: 65px; background: #262928; display: flex; align-items: center; }
+.hmp-plus { position: absolute; left: 50px; font-size: 76px; font-weight: 200; line-height: 1; color: #c9ccca; top: 22px; }
+.hmp-ph, .hmp-txt { position: absolute; left: 152px; top: 36px; font-size: 50px; line-height: 58px; white-space: nowrap; }
+.hmp-ph { color: #8d918f; }
+.hmp-txt { color: #f3f4f3; }
+.hmp-caret { position: absolute; top: 34px; width: 5px; height: 62px; border-radius: 3px; background: #96ed73; }
+.hmp-mic { position: absolute; right: 52px; top: 37px; width: 56px; height: 56px; color: #c9ccca; }
+.hmp-send { position: absolute; right: 18px; top: 17px; width: 96px; height: 96px; border-radius: 50%; background: #96ed73; color: #0b0c0b; display: grid; place-items: center; opacity: 0; transition: none; }
+.hmp-send svg { width: 52px; height: 52px; }
+.hmp-tap { position: absolute; width: 130px; height: 130px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.55); opacity: 0; pointer-events: none; }
+.hmp-fade { position: absolute; inset: 0; background: #0b0c0b; opacity: 0; pointer-events: none; }
+/* Phone hero: the desktop's dither build of the TIM mark opens the loop, scaled so the mark
+   lands where the welcome screen's mark starts. */
+.hmp .hmp-intro { position: absolute; left: -800px; top: 391px; width: 2805px; height: 1753px; object-fit: fill; }
+/* iOS keyboard (dark), drawn on the stage */
+.hmp-kb { position: absolute; left: 0; bottom: 0; width: 1206px; height: 1010px; background: #2a2a2c; box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06); transform: translate3d(0, 1010px, 0); will-change: transform; color: #fff; }
+.hmp-pred { position: absolute; left: 0; top: 0; width: 1206px; height: 120px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; text-align: center; font-size: 48px; color: #f2f2f2; }
+.hmp-pred span + span { box-shadow: -2px 0 0 rgba(255, 255, 255, 0.14); }
+.hmp-k { position: absolute; width: 102.6px; height: 126px; border-radius: 16px; background: #6b6b6d; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); display: grid; place-items: center; font-size: 66px; line-height: 1; color: #fff; }
+.hmp-k2 { background: #464648; }
+.hmp-k svg { width: 58px; height: 58px; fill: currentColor; }
+.hmp-k2 svg[fill="none"] { fill: none; }
+.hmp-k.is-down { background: #464648; }
+.hmp-space.is-down, .hmp-k2.is-down { background: #8a8a8c; }
+.hmp-shift.is-on { background: #ececee; color: #111; }
+.hmp-pop { position: absolute; width: 150px; height: 168px; margin-top: -12px; transform: translate(-50%, -100%); border-radius: 26px 26px 20px 20px; background: #7a7a7c; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); display: grid; place-items: center; font-size: 92px; color: #fff; opacity: 0; pointer-events: none; }
+.hmp-globe, .hmp-dict { position: absolute; top: 790px; width: 72px; height: 72px; color: #e6e6e6; }
+.hmp-globe { left: 66px; } .hmp-dict { right: 66px; }
+.hmp-home { position: absolute; left: 50%; bottom: 26px; width: 420px; height: 15px; margin-left: -210px; border-radius: 8px; background: #fff; }
+.hmp-comp { will-change: transform; z-index: 2; }
+.hmp .hmp-caret { left: 152px; will-change: transform; }
+.hmp .hmp-stage video.hmp-intro { width: 2805px; max-width: none; height: 1753px; inset: auto; left: -800px; top: 388px; }
+.hmp .hmp-stage video.hmp-intro { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.hmp .hmp-stage { background: #0a0a0a; }
+.hm-phone .hmp .hmp-veil { position: absolute; left: 0; top: 330px; width: 1206px; height: 130px; background: linear-gradient(#0c0c0c 8%, rgba(12,12,12,0)); pointer-events: none; }
+.hm-phone .hmp .hmp-body { clip-path: inset(330px 0 420px 0); }
+.hm-phone .hmp .hmp-body { clip-path: inset(330px 0 432px 0); }
+.hm-phone .hmp .hmp-body { clip-path: polygon(0 330px, 1206px 330px, 1206px 2182px, 980px 2182px, 980px 2206px, 0 2206px); }
+.hmp .hmp-pop { transition: none; }
+.hmp .hmp-k { transition: background-color .12s ease-out; }
+.hmp .hmp-k.is-down { transition-duration: 0s; }
+/* Case study facts on phones: one quiet row per fact, label left, value right. */
+@media (max-width: 760px) {
+  .cs-meta { display: block !important; margin-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .cs-meta > div { display: grid !important; grid-template-columns: 84px 1fr; gap: 16px; align-items: baseline; padding: 13px 0 !important; margin: 0 !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important; }
+  .cs-meta dt { margin: 0 !important; font-size: 13px !important; line-height: 1.4; }
+  .cs-meta dd { margin: 0 !important; font-size: 15px !important; line-height: 1.4 !important; text-wrap: pretty; }
+}

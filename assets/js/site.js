@@ -708,3 +708,37 @@
   }
   strip.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
 })();
+
+/* ---------- Screenshot viewer: tap a desktop screenshot on a phone to see it full screen ---------- */
+(function () {
+  var imgs = document.querySelectorAll('.pair:not(.hero-pair):not(.tswipe) > .dv.win > img');
+  if (!imgs.length || typeof HTMLDialogElement === 'undefined') return;
+  var mq = window.matchMedia('(max-width: 960px)');
+  var view = document.createElement('dialog');
+  view.className = 'art-view shot-view';
+  view.setAttribute('aria-label', 'Screenshot viewer');
+  view.tabIndex = -1;
+  view.innerHTML = '<figure><img alt=""></figure><button class="art-x" type="button" aria-label="Close">×</button>';
+  document.body.appendChild(view);
+  var big = view.querySelector('img'), from = null;
+  view.querySelector('.art-x').addEventListener('click', function () { view.close(); });
+  view.addEventListener('click', function (e) { if (e.target === view || e.target.tagName === 'FIGURE') view.close(); });
+  view.addEventListener('close', function () { if (from) from.focus({ preventScroll: true }); });
+  Array.prototype.forEach.call(imgs, function (img) {
+    var win = img.parentElement;
+    win.setAttribute('role', 'button');
+    win.setAttribute('aria-label', 'Enlarge desktop screenshot');
+    function open(e) {
+      if (!mq.matches) return;
+      if (e) e.preventDefault();
+      from = win;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      view.showModal(); view.focus();
+    }
+    win.addEventListener('click', open);
+    win.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    mq.addEventListener('change', function () { win.tabIndex = mq.matches ? 0 : -1; });
+    win.tabIndex = mq.matches ? 0 : -1;
+  });
+})();
