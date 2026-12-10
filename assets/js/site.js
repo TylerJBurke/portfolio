@@ -87,6 +87,8 @@
 
   function intro() {
     if (!reduced) {
+      // Section titles split now but rise only when their block scrolls into view (see Scroll entrances).
+      document.querySelectorAll('[data-lines-scroll]').forEach(splitLines);
       document.querySelectorAll('[data-lines]').forEach(function (el) {
         splitLines(el);
         requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
@@ -116,6 +118,42 @@
   }
 
 
+  /* ---------- Text reveals: each line item of a project head, section head and the footer
+     fades in on its own as it scrolls up into view. Items arriving together stagger in order. ---------- */
+  var txItems = document.querySelectorAll('.project-head > :not(.project-facts), .project-facts > div, .work-head > *, .site-footer .label, .site-footer .footer-cta, .site-footer .footer-row');
+  if (txItems.length && 'IntersectionObserver' in window && !reduced) {
+    root.classList.add('stage-ready');
+    Array.prototype.forEach.call(txItems, function (el) { el.classList.add('tx'); });
+    var tio = new IntersectionObserver(function (entries) {
+      var arriving = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      arriving.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+      arriving.forEach(function (el, n) {
+        el.style.setProperty('--sd', Math.min(n, 5) * 0.07 + 's');
+        el.classList.add('tx-in');
+        tio.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -14% 0px', threshold: 0 });
+    Array.prototype.forEach.call(txItems, function (el) { tio.observe(el); });
+    // The hairline under "Selected work" draws once its row is in view.
+    var wh = document.querySelector('.work-head');
+    if (wh) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { wh.classList.add('is-in'); o.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' }).observe(wh);
+  }
+
+  /* ---------- Edge fades: sideways scrollers fade out at whichever edge still has more to show ---------- */
+  document.querySelectorAll('[data-edge-fade]').forEach(function (el) {
+    var queued = false;
+    function edges() {
+      queued = false;
+      var max = el.scrollWidth - el.clientWidth;
+      el.classList.toggle('has-more-left', max > 2 && el.scrollLeft > 2);
+      el.classList.toggle('has-more-right', max > 2 && el.scrollLeft < max - 2);
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(edges); } }
+    el.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    edges();
+  });
+
   /* ---------- Scroll reveals ---------- */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
@@ -123,7 +161,7 @@
     revealEls.forEach(function (el) {
       var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); });
       var i = sibs.indexOf(el);
-      if (i > 0) el.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');
+      if (i > 0) el.style.setProperty('--d', Math.min(i, 4) * 0.07 + 's');
     });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -133,7 +171,9 @@
         var els = group ? group.querySelectorAll(':scope > .reveal') : [entry.target];
         Array.prototype.forEach.call(els, function (el) { el.classList.add('in'); io.unobserve(el); });
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    // Fire once the block's top is about a quarter of the way up the screen, so it plays
+    // while you are looking at it rather than just below the fold.
+    }, { rootMargin: '0px 0px -24% 0px', threshold: 0 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });

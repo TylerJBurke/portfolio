@@ -3887,3 +3887,182 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
   .ab-life-list > div { grid-template-columns: 1fr; gap: 6px; }
   .ab-life-list dt { padding-top: 0; }
 }
+
+/* ---------- Scroll entrances ----------
+   Each project arrives in order: number and tag, the title rising line by line out of a mask,
+   the lede, the button, then the facts one by one. Showcase cards follow, lifting in from depth,
+   and their screenshots settle a beat after the card. Opacity and transforms only. */
+/* Hairline under "Selected work" draws across. */
+.stage-ready .work-head { border-bottom-color: transparent; position: relative; }
+.stage-ready .work-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--ease) 0.1s; }
+.stage-ready .work-head.is-in::after { transform: none; }
+/* Project titles: masked line rise, scroll-triggered. */
+.project-title .line { padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.project-title .line > span { transition-delay: calc(var(--i, 0) * 0.1s + 0.1s); }
+/* Showcase cards: lift in from depth, a little further and slower than before. */
+.js .shot-card.reveal { transform: translateY(90px) scale(0.94); transition: opacity 1s var(--ease) var(--d, 0s), transform 1.4s var(--ease) var(--d, 0s); }
+.js .shot-card.reveal .shot-kicker, .js .shot-card.reveal .shot-title { opacity: 0; translate: 0 14px; transition: opacity 0.7s var(--ease), translate 0.9s var(--ease); transition-delay: calc(var(--d, 0s) + 0.3s); }
+.js .shot-card.reveal .shot-title { transition-delay: calc(var(--d, 0s) + 0.38s); }
+.js .shot-card.reveal.in .shot-kicker, .js .shot-card.reveal.in .shot-title { opacity: 1; translate: none; }
+.js .shot-card.reveal > .float, .js .shot-card.reveal > .phone { opacity: 0; translate: 0 44px; transition: opacity 0.9s var(--ease), translate 1.3s var(--ease); transition-delay: calc(var(--d, 0s) + 0.22s); }
+.js .shot-card.reveal > .float.b { transition-delay: calc(var(--d, 0s) + 0.36s); }
+.js .shot-card.reveal.in > .float, .js .shot-card.reveal.in > .phone { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  .stage-ready .tx, .js .shot-card.reveal *, .project-title .line > span { opacity: 1 !important; translate: none !important; transform: none !important; }
+  .stage-ready .work-head::after { transform: none; }
+}
+
+/* Showcase rows arrive as a group, cards staggered. On phones they slide in from the right,
+   the direction the row scrolls, and the row fades out at any edge that has more to show. */
+@media (max-width: 960px) {
+  .js .showcase .shot-card.reveal { transform: translateX(72px) scale(0.95); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s); }
+  .js .showcase .shot-card.reveal > .float, .js .showcase .shot-card.reveal > .phone { translate: 28px 18px; }
+  .js .showcase .shot-card.reveal.in > .float, .js .showcase .shot-card.reveal.in > .phone { translate: none; }
+  .showcase[data-edge-fade] { --fl: 0px; --fr: 0px; transition: --fl 0.3s, --fr 0.3s;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
+  .showcase[data-edge-fade].has-more-left { --fl: 36px; }
+  .showcase[data-edge-fade].has-more-right { --fr: 56px; }
+}
+@property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+/* ---------- Calm pass: one motion language for every scroll entrance ----------
+   Each block moves once, as a single piece: a short rise (or a short slide on phone rows),
+   one easing, one duration, a tight stagger. Nothing inside a card animates separately,
+   and nothing scales, so entrances never compete with each other or with the scroll. */
+:root { --enter-ease: cubic-bezier(0.22, 1, 0.36, 1); --enter-dur: 0.9s; }
+.project-title .line > span { transition: transform 1s var(--enter-ease); transition-delay: calc(var(--i, 0) * 0.07s + 0.05s); }
+.stage-ready .work-head::after { transition: transform 1s var(--enter-ease); }
+/* Cards: the whole card moves; its label, title and screenshot ride along. */
+.js .shot-card.reveal { transform: translateY(40px); transition: opacity var(--enter-dur) var(--enter-ease) var(--d, 0s), transform 1s var(--enter-ease) var(--d, 0s); }
+.js .shot-card.reveal .shot-kicker, .js .shot-card.reveal .shot-title,
+.js .shot-card.reveal > .float, .js .shot-card.reveal > .phone { opacity: 1; translate: none; transition: none; }
+@media (max-width: 960px) {
+  .js .showcase .shot-card.reveal { transform: translateX(40px); transition: opacity var(--enter-dur) var(--enter-ease) var(--d, 0s), transform 1s var(--enter-ease) var(--d, 0s); }
+  .js .showcase .shot-card.reveal > .float, .js .showcase .shot-card.reveal > .phone { translate: none; }
+}
+
+/* Phones: sideways rows that reveal as one group (data-reveal-together) fade and slide in like
+   everything else. The older "already there when you swipe" rule stays for strips without it. */
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  .js .showcase[data-reveal-together] > .shot-card.reveal:not(.in) { opacity: 0; transform: translateX(48px); }
+  .js .showcase[data-reveal-together] > .shot-card.reveal { transition: opacity var(--enter-dur) var(--enter-ease) var(--d, 0s), transform 1s var(--enter-ease) var(--d, 0s); }
+  .js .project-art.fmh.reveal:not(.in) { opacity: 0; transform: translateY(32px); }
+  .js .project-art.fmh.reveal { transition: opacity var(--enter-dur) var(--enter-ease), transform 1s var(--enter-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .showcase[data-reveal-together] > .shot-card.reveal:not(.in), .js .project-art.fmh.reveal:not(.in) { opacity: 1; transform: none; }
+}
+
+/* Text reveals line item by line item: each tag, title, lede, button, fact and footer line fades
+   and rises when it reaches the lower part of the screen, not when its whole block does. Items that
+   arrive in the same moment stagger in reading order. Titles rise line by line out of a mask. */
+.stage-ready .tx { opacity: 0; translate: 0 22px; transition: opacity var(--enter-dur) var(--enter-ease) var(--sd, 0s), translate 1s var(--enter-ease) var(--sd, 0s); }
+.stage-ready .tx.tx-in { opacity: 1; translate: none; }
+.stage-ready .project-title.tx { opacity: 1; translate: none; }
+.project-title.tx-in .line > span { transform: none; transition-delay: calc(var(--sd, 0s) + var(--i, 0) * 0.07s); }
+
+/* ---------- Phone homepage, condensed ----------
+   Shorter ledes, the facts folded into a two-line meta beside a compact button,
+   and a tighter rhythm between projects. */
+.lede-short { display: none; }
+@media (max-width: 760px) {
+  .lede-long { display: none; }
+  .lede-short { display: inline; }
+  .hero-id { margin-bottom: 22px; }
+  .project { padding-block: 44px 40px; }
+  #work .project:first-of-type { padding-top: 32px; }
+  .project-head.v2 { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tag tag" "title title" "lede lede" "facts btn"; column-gap: 16px; align-items: center; }
+  .project-head.v2 .project-tag { margin-bottom: 10px; font-size: 13.5px; gap: 10px; }
+  .project-head.v2 .project-num { font-size: 13.5px; }
+  .project-head.v2 .project-title { font-size: 28px; line-height: 1.06; }
+  .project-head.v2 .project-lede { margin-top: 10px; font-size: 15px; line-height: 1.5; max-width: 34ch; }
+  .project-facts { grid-template-columns: 1fr; gap: 2px; margin: 18px 0 0; padding-top: 0; border-top: 0; }
+  .project-facts div:first-child { grid-column: auto; }
+  .project-facts dt { display: none; }
+  .project-facts dd { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+  .project-facts div:first-child dd { color: var(--ink); }
+  .project-facts div:nth-child(2):not(:last-child) { display: none; }
+  .project-head.v2 > .btn { grid-area: btn; justify-self: end; align-self: end; margin-top: 0; padding: 10px 14px; font-size: 13.5px; }
+  .project-head.v2 > .btn .arrow { margin-left: 2px; }
+  .project-head.v2 + .showcase, .project-head.v2 + .project-art { margin-top: 22px; }
+}
+
+/* ---------- Case studies on phones, condensed ----------
+   Less air between sections, slightly smaller reading text, compact cards and token grids,
+   so each idea fits on a screen or two instead of five. */
+@media (max-width: 760px) {
+  .cs-hero { padding-block: 36px 0; }
+  .cs-hero .lede { margin-top: 16px; font-size: 16.5px; line-height: 1.5; }
+  .cs-meta { margin-top: 28px; row-gap: 12px; }
+  .cs-meta > div { padding-top: 12px; }
+  .cs-meta dt { font-size: 12.5px; }
+  .cs-meta dd { margin-top: 4px; font-size: 15px; }
+  .section { padding-block: 52px; }
+  .section.tight { padding-block: 32px; }
+  .section-head { gap: 12px; margin-bottom: 24px; }
+  .lede { font-size: 16.5px; line-height: 1.5; }
+  .body, .role-head .body { font-size: 15.5px; line-height: 1.55; }
+  .body + .body { margin-top: 0.8em; }
+  .role-head { gap: 16px; }
+  .role-head .stack { gap: 14px; }
+  /* Role cards: icon beside the text, not above it. */
+  .role-grid { margin-top: 24px; gap: 10px; }
+  .role-card { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 16px 18px; border-radius: 14px; }
+  .role-card .role-ic { grid-row: span 2; margin-bottom: 0; }
+  .role-card .h3 { font-size: 16.5px; }
+  .role-card p { font-size: 14.5px; line-height: 1.5; }
+  /* Light/dark swipe: room for its labels above the frame. */
+  .section figure.pair.tswipe { margin-top: 56px; }
+  /* Design tokens: three across, swatch, name and values only. */
+  .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; }
+  .swatches .sw2 { height: 52px; border-radius: 10px; margin-bottom: 4px; }
+  .swatches b { font-size: 13.5px; }
+  .swatches small, .swatches code { display: none; }
+  .swatches dl { margin-top: 2px; gap: 1px; }
+  .swatches dl div { font-size: 11px; gap: 4px; }
+  .swatches dt { width: auto; }
+  .swatches dl div:has(em) { flex-wrap: wrap; row-gap: 2px; }
+  .swatches dd:has(em) { gap: 4px; }
+  .swatches em { font-size: 10px; padding: 1px 5px; }
+  .sys-g { margin-top: 28px; }
+  .inv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .inv .pv .ui { min-height: 72px; padding: 10px 8px; }
+}
+@media (max-width: 760px) { .pill-list li { padding: 11px 0; font-size: 15px; line-height: 1.45; } }
+
+/* ---------- Role list, editorial ----------
+   No boxes, no icon tiles: a numbered hairline list. Desktop keeps one short line under each
+   title; phones show the titles alone in a 2 x 2 grid, since the paragraph above already explains. */
+.role-grid { counter-reset: role; gap: 0 clamp(20px, 3vw, 40px); }
+.role-card { counter-increment: role; padding: 18px 0 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--line-2); gap: 8px; }
+.role-card:hover { translate: none; background: none; box-shadow: none; }
+.role-card .role-ic { display: none; }
+.role-card::before { content: counter(role, decimal-leading-zero); font-size: 12.5px; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: clamp(10px, 1.6vw, 24px); }
+.role-card .h3 { font-size: clamp(17px, 1.35vw, 20px); letter-spacing: -0.015em; }
+.role-card p { font-size: 14.5px; line-height: 1.5; max-width: 30ch; }
+@media (max-width: 760px) {
+  .role-grid { grid-template-columns: 1fr 1fr; gap: 18px 16px; margin-top: 28px; }
+  .role-card { grid-template-columns: none; padding: 12px 0 0; row-gap: 6px; border-radius: 0; }
+  .role-card::before { margin-bottom: 0; font-size: 12px; }
+  .role-card .h3 { font-size: 15.5px; line-height: 1.25; }
+  .role-card p { display: none; }
+}
+
+/* Phone identity row, larger: a 92px photo and text sized to match it. */
+@media (max-width: 960px) {
+  .hero-id { gap: 18px; }
+  .hero-id-photo { width: 92px; height: 92px; flex: none; }
+  .hero-id b { font-size: 21px; margin-bottom: 3px; }
+  .hero-id small { font-size: 14.5px; }
+}
+
+/* The Tie's mark before the company name. */
+.tie-co { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; }
+.tie-mark { width: auto; height: 0.95em; flex: none; }
+/* The mark sits in a small dark circle, with room on both sides. */
+.tie-co { gap: 7px; margin-left: 3px; }
+.tie-badge { display: inline-grid; place-items: center; flex: none; width: 1.45em; height: 1.45em; border-radius: 50%; background: #0b0c0b; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.14); }
+.tie-badge .tie-mark { height: 0.72em; }
+.hero-id small .tie-co { margin-left: 0; }
