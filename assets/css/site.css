@@ -4357,3 +4357,11 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
   .cs-meta dt { margin: 0 !important; font-size: 13px !important; line-height: 1.4; }
   .cs-meta dd { margin: 0 !important; font-size: 15px !important; line-height: 1.4 !important; text-wrap: pretty; }
 }
+/* Terminal's wide screen strips fade at whichever edge has more to show. */
+@media (max-width: 960px) {
+  .fig-swipe-in[data-edge-fade] { --sl: 0px; --sr: 0px; transition: --sl 0.3s, --sr 0.3s;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--sl), #000 calc(100% - var(--sr)), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 var(--sl), #000 calc(100% - var(--sr)), transparent 100%); }
+  .fig-swipe-in[data-edge-fade].has-more-left { --sl: 36px; }
+  .fig-swipe-in[data-edge-fade].has-more-right { --sr: 64px; }
+}

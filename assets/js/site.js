@@ -151,6 +151,7 @@
     function queue() { if (!queued) { queued = true; requestAnimationFrame(edges); } }
     el.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
+    el.querySelectorAll('img').forEach(function (img) { img.addEventListener('load', queue); });
     edges();
   });
 
