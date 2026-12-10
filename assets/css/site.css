@@ -3605,3 +3605,35 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
   .js :is(.showcase, .car-track, .devices, .onb-shots, .st-list, .fm-track) .reveal { opacity: 1; transform: none; transition: none; }
   ::view-transition-new(root) { animation-duration: .45s; }
 }
+
+/* ================= Phone pass 2: readable device shots, tighter rhythm ================= */
+@media (max-width: 760px) {
+  /* Desktop and phone pairs: the phone leads at a readable size, and the desktop window sits under it
+     as a strip you pan sideways, instead of a thumbnail with the phone covering it. */
+  .pair > .dv.ph { grid-area: 1 / 1; width: 66%; margin: 0 !important; }
+  .pair > .dv.win { grid-area: 2 / 1; margin-top: 22px; }
+  .pair > figcaption { grid-area: 3 / 1; margin-top: 18px; }
+  .pair:not(.hero-pair):not(.tswipe) > .dv.win:has(> img) { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pair:not(.hero-pair):not(.tswipe) > .dv.win:has(> img)::-webkit-scrollbar { display: none; }
+  .pair:not(.hero-pair):not(.tswipe) > .dv.win:has(> img) > img { width: 215%; max-width: none; height: auto; }
+  .pair:not(.hero-pair):not(.tswipe) > .dv.win:has(> img)::before { display: none; }
+  .pair:not(.hero-pair):not(.tswipe):has(> .dv.win > img) > figcaption::after { content: "  Swipe the desktop view to see it all."; color: rgba(242, 245, 241, .4); }
+  .dv-js .pair .dv.ph { translate: 0 24px; rotate: 0deg; transition-delay: 0s; }
+  .dv-js .pair .dv.win { transition-delay: .12s; }
+  /* Tighter vertical rhythm: sections and figures sat too far apart on a small screen. */
+  main > section.section, .fm-head ~ section.section { padding-block: 44px; }
+  figure.pair[style*="margin-top"] { margin-top: 48px !important; }
+  .cs figure, .section figure { margin-block: 28px; }
+  .section figure:last-child { margin-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .fig-swipe-in img { width: 210% !important; }
+  .fig-swipe figcaption::after, .pair:not(.hero-pair):not(.tswipe):has(> .dv.win > img) > figcaption::after { display: block; margin-top: 4px; font-size: .92em; }
+  .fig-swipe figcaption::after { content: "Swipe to see all"; }
+  .pair:not(.hero-pair):not(.tswipe):has(> .dv.win > img) > figcaption::after { content: "Swipe the desktop view to see it all"; }
+  /* The hero's animated desktop window has nothing readable at this width; the phone carries the hero. */
+  .hero-pair > .dv.win { display: none; }
+  .hero-pair > .dv.ph { width: 70%; }
+  main > section.section, .fm-head ~ section.section { padding-block: 36px; }
+}
+@media (max-width: 760px) { .pair:not(.hero-pair):not(.tswipe) > .dv.win:has(> img) { border-radius: 12px; } }

@@ -3,6 +3,16 @@
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
+  // A reload starts at the top. Browsers otherwise restore the old scroll offset, and when the page has
+  // changed length since (a new deploy, a phone rotating) that offset lands somewhere arbitrary, often the end.
+  try {
+    var navEntry = performance.getEntriesByType('navigation')[0];
+    if (navEntry && navEntry.type === 'reload' && !location.hash && 'scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      window.addEventListener('pagehide', function () { history.scrollRestoration = 'auto'; });
+    }
+  } catch (e) {}
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Phones and tablets: no parallax, no idle camera drift, no motion blur. Scrolling stays on the compositor.
   var LITE = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches;
