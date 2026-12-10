@@ -4217,3 +4217,29 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 /* The footer already draws a hairline; drop the one right above it. */
 .project:last-child, .ab-life-list > div:last-child { border-bottom: 0; }
 .ab-life .ab-life-list > div:last-child, main .next { border-bottom: 0 !important; }
+
+/* Identity row scales with the phone so no line wraps, down to 320px wide. */
+@media (max-width: 960px) {
+  .hero-id { gap: clamp(14px, 4.4vw, 18px); }
+  .hero-id-photo { width: clamp(72px, 24vw, 92px); height: clamp(72px, 24vw, 92px); }
+  .hero-id b { font-size: clamp(18px, 5.6vw, 21px); white-space: nowrap; }
+  .hero-id small { font-size: clamp(13px, 3.9vw, 14.5px); white-space: nowrap; }
+  .hero-id small .tie-co { gap: 6px; }
+}
+/* Keep the name in the header on phones, so the nav never sits alone on the right. */
+@media (max-width: 960px) {
+  .site-header.brand-quiet .brand { opacity: 1; translate: none; visibility: visible; pointer-events: auto; }
+}
+@media (max-width: 360px) { .nav { gap: 16px; } .nav a { font-size: 14.5px; } }
+.site-header .brand { white-space: nowrap; }
+@media (max-width: 340px) { .nav { gap: 13px; } .nav a { font-size: 14px; } .site-header .brand { font-size: 15px; } }
+/* Phone homepage: the photo row already carries the name, so the header is just the three links, centred. */
+@media (max-width: 960px) {
+  body:has(.hero-id) .site-header .brand { display: none; }
+  body:has(.hero-id) .site-header .wrap { justify-content: center; }
+  body:has(.hero-id) .nav { gap: 28px; }
+}
+@media (max-width: 760px) {
+  .ab-cta { display: flex !important; flex-wrap: wrap; gap: 10px; }
+  .ab-cta .btn { white-space: nowrap; flex: 0 0 auto; }
+}
