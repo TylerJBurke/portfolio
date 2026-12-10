@@ -3643,11 +3643,19 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 .hero-id { display: none; }
 @media (max-width: 960px) {
   .hero-split .tcard-link { display: none; }
-  .hero-id { display: flex; align-items: center; gap: 14px; width: fit-content; margin: 0 0 8px; color: inherit; text-decoration: none; }
-  .hero-id-photo { position: relative; flex: none; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.16); }
-  .hero-id-photo img { position: absolute; max-width: none; width: 185%; height: 185%; left: -45%; top: 0; object-fit: cover; }
+  .hero-id { display: flex; align-items: center; gap: 16px; width: fit-content; margin: 0 0 10px; color: inherit; text-decoration: none; }
+  .hero-id-photo { position: relative; flex: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.16); }
+  .hero-id-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .hero-id-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .hero-id b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
-  .hero-id small { font-size: 13px; color: rgba(242, 242, 238, 0.6); }
+  .hero-id b { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+  .hero-id small { font-size: 13.5px; line-height: 1.35; color: rgba(242, 242, 238, 0.6); }
+  .hero-id b { margin-bottom: 2px; }
   .hero-id:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 999px; }
 }
+
+/* Headlines split into lines for their entrance stay hidden until the split, so they never paint
+   whole, vanish, then slide in. The 900ms font fallback in site.js bounds the wait; reduced motion
+   skips the split and shows the text as soon as the page is marked loaded. */
+.js:not(.loaded) [data-lines]:not(.is-split) { visibility: hidden; }
+/* The picture wrapper must not change the card photo's box. */
+.tcard-photo picture { display: contents; }

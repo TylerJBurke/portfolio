@@ -59,6 +59,7 @@
       line.appendChild(inner);
       el.appendChild(line);
     });
+    el.classList.add('is-split');
     // Line breaks are only valid at this width: fall back to plain text when it changes.
     var w = window.innerWidth;
     window.addEventListener('resize', function once() {
