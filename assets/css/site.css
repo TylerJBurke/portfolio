@@ -3697,3 +3697,193 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 .project-art.fmh > .fmh-snow { inset: -12% -8% -10% -8%;
   -webkit-mask-image: radial-gradient(closest-side, #000 55%, rgba(0, 0, 0, 0.5) 78%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 55%, rgba(0, 0, 0, 0.5) 78%, transparent 100%); }
+
+/* ---------- About, editorial ----------
+   A one-line statement, a sticky portrait beside a short bio, then an even CV grid. */
+.ab-head { max-width: 1100px; margin-bottom: clamp(32px, 4.5vw, 64px); }
+.ab-head .eyebrow::before { content: none; }
+.ab-head .eyebrow { margin-bottom: 18px; }
+.ab-title { font-family: var(--display); font-weight: 560; font-size: clamp(38px, 6.2vw, 96px); line-height: 1.02; letter-spacing: -0.04em; color: var(--ink); max-width: 16ch; }
+.ab-title .line { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.ab-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 120px); align-items: start; }
+.ab-photo { position: sticky; top: 96px; margin: 0; }
+.ab-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 8px; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.08), 0 40px 80px -40px rgba(0, 0, 0, 0.9); }
+.ab-bio { max-width: 60ch; }
+.ab-bio p { color: var(--ink-2); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.65; text-wrap: pretty; }
+.ab-bio p + p { margin-top: 1em; }
+.ab-bio .ab-lede { font-family: var(--display); font-size: clamp(22px, 2vw, 30px); line-height: 1.25; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.4em; }
+.ab-bio .ab-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.ab-cv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(24px, 4vw, 56px); margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--line); }
+.ab-wide { grid-column: 1 / -1; }
+.ab-sec h2 { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.ab-org { display: flex; flex-direction: column; gap: 2px; }
+.ab-org b { font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.ab-org span, .ab-note { font-size: 14px; color: var(--muted); }
+.ab-note { margin-top: 12px; line-height: 1.55; max-width: 36ch; }
+/* Roles as a progression: a hairline rail, the current title lit. */
+.ab-path { list-style: none; margin: 18px 0 0; padding: 0 0 0 18px; position: relative; }
+.ab-path::before { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--accent), var(--line-2) 40%, var(--line)); }
+.ab-path li { position: relative; padding: 5px 0; font-size: 15px; color: var(--muted); }
+.ab-path li::before { content: ""; position: absolute; left: -18px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.ab-path li.is-now { color: var(--ink); font-weight: 500; }
+.ab-path li.is-now::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(255, 139, 116, 0.16); }
+.ab-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ab-tags li { padding: 7px 12px; border-radius: 999px; font-size: 14px; color: var(--ink-2); background: rgba(243, 239, 232, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.ab-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ab-list li { display: flex; flex-direction: column; gap: 2px; }
+.ab-list b { font-size: 15px; font-weight: 500; color: var(--ink); }
+.ab-list span { font-size: 14px; color: var(--muted); }
+.ab-off p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; color: var(--ink-2); max-width: 52ch; }
+@media (max-width: 960px) {
+  .ab-grid { grid-template-columns: 1fr; }
+  .ab-photo { position: static; max-width: 520px; }
+}
+@media (max-width: 600px) {
+  .ab-head { margin-bottom: 28px; }
+  .ab-photo img { aspect-ratio: 1 / 1; object-position: 50% 22%; }
+  .ab-cv { grid-template-columns: 1fr; }
+  .ab-bio .ab-cta .btn { flex: 1; justify-content: center; }
+}
+
+/* About, pushed further: a serif accent in the statement, the paintings themselves in Off hours,
+   and motion that lands each block instead of fading everything at once. */
+.ab-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #f6e7dc; padding-right: 0.04em; }
+.ab-off p { margin-bottom: 20px; }
+.ab-paint { display: grid; grid-template-columns: 1.1fr 1.25fr 1fr; align-items: end; gap: clamp(10px, 1.4vw, 18px); color: inherit; text-decoration: none; }
+.ab-paint img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.08), 0 24px 40px -24px rgba(0, 0, 0, 0.9);
+  transition: translate 0.6s var(--ease), rotate 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+.ab-paint-more { grid-column: 1 / -1; margin-top: 6px; font-size: 15px; color: var(--ink-2); transition: color 0.2s; }
+.ab-paint-more span { display: inline-block; transition: translate 0.4s var(--ease); }
+@media (hover: hover) {
+  .ab-paint:hover img:nth-child(1) { translate: 0 -6px; rotate: -1.2deg; }
+  .ab-paint:hover img:nth-child(2) { translate: 0 -10px; }
+  .ab-paint:hover img:nth-child(3) { translate: 0 -6px; rotate: 1.2deg; }
+  .ab-paint:hover .ab-paint-more { color: var(--ink); }
+  .ab-paint:hover .ab-paint-more span { translate: 4px 0; }
+  .ab-tags li { transition: background 0.25s, box-shadow 0.25s, color 0.25s; }
+  .ab-tags li:hover { color: var(--ink); background: rgba(243, 239, 232, 0.08); box-shadow: inset 0 0 0 1px var(--line-2); }
+}
+.ab-paint:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+/* Portrait settles as it wipes open. */
+.js .ab-photo.reveal img { scale: 1.06; transition: scale 1.6s var(--ease); }
+.js .ab-photo.reveal.in img { scale: 1; }
+/* The role rail draws down and the current title lights once Experience is in view. */
+.js .ab-sec.reveal .ab-path::before { transform: scaleY(0); transform-origin: top; transition: transform 1s var(--ease) 0.25s; }
+.js .ab-sec.reveal.in .ab-path::before { transform: none; }
+.js .ab-sec.reveal .ab-path li { opacity: 0; translate: -6px 0; transition: opacity 0.5s var(--ease), translate 0.6s var(--ease); }
+.js .ab-sec.reveal.in .ab-path li { opacity: 1; translate: none; }
+.js .ab-sec.reveal.in .ab-path li:nth-child(1) { transition-delay: 0.3s; }
+.js .ab-sec.reveal.in .ab-path li:nth-child(2) { transition-delay: 0.42s; }
+.js .ab-sec.reveal.in .ab-path li:nth-child(3) { transition-delay: 0.54s; }
+/* Tags arrive in a quick ripple. */
+.js .ab-sec.reveal .ab-tags li { opacity: 0; translate: 0 6px; transition: opacity 0.4s var(--ease), translate 0.5s var(--ease); }
+.js .ab-sec.reveal.in .ab-tags li { opacity: 1; translate: none; transition-delay: calc(var(--t, 0) * 35ms + 120ms); }
+.ab-tags li:nth-child(2) { --t: 1; } .ab-tags li:nth-child(3) { --t: 2; } .ab-tags li:nth-child(4) { --t: 3; } .ab-tags li:nth-child(5) { --t: 4; }
+.ab-tags li:nth-child(6) { --t: 5; } .ab-tags li:nth-child(7) { --t: 6; } .ab-tags li:nth-child(8) { --t: 7; } .ab-tags li:nth-child(9) { --t: 8; }
+@media (prefers-reduced-motion: reduce) {
+  .js .ab-photo.reveal img, .js .ab-sec.reveal .ab-path::before, .js .ab-sec.reveal .ab-path li, .js .ab-sec.reveal .ab-tags li { scale: none; transform: none; opacity: 1; translate: none; transition: none; }
+}
+
+/* About, sharper pitch: proof points under the lede, skills grouped by design / build / tools. */
+.ab-stats { list-style: none; margin: 28px 0 32px; padding: 22px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ab-stats li { display: flex; flex-direction: column; gap: 6px; }
+.ab-stats b { font-family: var(--display); font-size: clamp(28px, 3vw, 44px); font-weight: 560; line-height: 1; letter-spacing: -0.035em; color: var(--ink); }
+.ab-stats span { font-size: 13.5px; line-height: 1.4; color: var(--muted); max-width: 18ch; }
+.ab-led { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.ab-led a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s; }
+.ab-led a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.ab-skillset { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 28px clamp(20px, 3vw, 40px); }
+.ab-skillset h3 { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
+.ab-cv .ab-off { grid-column: auto; }
+@media (max-width: 1100px) { .ab-skillset { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .ab-stats { gap: 12px; padding: 18px 0; }
+  .ab-stats span { font-size: 12.5px; }
+}
+
+/* About, full story: CV rhythm, How I work, and an Off the clock bento. */
+.ab-cv .ab-exp { grid-row: span 2; }
+.ab-cv .ab-sec + .ab-sec { min-width: 0; }
+.ab-how, .ab-life { margin-top: clamp(88px, 11vw, 168px); }
+.ab-band-head { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 120px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.ab-band-head .eyebrow::before { content: none; }
+.ab-h2 { font-family: var(--display); font-weight: 560; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); max-width: 20ch; text-wrap: balance; }
+.ab-principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.ab-principles li { padding: clamp(24px, 3vw, 36px) clamp(20px, 2.6vw, 36px) 8px 0; }
+.ab-principles li + li { padding-left: clamp(20px, 2.6vw, 36px); border-left: 1px solid var(--line); }
+.ab-num { display: block; font-size: 13px; color: var(--accent); margin-bottom: clamp(28px, 4vw, 56px); font-variant-numeric: tabular-nums; }
+.ab-principles h3 { font-family: var(--display); font-size: clamp(20px, 1.7vw, 26px); font-weight: 560; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 12px; }
+.ab-principles p { font-size: 15.5px; line-height: 1.6; color: var(--ink-2); max-width: 36ch; text-wrap: pretty; }
+.ab-bento { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-auto-rows: minmax(200px, auto); gap: clamp(12px, 1.4vw, 18px); }
+.ab-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.4vw, 32px); border-radius: 10px; background: linear-gradient(180deg, rgba(243, 239, 232, 0.045), rgba(243, 239, 232, 0.015)); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: box-shadow 0.3s, background 0.3s; }
+@media (hover: hover) { .ab-card:hover { box-shadow: inset 0 0 0 1px var(--line-2); background: linear-gradient(180deg, rgba(243, 239, 232, 0.06), rgba(243, 239, 232, 0.02)); } }
+.ab-card-top { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 40px); }
+.ab-ico { width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ab-card h3 { font-family: var(--display); font-size: clamp(19px, 1.5vw, 23px); font-weight: 560; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+.ab-card p { font-size: 15px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.ab-card-paint { grid-row: span 2; }
+.ab-card-paint .ab-paint { margin-top: auto; padding-top: 12px; }
+.ab-card-cta { justify-content: flex-end; background: radial-gradient(120% 140% at 100% 0%, rgba(255, 139, 116, 0.16), transparent 55%), linear-gradient(180deg, rgba(243, 239, 232, 0.045), rgba(243, 239, 232, 0.015)); }
+.ab-card-cta h3 { font-size: clamp(21px, 1.8vw, 27px); max-width: 16ch; }
+.ab-card-cta p { max-width: 42ch; }
+.ab-card-cta .btn { align-self: flex-start; margin-top: 6px; }
+@media (max-width: 1100px) {
+  .ab-bento { grid-template-columns: 1fr 1fr; }
+  .ab-card-paint { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 960px) {
+  .ab-band-head { grid-template-columns: 1fr; gap: 14px; }
+  .ab-principles { grid-template-columns: 1fr; }
+  .ab-principles li, .ab-principles li + li { padding: 24px 0; border-left: 0; }
+  .ab-principles li + li { border-top: 1px solid var(--line); }
+  .ab-num { margin-bottom: 14px; }
+}
+@media (max-width: 600px) {
+  .ab-cv .ab-exp { grid-row: auto; }
+  .ab-bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .ab-card-top { flex-direction: row; align-items: center; gap: 12px; }
+}
+
+.ab-books { list-style: none; margin: auto 0 0; padding: 14px 0 0; display: grid; gap: 8px; border-top: 1px solid var(--line); }
+.ab-books li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--ink-2); }
+.ab-books li::before { content: ""; flex: none; width: 3px; height: 12px; border-radius: 1px; background: var(--accent); opacity: 0.7; translate: 0 1px; }
+.ab-books cite { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 17px; color: var(--ink); }
+
+/* How I work, compact: one labelled row of three, not a full band. */
+.ab-how { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 120px); align-items: start; }
+.ab-how-label { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding-top: 22px; }
+.ab-how .ab-principles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); border-top: 1px solid var(--line); }
+.ab-how .ab-principles li, .ab-how .ab-principles li + li { padding: 20px 0 0; border-left: 0; }
+.ab-how .ab-num { display: inline; margin: 0 8px 0 0; font-size: 12px; }
+.ab-how .ab-principles h3 { display: inline; font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: -0.005em; }
+.ab-how .ab-principles p { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.ab-life { margin-top: clamp(72px, 9vw, 136px); }
+@media (max-width: 960px) {
+  .ab-how { grid-template-columns: 1fr; gap: 0; }
+  .ab-how-label { padding-top: 0; margin-bottom: 14px; }
+  .ab-how .ab-principles { grid-template-columns: 1fr; gap: 0; }
+  .ab-how .ab-principles li, .ab-how .ab-principles li + li { padding: 16px 0; }
+  .ab-how .ab-principles li + li { border-top: 1px solid var(--line); }
+}
+
+/* Off the clock, editorial: one painting at full size beside a hairline list. No cards, no icons. */
+.ab-life-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); align-items: start; }
+.ab-life-art { margin: 0; }
+.ab-life-art > a { display: block; overflow: hidden; border-radius: 4px; box-shadow: 0 0 0 1px rgba(243, 239, 232, 0.07), 0 50px 90px -50px rgba(0, 0, 0, 0.95); }
+.ab-life-art img { display: block; width: 100%; height: auto; transition: scale 1.2s var(--ease); }
+@media (hover: hover) { .ab-life-art > a:hover img { scale: 1.025; } }
+.ab-life-art figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.ab-life-art figcaption a { color: var(--ink-2); transition: color 0.2s; }
+.ab-life-art figcaption a:hover { color: var(--ink); }
+.ab-life-list { margin: 0; border-top: 1px solid var(--line); }
+.ab-life-list > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 20px; padding: clamp(20px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--line); }
+.ab-life-list dt { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.ab-life-list dd { margin: 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+.ab-life-list cite { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 1.12em; color: var(--ink); }
+@media (max-width: 960px) {
+  .ab-life-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .ab-life-list > div { grid-template-columns: 1fr; gap: 6px; }
+  .ab-life-list dt { padding-top: 0; }
+}

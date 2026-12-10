@@ -22,20 +22,34 @@
   function splitLines(el) {
     var text = el.textContent.replace(/\s+/g, ' ').trim();
     el.setAttribute('aria-label', text);
-    // Collect words, remembering which sit inside <em> so emphasis survives the split.
-    var tokens = [];
+    // Collect words, remembering which sit inside <em> so emphasis survives the split, and which
+    // butt against the previous node with no space (a comma right after an <em>), so none is added.
+    var tokens = [], prev = ' ';
     Array.prototype.forEach.call(el.childNodes, function (node) {
       var em = node.nodeType === 1 && node.tagName === 'EM';
-      (node.textContent || '').split(/\s+/).forEach(function (w) { if (w) tokens.push({ w: w, em: em }); });
+      var txt = node.textContent || '';
+      // Split on ordinary spaces only, so a no-break space keeps its words together on one line.
+      var touching = !/^[ \t\n\r]/.test(txt) && !/[ \t\n\r]$/.test(prev);
+      var first = true;
+      txt.split(/[ \t\n\r]+/).forEach(function (w) {
+        if (w) { tokens.push({ w: w, em: em, glue: first && touching && tokens.length > 0 }); first = false; }
+      });
+      if (txt) prev = txt;
     });
     el.textContent = '';
-    var spans = tokens.map(function (tk) {
-      var s = document.createElement(tk.em ? 'em' : 'span');
+    // A glued token (punctuation or a no-break space after an <em>) measures inside the previous
+    // word's box, so the two can never land on different lines.
+    var spans = [];
+    tokens.forEach(function (tk, i) {
+      var piece = document.createElement(tk.em ? 'em' : 'span');
+      piece.textContent = tk.w;
+      if (tk.glue && i) { spans[i - 1].appendChild(piece); spans.push(spans[i - 1]); return; }
+      var s = document.createElement('span');
       s.style.display = 'inline-block';
-      s.textContent = tk.w;
+      s.appendChild(piece);
+      if (el.lastChild) el.appendChild(document.createTextNode(' '));
       el.appendChild(s);
-      el.appendChild(document.createTextNode(' '));
-      return s;
+      spans.push(s);
     });
     var lines = [], top = null;
     spans.forEach(function (s, i) {
@@ -52,7 +66,7 @@
       var inner = document.createElement('span');
       inner.style.setProperty('--i', i);
       tks.forEach(function (tk, j) {
-        if (j) inner.appendChild(document.createTextNode(' '));
+        if (j && !tk.glue) inner.appendChild(document.createTextNode(' '));
         if (tk.em) { var e = document.createElement('em'); e.textContent = tk.w; inner.appendChild(e); }
         else inner.appendChild(document.createTextNode(tk.w));
       });
