@@ -201,13 +201,26 @@
     // Fire once the block's top is about a quarter of the way up the screen, so it plays
     // while you are looking at it rather than just below the fold.
     }, { rootMargin: '0px 0px -24% 0px', threshold: 0 });
-    revealEls.forEach(function (el) { if (quiet && onScreen(el)) el.classList.add('in'); else io.observe(el); });
+    // On phones a showcase row waits until it is well into view, so its entrance is seen rather than
+    // finishing while only the card's top edge is on screen.
+    var ioRow = LITE ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var group = entry.target.closest('[data-reveal-together]');
+        var els = group ? group.querySelectorAll(':scope > .reveal') : [entry.target];
+        Array.prototype.forEach.call(els, function (el) { el.classList.add('in'); ioRow.unobserve(el); });
+      });
+    }, { rootMargin: '0px 0px -42% 0px', threshold: 0 }) : null;
+    revealEls.forEach(function (el) {
+      if (quiet && onScreen(el)) el.classList.add('in');
+      else (ioRow && el.matches('.showcase > .shot-card') ? ioRow : io).observe(el);
+    });
     // The page can still be settling when this runs (images sizing, the browser bar), so until the
     // quiet window closes keep showing whatever has come on screen, without an entrance.
     if (quiet) [0, 120, 300, 600].forEach(function (ms) {
       setTimeout(function () {
         if (root.classList.contains('settled')) return;
-        revealEls.forEach(function (el) { if (!el.classList.contains('in') && onScreen(el)) { el.classList.add('in'); io.unobserve(el); } });
+        revealEls.forEach(function (el) { if (!el.classList.contains('in') && onScreen(el)) { el.classList.add('in'); io.unobserve(el); if (ioRow) ioRow.unobserve(el); } });
         document.querySelectorAll('.tx:not(.tx-in)').forEach(function (el) { if (onScreen(el)) el.classList.add('tx-in'); });
       }, ms);
     });

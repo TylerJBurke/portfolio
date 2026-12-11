@@ -4484,3 +4484,8 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 /* Touch screens have no hover tilt, so a revealed card rests on a plain transform. The slide in then
    eases straight to rest in Safari instead of jumping through the tilt's perspective matrix. */
 @media (hover: none) and (pointer: coarse) { .js .showcase .shot-card.reveal.in { transform: none !important; } }
+/* Phones: showcase rows enter on an even curve (not one that is mostly done in the first third), so
+   the fade and slide are still under way once the row is properly in view. */
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  .js .showcase[data-reveal-together] > .shot-card.reveal { transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s), transform 1.2s cubic-bezier(0.3, 0.1, 0.2, 1) var(--d, 0s); }
+}
