@@ -85,27 +85,33 @@
     });
   }
 
-  function intro() {
-    if (!reduced) {
-      // Section titles split now but rise only when their block scrolls into view (see Scroll entrances).
-      document.querySelectorAll('[data-lines-scroll]').forEach(splitLines);
-      document.querySelectorAll('[data-lines]').forEach(function (el) {
-        splitLines(el);
-        requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
-      });
-    }
-    // Two frames first, so the hidden start state is painted and the entrance always plays,
-    // even when cached fonts resolve before the first render.
-    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('loaded'); }); });
+  // The page's entrance (rise elements and the rest) plays right away on load; it never waits on
+  // fonts, so the page is simply there instead of appearing blank and then popping in a beat later.
+  // Two frames first so the hidden start state is painted and the entrance always plays.
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('loaded'); }); });
+
+  // Only the split headlines wait, so their line breaks are measured with the real display font.
+  // They stay hidden (see `.js [data-lines]:not(.is-split)`) until then, capped so a slow font CDN
+  // never holds them: past the cap they split on whatever font is active.
+  function splitHeads() {
+    if (reduced) return;
+    // Section titles split now but rise only when their block scrolls into view (see Scroll entrances).
+    document.querySelectorAll('[data-lines-scroll]').forEach(splitLines);
+    document.querySelectorAll('[data-lines]').forEach(function (el) {
+      splitLines(el);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
+    });
   }
-  if (document.fonts && document.fonts.ready) {
-    // Never let a slow font hold the page: start after 900ms regardless.
-    var started = false;
-    var go = function () { if (!started) { started = true; intro(); } };
-    document.fonts.ready.then(go);
-    setTimeout(go, 900);
+  if (!reduced && document.fonts && document.fonts.load) {
+    var hStarted = false;
+    var hGo = function () { if (!hStarted) { hStarted = true; splitHeads(); } };
+    Promise.all([
+      document.fonts.load('500 1em "General Sans"'),
+      document.fonts.load('600 1em "General Sans"')
+    ]).then(hGo, hGo);
+    setTimeout(hGo, 450);
   } else {
-    intro();
+    splitHeads();
   }
 
   /* ---------- Hero: local time in New York ---------- */

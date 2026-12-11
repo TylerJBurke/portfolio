@@ -3589,9 +3589,11 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 }
 
 /* Headlines split into lines for their entrance stay hidden until the split, so they never paint
-   whole, vanish, then slide in. The 900ms font fallback in site.js bounds the wait; reduced motion
-   skips the split and shows the text as soon as the page is marked loaded. */
-.js:not(.loaded) [data-lines]:not(.is-split) { visibility: hidden; }
+   whole, vanish, then slide in. The font fallback in site.js bounds the wait. The rest of the page
+   no longer waits on this, so only the headline holds for its font, not the whole entrance. */
+.js [data-lines]:not(.is-split) { visibility: hidden; }
+/* Reduced motion skips the split entirely, so never leave the headline hidden. */
+@media (prefers-reduced-motion: reduce) { .js [data-lines] { visibility: visible; } }
 /* The picture wrapper must not change the card photo's box. */
 .tcard-photo picture { display: contents; }
 
