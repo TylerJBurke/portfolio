@@ -4481,3 +4481,6 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 .lite .stage-ready .project-title.tx:not(.tx-in) { opacity: 0; translate: 0 22px; }
 @keyframes plain-rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
 @media (prefers-reduced-motion: reduce) { .lite [data-lines].plain-in { animation: none; } .lite .stage-ready .project-title.tx:not(.tx-in) { opacity: 1; translate: none; } }
+/* Touch screens have no hover tilt, so a revealed card rests on a plain transform. The slide in then
+   eases straight to rest in Safari instead of jumping through the tilt's perspective matrix. */
+@media (hover: none) and (pointer: coarse) { .js .showcase .shot-card.reveal.in { transform: none !important; } }
