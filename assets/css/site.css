@@ -3,6 +3,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
+  color-scheme: dark;
   --bg: #050505;
   --ink: #f3efe8;
   --ink-2: #c4bfb6;
