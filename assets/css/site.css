@@ -4453,17 +4453,20 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
   .sr-grid.sr-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
   .sr-grid > figure.dv { margin: 0 !important; }
 }
-.shot-card.s1, .shot-card.s2, .shot-card.s3, .shot-card.s4 { color: #f5f7f6; background-color: #0b0c0b; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
-.shot-card.s1 { background-image: url(../img/sr/bg/s1.webp); }
-.shot-card.s2 { background-image: url(../img/sr/bg/s2.webp); }
-.shot-card.s3 { background-image: url(../img/sr/bg/s3.webp); }
-.shot-card.s4 { background-image: url(../img/sr/bg/s4.webp); }
-.sr-row .shot-kicker { color: #96ed73; }
-.sr-row .shot-title { text-shadow: 0 0 14px #0b0c0b, 0 0 4px #0b0c0b; }
-.sr-row .shot-card::after { display: none; }
-.sr-row .shot-card .float { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 34px 70px -18px rgba(0, 0, 0, 0.9); }
-.shot-card.s1 .phone { top: 34%; }
-.shot-card.s2 .float { left: 11%; top: 34%; width: 104%; --r: -2deg; }
-.shot-card.s3 .float { left: 11%; top: 34%; width: 150%; --r: 0deg; }
-.shot-card.s4 .float.a { left: 11%; top: 32%; width: 190%; --r: 0deg; }
-.shot-card.s4 .float.b { left: 20%; top: 64%; width: 112%; --r: -2deg; z-index: 2; }
+.showcase.sr-one { display: grid; grid-template-columns: 1fr; overflow: visible; margin-inline: 0; padding-inline: 0; }
+.showcase.sr-one .shot-card { flex: none; width: auto; min-width: 0; }
+.shot-card.sr-desk { aspect-ratio: 16 / 10; padding: 0; background: #0b0c0b url(../img/sr/bg/wide.webp?v=3) center / cover; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.shot-card.sr-desk::after { display: none; }
+.shot-card.sr-desk video { position: absolute; left: 5%; top: 47%; width: 76%; height: auto; translate: 0 -50%; border-radius: clamp(8px, 1vw, 14px); background: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 40px 90px -24px rgba(0, 0, 0, 0.9); }
+.shot-card.sr-desk video.sr-ph { left: auto; right: 5%; top: auto; bottom: 7%; width: 17.5%; translate: none; z-index: 2; border-radius: clamp(14px, 2.1vw, 32px); box-shadow: 0 0 0 clamp(3px, 0.42vw, 7px) #0d0f0e, 0 0 0 clamp(4px, 0.5vw, 8px) rgba(255, 255, 255, 0.2), -24px 34px 70px -18px rgba(0, 0, 0, 0.95); }
+@media (max-width: 760px) { .shot-card.sr-desk { aspect-ratio: 4 / 3; } .shot-card.sr-desk video { left: 4%; width: 80%; top: 44%; } .shot-card.sr-desk video.sr-ph { right: 4%; bottom: 6%; width: 22%; top: auto; } }
+
+/* No show-then-hide on load. Anything a script is about to hide and animate in starts hidden, so a
+   slow script never lets it paint whole first and then vanish. The delayed animation is a failsafe
+   that shows the content if the script never arrives. Reduced motion skips these entrances. */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.stage-ready) :is(.project-head > :not(.project-facts), .project-facts > div, .work-head > *, .site-footer .label, .site-footer .footer-cta, .site-footer .footer-links li) { opacity: 0; animation: late-show 0.4s 3s forwards; }
+  .js [data-lines-scroll]:not(.is-split) { visibility: hidden; animation: late-show 0.4s 3s forwards; }
+  .js:not(.dv-js) .pair .dv, .js:not(.dv-js) .devices .dv { opacity: 0; animation: late-show 0.4s 3s forwards; }
+}
+@keyframes late-show { to { opacity: 1; visibility: visible; } }
