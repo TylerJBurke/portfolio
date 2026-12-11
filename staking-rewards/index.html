@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#050505}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Redesigning Staking Rewards | Tyler Burke</title>
+  <meta name="description" content="Case study: a new design system for Staking Rewards, the site for comparing crypto staking and earn rates, carried across every page on desktop and phone.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Redesigning Staking Rewards">
+  <meta property="og:image" content="https://tylerjamesburke.com/assets/img/sr/d-home-light.jpg?v=4">
+  <link rel="canonical" href="https://tylerjamesburke.com/staking-rewards/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261543">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Tyler Burke, home">
+        <b>Tyler Burke</b>
+        <span>Lead Senior Product Designer</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Work</a>
+        <a href="../artwork/">Artwork</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="wrap cs-hero">
+        <p class="eyebrow">Case study</p>
+        <h1 data-lines class="display">Redesigning Staking Rewards</h1>
+        <p class="lede rise">I revamped the design system behind Staking Rewards, the site people use to compare what crypto pays, and carried it across every page on desktop and phone.</p>
+        <dl class="cs-meta rise">
+          <div><dt>Company</dt><dd>Staking Rewards, by The Tie</dd></div>
+          <div><dt>Role</dt><dd>Design system and UI</dd></div>
+          <div><dt>Platform</dt><dd>Web, desktop and phone</dd></div>
+          <div><dt>Timeline</dt><dd>2026</dd></div>
+        </dl>
+        <figure class="cs-stage pair hero-pair reveal">
+          <div class="dv win"><video src="../assets/video/sr/hero-d-light.mp4?v=5" poster="../assets/img/sr/v-hero-d-light.jpg?v=7" width="1920" height="1200" autoplay muted loop playsinline preload="metadata" aria-label="The Staking Rewards homepage in light mode, swapping the views in this week in staking, then filtering the asset table to market caps over one billion dollars, sorting by seven day change and opening the details drawer for Stellar"></video></div>
+          <div class="dv ph"><video src="../assets/video/sr/hero-m-light.mp4?v=2" poster="../assets/img/sr/v-hero-m-light.jpg?v=4" width="780" height="1688" autoplay muted loop playsinline preload="metadata" aria-label="The Staking Rewards homepage on a phone in light mode, scrolling through the table"></video></div>
+        </figure>
+      </header>
+
+      <section class="wrap section">
+        <div class="split">
+          <div class="stack">
+            <h2 class="h2">What I did</h2>
+            <ul class="pill-list">
+              <li>Revamped the design system for the whole site.</li>
+              <li>Redesigned the homepage, the earn tables and the asset, option and provider profiles.</li>
+              <li>Designed the phone experience alongside the desktop one.</li>
+              <li>Worked with the engineering team on components and datasets.</li>
+            </ul>
+          </div>
+          <p class="lede">Staking Rewards rates and tracks staking, DeFi and custodial yield across hundreds of digital assets and the providers behind them. The pages had grown one at a time, and each had its own type sizes, tables and controls. The goal was a single system that makes dense data easy to scan, feels related to The Tie's other products, and works as well on a phone as on a desk.</p>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head prose">
+          <p class="eyebrow">Design system</p>
+          <h2 class="h2">One system, every page.</h2>
+          <p class="body">The system is small on purpose. There is one type scale, one card, one table and one set of controls, and every page is built from them. Colours follow the theme, so light and dark are the same design rather than two. The styling lines up with TIM and The Tie Terminal, so the products read as one family.</p>
+        </div>
+        <figure class="pair reveal tswipe" data-tswipe>
+          <span class="ts-tag d">Dark</span><span class="ts-tag l">Light</span>
+          <div class="dv win"><img src="../assets/img/sr/d-home-dark.jpg?v=4" alt="The Staking Rewards homepage in dark mode" width="2400" height="1500" loading="lazy"><img class="lyr-l" src="../assets/img/sr/d-home-light.jpg?v=4" alt="The same page in light mode" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/sr/m-home-dark.jpg?v=4" alt="The Staking Rewards homepage on a phone in dark mode" width="804" height="1740" loading="lazy"><img class="lyr-l" src="../assets/img/sr/m-home-light.jpg?v=4" alt="The same page in light mode" width="804" height="1740" loading="lazy"></div>
+          <div class="ts-line"><button type="button" class="ts-knob" role="slider" aria-label="Compare dark and light mode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
+          <figcaption>Drag to compare dark and light. Same page, same tokens.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head prose">
+          <p class="eyebrow">Homepage</p>
+          <h2 class="h2">What crypto pays, at a glance.</h2>
+          <p class="body">The homepage now opens with the week in staking: where stake moved, which providers gained or lost it, and which rates changed. Under it sits the table most visitors come for. Each row shows an asset's earn rate next to the range that rate sits in, so one number can be judged without opening a profile.</p>
+        </div>
+        <div class="sr-grid reveal">
+          <figure class="dv win"><img src="../assets/img/sr/d-home-rates-dark.jpg?v=4" alt="The second highlights view: assets staked into the dip, provider movers and yields with rising deposits" width="2400" height="1500" loading="lazy"><figcaption><b>Highlights</b>Two views of the week, with a pager.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d-table-dark.jpg?v=4" alt="The assets table: price, change, a seven day sparkline, earn rate with its range, market cap and volume" width="2400" height="1500" loading="lazy"><figcaption><b>The table</b>Filters above, and an earn column that shows the range.</figcaption></figure>
+        </div>
+        <div class="grid-2" style="margin-top: clamp(32px, 5vw, 56px)">
+          <p class="body">Filters are chips above the table. Any added filter can be removed in place, and the table can show 20, 50 or 100 rows. The rank and asset columns hold their place when the table scrolls sideways.</p>
+          <p class="body" style="margin-top: 0">Greens and reds are used only for direction, and charts draw in one blue. That keeps the page calm when every row carries several numbers.</p>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head prose">
+          <p class="eyebrow">Listings</p>
+          <h2 class="h2">The same language, all the way down.</h2>
+          <p class="body">Once the homepage settled, every other page took its patterns. Staking, DeFi and custodial products each have a table with the same filters, the same density and an overview panel beside the list. Page titles share one size, figures share one panel style, and tables behave the same way wherever they appear.</p>
+        </div>
+        <div class="sr-grid reveal">
+          <figure class="dv win"><img src="../assets/img/sr/d-earn-dark.jpg?v=4" alt="The staking options table with an overview panel beside it" width="2400" height="1500" loading="lazy"><figcaption><b>Staking</b>Every staking option, with an overview beside the list.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d-defi-dark.jpg?v=4" alt="The DeFi table with risk ratings for each vault and lending market" width="2400" height="1500" loading="lazy"><figcaption><b>DeFi</b>Yields beside a risk rating for each option.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d2-custodial.jpg?v=4" alt="The custodial earn products table with ratings, reward rates, lockups and minimums" width="2400" height="1500" loading="lazy"><figcaption><b>Custodial</b>Exchange products with their rating, lockup and minimum.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d-calc-dark.jpg?v=4" alt="The staking calculator: the amount and rate on the left, the result and projected growth on the right" width="2400" height="1500" loading="lazy"><figcaption><b>Calculator</b>Settings on the left, the answer on the right.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head prose">
+          <p class="eyebrow">Profiles</p>
+          <h2 class="h2">A profile for every asset, option and provider.</h2>
+          <p class="body">Profiles are where the detail lives, so they got the most layout work. An asset page leads with price and the staking rate, then sets out every way to earn on that asset, grouped by route: native staking, liquid staking, exchange earn and vaults. Each group shows its typical rate and its top options without leaving the page.</p>
+        </div>
+        <figure class="pair reveal">
+          <div class="dv win"><img src="../assets/img/sr/d2-sol.jpg?v=4" alt="The Solana asset profile: price, market cap, the yearly staking rate and a price chart with stake flows under it" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/sr/m2-sol-earn.jpg?v=4" alt="Solana earn options on a phone, starting with native staking and its providers" width="804" height="1740" loading="lazy"></div>
+          <figcaption>The Solana profile on desktop, and its earn options on a phone.</figcaption>
+        </figure>
+        <div class="sr-grid reveal" style="margin-top: clamp(40px, 6vw, 80px)">
+          <figure class="dv win"><img src="../assets/img/sr/d2-sol-earn.jpg?v=4" alt="Solana earn options grouped into native staking, liquid staking, exchange earn and vaults, each with a typical rate" width="2400" height="1500" loading="lazy"><figcaption><b>Earn options</b>Every route to yield on one asset, each with its typical rate.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d2-sol-analytics.jpg?v=4" alt="How Solana is moving: a list of staking measures with sparklines beside a large chart of the selected one" width="2400" height="1500" loading="lazy"><figcaption><b>Analytics</b>Pick a measure on the left and it charts on the right.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d2-option.jpg?v=4" alt="A staking option page: reward rate and a stake estimate on the left, the track record chart on the right" width="2400" height="1500" loading="lazy"><figcaption><b>Staking option</b>The rate, an estimate for your stake, and the track record.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d2-option-scatter.jpg?v=4" alt="Every way to stake ETH plotted by reward rate against size, with this option marked" width="2400" height="1500" loading="lazy"><figcaption><b>Rate against size</b>One option placed among every other way to stake the asset.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d2-defi-compare.jpg?v=4" alt="A DeFi profile comparing the token with the ten largest options for the same asset" width="2400" height="1500" loading="lazy"><figcaption><b>How it compares</b>A DeFi token set against its largest peers.</figcaption></figure>
+          <figure class="dv win"><img src="../assets/img/sr/d2-provider.jpg?v=4" alt="A provider profile: assets under management over time and the share held on each network" width="2400" height="1500" loading="lazy"><figcaption><b>Provider profile</b>Assets under management and where they sit.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head prose">
+          <p class="eyebrow">How it works</p>
+          <h2 class="h2">Explained where the question comes up.</h2>
+          <p class="body">Staking terms are hard, and a glossary page is the wrong place to learn them. Each earn route has a How it works pill beside its name. It opens a drawer with a short player that walks through the steps, from where your tokens sit to when they are spendable again, with the details listed underneath.</p>
+        </div>
+        <figure class="pair reveal">
+          <div class="dv win"><img src="../assets/img/sr/d2-howitworks.jpg?v=4" alt="The How it works drawer for native staking on Solana: a step player above five numbered steps and a details list" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/sr/m2-howitworks.jpg?v=4" alt="The same How it works drawer as a sheet on a phone" width="804" height="1740" loading="lazy"></div>
+          <figcaption>How it works for native staking, as a drawer on desktop and a sheet on a phone.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head prose">
+          <p class="eyebrow">Navigation</p>
+          <h2 class="h2">Menus that answer before you click.</h2>
+          <p class="body">The Earn menu groups staking, DeFi and custodial options, and lists the best rates for the largest assets inside the menu. On a phone the same structure lives behind one menu button in the header.</p>
+        </div>
+        <figure class="pair reveal">
+          <div class="dv win"><img src="../assets/img/sr/d-earnmenu-dark.jpg?v=4" alt="The Earn menu open on desktop, with staking, DeFi and custodial columns and their top rates" width="2400" height="1500" loading="lazy"></div>
+          <div class="dv ph"><img src="../assets/img/sr/m-menu-dark.jpg?v=4" alt="The navigation menu on a phone" width="804" height="1740" loading="lazy"></div>
+          <figcaption>The Earn menu on desktop, and the phone menu.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head prose">
+          <p class="eyebrow">Phone</p>
+          <h2 class="h2">Built for a thumb, too.</h2>
+          <p class="body">The phone layout was designed with the desktop one, not after it. Tables run edge to edge and show price and earn rate without a swipe. Filters open as sheets that drag closed, and menus are sized for a thumb.</p>
+        </div>
+        <div class="sr-grid sr-phones reveal">
+          <figure class="dv ph"><img src="../assets/img/sr/m-table-dark.jpg?v=4" alt="The assets table on a phone, with price and earn rate visible" width="804" height="1740" loading="lazy"><figcaption><b>Tables</b>Price and earn rate, no swipe needed.</figcaption></figure>
+          <figure class="dv ph"><img src="../assets/img/sr/m-filters-dark.jpg?v=4" alt="The More filters sheet on a phone" width="804" height="1740" loading="lazy"><figcaption><b>Filters</b>A sheet that drags closed.</figcaption></figure>
+          <figure class="dv ph"><img src="../assets/img/sr/m-earn-dark.jpg?v=4" alt="The staking options table on a phone" width="804" height="1740" loading="lazy"><figcaption><b>Earn</b>Tabs between the earn lists.</figcaption></figure>
+          <figure class="dv ph"><img src="../assets/img/sr/m-calc-dark.jpg?v=4" alt="The staking calculator on a phone with the result pinned to the bottom" width="804" height="1740" loading="lazy"><figcaption><b>Calculator</b>The result stays in view.</figcaption></figure>
+          <figure class="dv ph"><img src="../assets/img/sr/m2-option.jpg?v=4" alt="A staking option page on a phone: reward rate, staked value and the track record chart" width="804" height="1740" loading="lazy"><figcaption><b>Staking option</b>Lead figures first, then the track record.</figcaption></figure>
+          <figure class="dv ph"><img src="../assets/img/sr/m2-defi.jpg?v=4" alt="A DeFi profile on a phone with its staked value chart" width="804" height="1740" loading="lazy"><figcaption><b>DeFi profile</b>The chart fills the width.</figcaption></figure>
+          <figure class="dv ph"><img src="../assets/img/sr/m2-provider.jpg?v=4" alt="A provider profile on a phone with assets under management" width="804" height="1740" loading="lazy"><figcaption><b>Provider</b>Assets under management up front.</figcaption></figure>
+          <figure class="dv ph"><img src="../assets/img/sr/m-asset-dark.jpg?v=4" alt="The Ethereum asset profile on a phone" width="804" height="1740" loading="lazy"><figcaption><b>Asset</b>Price, market cap and the rate.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="split" style="align-items: start">
+          <div class="stack">
+            <p class="eyebrow">Working with engineering</p>
+            <h2 class="h2">Components and data, together.</h2>
+            <p class="body">A design system only holds if it exists in code. I worked with the engineering team on the shared components, so a card or a table is the same piece wherever it appears, and on the datasets the new views needed.</p>
+          </div>
+          <div class="stack">
+            <p class="eyebrow">Outcome</p>
+            <h2 class="h2">Live today.</h2>
+            <p class="body">The redesign is live. Every page of the site now runs on the same system, in light and dark, on desktop and phone.</p>
+            <p class="body" style="margin-top: 0"><a class="btn" href="https://www.stakingrewards.com/" rel="noopener">Visit stakingrewards.com <span class="arrow" aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section tight">
+        <a class="next" href="../terminal-mobile-app/">
+          <span><span class="eyebrow">Next case study</span><span class="h2" style="display: block; margin-top: 8px">Bringing The Tie Terminal to Mobile</span></span>
+          <span class="btn">Read it <span class="arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <p class="label">Get in touch</p>
+          <a class="footer-cta" href="mailto:tyler@thetie.io">Email me<span class="footer-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://www.linkedin.com/in/tylerjburke/" rel="noopener">LinkedIn<span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-row">
+        <span>© 2026 Tyler Burke</span>
+        <span class="footer-made">Designed and built in New York</span>
+        <a class="footer-top-link" href="#">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/fx.js?v=20261213" defer></script>
+  <script src="../assets/js/site.js?v=20261243" defer></script>
+  <script src="../assets/js/tim-devices.js?v=1" defer></script>
+  <script src="../assets/js/tim-swipe.js?v=3" defer></script>
+</body>
+</html>
