@@ -85,33 +85,32 @@
     });
   }
 
-  // The page's entrance (rise elements and the rest) plays right away on load; it never waits on
-  // fonts, so the page is simply there instead of appearing blank and then popping in a beat later.
-  // Two frames first so the hidden start state is painted and the entrance always plays.
-  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('loaded'); }); });
-
-  // Only the split headlines wait, so their line breaks are measured with the real display font.
-  // They stay hidden (see `.js [data-lines]:not(.is-split)`) until then, capped so a slow font CDN
-  // never holds them: past the cap they split on whatever font is active.
-  function splitHeads() {
-    if (reduced) return;
-    // Section titles split now but rise only when their block scrolls into view (see Scroll entrances).
-    document.querySelectorAll('[data-lines-scroll]').forEach(splitLines);
-    document.querySelectorAll('[data-lines]').forEach(function (el) {
-      splitLines(el);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
-    });
+  // Mark the page loaded and split the headlines together, as one entrance, once the display font is
+  // ready so the line breaks are measured with it. Everything enters in a single pass, so the content
+  // never fades in and then re-animates a beat later. Capped so a slow font CDN cannot hold the
+  // entrance: past the cap we enter on whatever font is active. The headline stays hidden
+  // (see `.js [data-lines]:not(.is-split)`) until it splits; reduced motion is shown by its own rule.
+  function intro() {
+    if (!reduced) {
+      // Section titles split now but rise only when their block scrolls into view (see Scroll entrances).
+      document.querySelectorAll('[data-lines-scroll]').forEach(splitLines);
+      document.querySelectorAll('[data-lines]').forEach(function (el) {
+        splitLines(el);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
+      });
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('loaded'); }); });
   }
-  if (!reduced && document.fonts && document.fonts.load) {
-    var hStarted = false;
-    var hGo = function () { if (!hStarted) { hStarted = true; splitHeads(); } };
+  if (document.fonts && document.fonts.load) {
+    var started = false;
+    var go = function () { if (!started) { started = true; intro(); } };
     Promise.all([
       document.fonts.load('500 1em "General Sans"'),
       document.fonts.load('600 1em "General Sans"')
-    ]).then(hGo, hGo);
-    setTimeout(hGo, 450);
+    ]).then(go, go);
+    setTimeout(go, 450);
   } else {
-    splitHeads();
+    intro();
   }
 
   /* ---------- Hero: local time in New York ---------- */
