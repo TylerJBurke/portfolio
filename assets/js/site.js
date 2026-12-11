@@ -17,9 +17,21 @@
   // Phones and tablets: no parallax, no idle camera drift, no motion blur. Scrolling stays on the compositor.
   var LITE = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)').matches;
   if (LITE) document.documentElement.classList.add('lite');
+  // Arriving from another page of the site (the head script sets `quiet`): whatever is on screen at
+  // load is simply there, with no entrance, so switching pages never shows content and then replays it.
+  // Entrances further down the page still play as they scroll into view.
+  var quiet = !reduced && root.classList.contains('quiet');
+  var onScreen = function (el) { return el.getBoundingClientRect().top < window.innerHeight; };
+  if (quiet) {
+    root.classList.add('loaded');
+    setTimeout(function () { root.classList.add('settled'); }, 700);
+  }
 
   /* ---------- Headline lines: wrap each visual line so it can rise out of a mask ---------- */
   function splitLines(el) {
+    // Phones keep the heading as ordinary text and bring it in whole. Frozen line breaks measured at
+    // load came out different between a first visit and later ones there, which moved the page under it.
+    if (LITE) { el.classList.add('is-split', 'plain-in'); return; }
     var text = el.textContent.replace(/\s+/g, ' ').trim();
     el.setAttribute('aria-label', text);
     // Collect words, remembering which sit inside <em> so emphasis survives the split, and which
@@ -45,7 +57,8 @@
       piece.textContent = tk.w;
       if (tk.glue && i) { spans[i - 1].appendChild(piece); spans.push(spans[i - 1]); return; }
       var s = document.createElement('span');
-      s.style.display = 'inline-block';
+      // Plain inline words, so the lines found here are the ones the heading wraps to on its own
+      // (balanced wrapping treats inline-block words differently in Safari and gave other breaks).
       s.appendChild(piece);
       if (el.lastChild) el.appendChild(document.createTextNode(' '));
       el.appendChild(s);
@@ -74,6 +87,7 @@
       el.appendChild(line);
     });
     el.classList.add('is-split');
+    el._unsplit = function () { el.innerHTML = original; el.removeAttribute('aria-label'); };
     // Line breaks are only valid at this width: fall back to plain text when it changes.
     var w = window.innerWidth;
     window.addEventListener('resize', function once() {
@@ -93,8 +107,9 @@
   function intro() {
     if (!reduced) {
       // Section titles split now but rise only when their block scrolls into view (see Scroll entrances).
-      document.querySelectorAll('[data-lines-scroll]').forEach(splitLines);
+      document.querySelectorAll('[data-lines-scroll]').forEach(function (el) { if (!(quiet && onScreen(el))) splitLines(el); });
       document.querySelectorAll('[data-lines]').forEach(function (el) {
+        if (quiet) return;
         splitLines(el);
         requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('lines-in'); }); });
       });
@@ -107,7 +122,12 @@
     Promise.all([
       document.fonts.load('500 1em "General Sans"'),
       document.fonts.load('600 1em "General Sans"')
-    ]).then(go, go);
+    ]).then(function () {
+      // Entered on the fallback font because the real one was slow: its line breaks are wrong for the
+      // real font, so hand the headlines back to normal wrapping once it arrives.
+      if (started) document.querySelectorAll('[data-lines].is-split, [data-lines-scroll].is-split').forEach(function (el) { if (el._unsplit) el._unsplit(); });
+      go();
+    }, go);
     setTimeout(go, 450);
   } else {
     intro();
@@ -128,7 +148,7 @@
   var txItems = document.querySelectorAll('.project-head > :not(.project-facts), .project-facts > div, .work-head > *, .site-footer .label, .site-footer .footer-cta, .site-footer .footer-links li');
   if (txItems.length && 'IntersectionObserver' in window && !reduced) {
     root.classList.add('stage-ready');
-    Array.prototype.forEach.call(txItems, function (el) { el.classList.add('tx'); });
+    Array.prototype.forEach.call(txItems, function (el) { el.classList.add('tx'); if (quiet && onScreen(el)) el.classList.add('tx-in'); });
     var tio = new IntersectionObserver(function (entries) {
       var arriving = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
       arriving.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
@@ -141,7 +161,8 @@
     Array.prototype.forEach.call(txItems, function (el) { tio.observe(el); });
     // The hairline under "Selected work" draws once its row is in view.
     var wh = document.querySelector('.work-head');
-    if (wh) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { wh.classList.add('is-in'); o.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' }).observe(wh);
+    if (wh && quiet && onScreen(wh)) wh.classList.add('is-in');
+    else if (wh) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { wh.classList.add('is-in'); o.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' }).observe(wh);
   }
 
   /* ---------- Edge fades: sideways scrollers fade out at whichever edge still has more to show ---------- */
@@ -180,7 +201,16 @@
     // Fire once the block's top is about a quarter of the way up the screen, so it plays
     // while you are looking at it rather than just below the fold.
     }, { rootMargin: '0px 0px -24% 0px', threshold: 0 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    revealEls.forEach(function (el) { if (quiet && onScreen(el)) el.classList.add('in'); else io.observe(el); });
+    // The page can still be settling when this runs (images sizing, the browser bar), so until the
+    // quiet window closes keep showing whatever has come on screen, without an entrance.
+    if (quiet) [0, 120, 300, 600].forEach(function (ms) {
+      setTimeout(function () {
+        if (root.classList.contains('settled')) return;
+        revealEls.forEach(function (el) { if (!el.classList.contains('in') && onScreen(el)) { el.classList.add('in'); io.unobserve(el); } });
+        document.querySelectorAll('.tx:not(.tx-in)').forEach(function (el) { if (onScreen(el)) el.classList.add('tx-in'); });
+      }, ms);
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }

@@ -4470,3 +4470,14 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
   .js:not(.dv-js) .pair .dv, .js:not(.dv-js) .devices .dv { opacity: 0; animation: late-show 0.4s 3s forwards; }
 }
 @keyframes late-show { to { opacity: 1; visibility: visible; } }
+
+/* Arriving from another page of the site: what is on screen at load is simply there (site.js marks it
+   in), and nothing transitions until the page has settled, so a tab switch never shows then replays. */
+.quiet:not(.settled) *, .quiet:not(.settled) *::before, .quiet:not(.settled) *::after { transition: none !important; }
+.quiet:not(.settled) :is(.rise, .tx, .pair .dv, .devices .dv, .project-head > *, .project-facts > div, .work-head > *, .site-footer .label, .site-footer .footer-cta, .site-footer .footer-links li) { opacity: 1 !important; transform: none !important; translate: none !important; animation: none !important; }
+.quiet [data-lines]:not(.is-split), .quiet [data-lines-scroll]:not(.is-split) { visibility: visible !important; animation: none !important; }
+/* Phones: headings enter whole (site.js leaves them unsplit there). */
+.lite [data-lines].plain-in { animation: plain-rise 0.8s var(--ease-out) both; }
+.lite .stage-ready .project-title.tx:not(.tx-in) { opacity: 0; translate: 0 22px; }
+@keyframes plain-rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+@media (prefers-reduced-motion: reduce) { .lite [data-lines].plain-in { animation: none; } .lite .stage-ready .project-title.tx:not(.tx-in) { opacity: 1; translate: none; } }
