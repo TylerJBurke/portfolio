@@ -208,9 +208,33 @@
         if (!entry.isIntersecting) return;
         var group = entry.target.closest('[data-reveal-together]');
         var els = group ? group.querySelectorAll(':scope > .reveal') : [entry.target];
-        Array.prototype.forEach.call(els, function (el) { el.classList.add('in'); ioRow.unobserve(el); });
+        Array.prototype.forEach.call(els, function (el) { ioRow.unobserve(el); });
+        // Big screenshots that are still decoding stall the first painted frame, and the entrance is
+        // over by the time the cards show. Wait for the row's images (briefly) before starting it.
+        var shown = false;
+        var show = function () {
+          if (shown) return; shown = true;
+          requestAnimationFrame(function () { Array.prototype.forEach.call(els, function (el) { el.classList.add('in'); }); });
+        };
+        var waits = [];
+        Array.prototype.forEach.call(els, function (el) { Array.prototype.forEach.call(el.querySelectorAll('img'), function (img) { waits.push(warm(img)); }); });
+        if (!waits.length || !window.Promise) show(); else { Promise.all(waits).then(show); setTimeout(show, 900); }
       });
     }, { rootMargin: '0px 0px -42% 0px', threshold: 0 }) : null;
+    function warm(img) {
+      if (img._warm) return img._warm;
+      img.loading = 'eager';
+      return (img._warm = img.decode ? img.decode().catch(function () {}) : Promise.resolve());
+    }
+    // Start fetching and decoding a row's images about a screen before it arrives.
+    var ioWarm = LITE ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        ioWarm.unobserve(entry.target);
+        Array.prototype.forEach.call(entry.target.querySelectorAll('img'), warm);
+      });
+    }, { rootMargin: '0px 0px 120% 0px', threshold: 0 }) : null;
+    if (ioWarm) document.querySelectorAll('.showcase[data-reveal-together]').forEach(function (row) { ioWarm.observe(row); });
     revealEls.forEach(function (el) {
       if (quiet && onScreen(el)) el.classList.add('in');
       else (ioRow && el.matches('.showcase > .shot-card') ? ioRow : io).observe(el);

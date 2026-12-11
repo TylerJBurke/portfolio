@@ -4489,3 +4489,9 @@ body:has(.site-header.is-hidden) .fm-chap { top: 0; }
 @media (max-width: 960px), (hover: none) and (pointer: coarse) {
   .js .showcase[data-reveal-together] > .shot-card.reveal { transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0s), transform 1.2s cubic-bezier(0.3, 0.1, 0.2, 1) var(--d, 0s); }
 }
+/* A fully transparent row is never painted, so its first paint (big screenshots, dither grounds) lands
+   on the frame the entrance starts and swallows it. Barely-there keeps it painted ahead of time. */
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  .js .showcase[data-reveal-together] > .shot-card.reveal:not(.in) { opacity: 0.011; }
+}
+@media (prefers-reduced-motion: reduce) { .js .showcase[data-reveal-together] > .shot-card.reveal:not(.in) { opacity: 1; } }
